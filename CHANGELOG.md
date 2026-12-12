@@ -4,6 +4,20 @@ A world pins the kit by copying its version into `TOOLING_VERSION` and updating 
 `tools/sync-tooling.sh`. **A change a world cannot absorb silently is a major bump and gets a
 migration note here.**
 
+## 3.4.2 — a world's own prompts no longer die in the sync
+
+`tools/sync-tooling.sh` treated `.pi/prompts/` as wholly the kit's and `rsync --delete`d it, so a
+world that kept its own prompts there — a playthrough runner, a timeline refresh, an authoring
+process — found them gone at the next sync. The sync now copies the kit's prompts **by name** and
+leaves the rest of the directory alone, exactly as it already did for the two image-prompt files and
+the three workflows. The safety rail that refuses a dirty sync now names the kit's prompts instead of
+the whole directory, so an uncommitted world prompt no longer looks like a file the sync would
+overwrite.
+
+A prompt the kit stops shipping is no longer copied, but a world that keeps one is running its own
+copy — the same rule as the workflows. `tools/test_sync_transport.py` proves a world prompt survives
+and a kit prompt is copied.
+
 ## 3.4.1 — the export died inside its own progress report
 
 `./export-template.sh v3.4.0 ../world-template --force` printed the first twenty paths it was about to

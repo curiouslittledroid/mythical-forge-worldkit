@@ -47,8 +47,8 @@
 #                     the Astro config, package.json,
 #                     deploy.sh, the infra process, the image-prompt process, the workflow. A
 #                     world's own art, prompt notes, audit, deploy state and hero stay.
-#   .pi/prompts/      the agent prompts (atlas-refresh, new-creature, the image pipeline),
-#                     from the kit's template/.pi/prompts/
+#   .pi/prompts/      the kit's agent prompts (atlas-refresh, new-creature, the image pipeline),
+#                     copied by name from template/.pi/prompts/; a world's own prompts here stay.
 #   tools/LICENSE     the kit's licences, MIT and CC BY 4.0 (tools/LICENSE-CONTENT). MIT requires
 #                     its notice to travel with every copy, and a world's tools/ is a copy.
 #
@@ -114,7 +114,10 @@ if [ "$DRY" = 0 ] && [ "$FORCE" = 0 ] && [ -z "${SYNC_REEXEC:-}" ] && [ -d "$WOR
   dirty="$(git -C "$WORLD_ROOT" status --porcelain -- \
              tools meta/templates meta/conventions site/src \
              site/image-prompts/README.md site/image-prompts/_style.md \
-             .pi/prompts .github/workflows 2>/dev/null \
+             .pi/prompts/atlas-refresh.md .pi/prompts/image-accept.md \
+             .pi/prompts/image-iterate.md .pi/prompts/image-prompt.md \
+             .pi/prompts/image-run.md .pi/prompts/new-creature.md \
+             .github/workflows 2>/dev/null \
            | grep -vE ' tools/local/| site/src/pages/(index|about|follow)\.astro$' || true)"
   if [ -n "$dirty" ]; then
     echo "sync-tooling: refusing to run: uncommitted changes in files this sync would replace." >&2
@@ -368,8 +371,15 @@ if [ -d "$TMP/kit/site-theme" ] && [ -d "$WORLD_ROOT/site" ]; then
 fi
 
 mkplace "$WORLD_ROOT/.pi/prompts"
-[ -d "$TMP/kit/template/.pi/prompts" ] && $RS --delete \
-      "$TMP/kit/template/.pi/prompts/" "$WORLD_ROOT/.pi/prompts/"
+# The kit's prompts, by name. The rest of a world's .pi/prompts/ is the world's: its own
+# playthrough, refresh and authoring prompts stay, and a sync must not delete them. A prompt the
+# kit no longer ships is no longer shipped, but a world that keeps one is running its own copy,
+# exactly as with the workflows below.
+if [ -d "$TMP/kit/template/.pi/prompts" ]; then
+  for f in "$TMP/kit/template/.pi/prompts"/*; do
+    [ -f "$f" ] && cpfile "$f" "$WORLD_ROOT/.pi/prompts/$(basename "$f")"
+  done
+fi
 mkplace "$WORLD_ROOT/.github/workflows"
 # The workflows a world runs: the site deploy, the fast checks, and the drift check. The kit's own
 # `ci.yml` and `template-fork.yml` are the kit's: a world has no use for either.

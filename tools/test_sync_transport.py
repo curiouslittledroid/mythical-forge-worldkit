@@ -50,6 +50,7 @@ class TransportCase(unittest.TestCase):
             "LICENSE-CONTENT": "CC BY 4.0\n",
             "template/meta/conventions/conventions.md": "# Conventions\n",
             "template/meta/templates/npc.md": "# npc\n",
+            "template/.pi/prompts/new-creature.md": "# kit prompt\n",
             "site/src/lib/site.ts": "// theme\n",
         }.items():
             path = self.kit / rel
@@ -74,6 +75,8 @@ class TransportCase(unittest.TestCase):
         (world / "tools/sync-tooling.sh").chmod(0o755)     # as a world's copy is
         (world / "tools/local").mkdir(exist_ok=True)
         (world / "tools/local/mine.sh").write_text("#!/bin/sh\necho mine\n", encoding="utf-8")
+        (world / ".pi/prompts").mkdir(parents=True, exist_ok=True)
+        (world / ".pi/prompts/world-own.md").write_text("# world prompt\n", encoding="utf-8")
         (world / "TOOLING_VERSION").write_text(pin + "\n", encoding="utf-8")
         return world
 
@@ -173,6 +176,16 @@ class TransportCase(unittest.TestCase):
         code, out = self.run_sync("--archive", str(self.archive))
         self.assertEqual(0, code, out)
         self.assertTrue((self.world / "tools/local/mine.sh").exists())
+
+    def test_the_kits_prompts_are_copied_and_the_worlds_own_stay(self):
+        # A world keeps its own prompts in .pi/prompts/; the sync must copy the kit's by name,
+        # never delete the directory's extras.
+        code, out = self.run_sync("v9.9.9", repo=str(self.kit))
+        self.assertEqual(0, code, out)
+        self.assertEqual("# kit prompt\n",
+                         (self.world / ".pi/prompts/new-creature.md").read_text(encoding="utf-8"))
+        self.assertEqual("# world prompt\n",
+                         (self.world / ".pi/prompts/world-own.md").read_text(encoding="utf-8"))
 
     # --- the refusals -------------------------------------------------------------------------
 
