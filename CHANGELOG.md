@@ -18,6 +18,13 @@ A prompt the kit stops shipping is no longer copied, but a world that keeps one 
 copy — the same rule as the workflows. `tools/test_sync_transport.py` proves a world prompt survives
 and a kit prompt is copied.
 
+`campaign-authoring-guide.md` is corrected and extended, prompted by the session that exercised
+it: the Module-unlock rule (only the `opening_module` is free; every other Module needs an
+`unlocks` entry), the ten-year Want-deadline cap with the unroll-a-long-clock pattern, the
+terminal-flag rule (a terminal's flag is read by nothing, anywhere — react with `event_occurred`),
+act-by-act arming, a "ways that matter" consequence-event pattern, and a short "Agency in a
+Campaign" section.
+
 ## 3.4.1 — the export died inside its own progress report
 
 `./export-template.sh v3.4.0 ../world-template --force` printed the first twenty paths it was about to

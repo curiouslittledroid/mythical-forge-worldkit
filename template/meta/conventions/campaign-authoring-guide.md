@@ -218,6 +218,7 @@ Answer these in order. Each answer becomes a block.
 | **Own-stage guard** | a Campaign that starts the thread past a stage must not re-fire it | every event and every Want that sets a flag tests `not flag_set <that flag>` |
 | **Successor** | the player will kill the person the thread depends on | an event on `not npc_alive` brings the next, or sets every open intent at once |
 | **Inference** | the player will do things no Quest covers | an event turns state (a location, a death) into the thread's flags and edges |
+| **Ways that matter** | the *way* a rung was cut (kill, expose, turn, starve) should echo later, or the choice is cosmetic | a Quest sets a **per-way flag**; a guarded **consequence event** — in the thread, or in a Campaign's overlay — reads the per-way flag or `event_occurred` of the terminal, and turns it into an edge (a turned ally) or a revealed Fact (an exposed secret) |
 
 For Managed threads you also need **unrolled cycles** (an event fires once, so a repeating beat is written as numbered copies with a floor), and for Ratchets a **LOCKED** floor. See section 8.2 and `meta/conventions/thread-pattern.md` section 7.3.
 
@@ -409,7 +410,7 @@ forbidden: []
 | `npc_id`, `priority` | priority 1 is the NPC's main Want |
 | `desire`, `stakes` | one sentence each |
 | `urgent_when` | a Condition. **It only activates** the Want (the clock starts the first day it is true). Omit it to be active from day 0 |
-| `deadline_days`, `on_deadline` | the relative timer, and the fallback Effects. **They go together**. A non-`OPEN` Want must have both |
+| `deadline_days`, `on_deadline` | the relative timer, and the fallback Effects. **They go together**. A non-`OPEN` Want must have both. **`deadline_days` is at most 3650 (ten years)** — unroll a longer clock into chained stage-Wants |
 | `methods`, `forbidden` | the closed Want methods; they must not overlap |
 | `resolution_paths` | Quest ids, or `{ effects: [...] }` |
 | `authority` | `GUIDED` by default |
@@ -456,6 +457,7 @@ authority: OPEN
 - **Retire what you defeat.** `resolve_want` and `fail_want` both stop `on_deadline`. A Quest that defeats a Want says so; the world moving past it does not retire it.
 - **A dead NPC's own Wants fail**, but nobody else's do (a platform assumption, PR-12). If your thread depends on a Want held by someone killable, give it a successor.
 - A deadline fires at most once.
+- **A Want's deadline is at most 3650 days (ten years).** A longer clock is unrolled into chained stage-Wants, each setting the next's intent flag — a forty-year clock is four ten-year Wants. The cap is the engine's schema bound; a `deadline_days` above it fails validation.
 - **A Want is resolved by an Effect, never by state.** `resolve_want` and `fail_want` run only when something applies them. If the player achieves the Want's `desire` by a route you did not write a Quest for (the debt cleared, the creditor dead, the debtor gone), the Want stays active and its `on_deadline` still fires. Write the **state test as a guarded World Event**: when the goal holds, it sets the outcome flag and retires the Want. `evt_ferry_missing` (turns "Reed left town" into `ferry_fled`) and `evt_ferry_settled` (turns `ferry_debt_paid`, however it was set, into `resolve_want`) in 4.7 are the pattern. List every way a player could meet the Want's `desire`, and cover each one (CP-11; a `resolved_when` field on the Want is PF-7).
 
 ## 4.7 World Event
@@ -571,7 +573,7 @@ A **terminal** is an ending of the thread that **sticks**: once it has happened,
 | Fled | `ferry_fled` | `evt_ferry_gone` | a Quest, or `evt_ferry_missing` |
 | Sold on (the idle terminal) | `ferry_sold_on` | `evt_ferry_sold_on` | the event itself |
 
-A terminal event has three marks: it sets a **result flag** that guards it (like every event); **no other source in the thread reads that flag positively** (a negated guard, `not flag_set ferry_settled`, is fine, as the successor event uses it); and the thread's `interface.terminals` lists it.
+A terminal event has three marks: it sets a **result flag** that guards it (like every event); **no other source anywhere reads that flag positively** — not another event in the thread, not a Campaign's overlay, and not another thread (a negated guard, `not flag_set ferry_settled`, is fine, as the successor event uses it); and the thread's `interface.terminals` lists it. **To react to a terminal from outside the thread, read `event_occurred` of its event, never `flag_set` of its flag** — a Campaign that ends when the debt is settled tests `event_occurred: evt_ferry_settled`, not the `ferry_settled` flag.
 
 **What it must do: leave no Want of the thread running.** This is not the same as "fail every Want the thread has". A terminal retires **whatever could still fire, or still ask the story agent to improvise**, and nothing else:
 
@@ -693,7 +695,7 @@ unlocks:
 | `opening_module` | must be in `modules` |
 | `content_descriptors` | required, at least one; informational only |
 | `modules` | the Module ids, no repeats |
-| `unlocks` | `module_id: Condition`. A Module with no entry is always available. Use it to unlock a Module **from thread state** |
+| `unlocks` | `module_id: Condition`. The `opening_module` is always available; **every other Module is available only while its `unlocks` Condition holds** — a non-opening Module with no entry is never offered. Unlock from **thread state** |
 | `flags` | Campaign-local effect-only flags (`{ id, description }`); the linter does not read them yet, so prefer World flags |
 | `allowed_options`, `est_length_hours` | optional |
 
@@ -964,6 +966,7 @@ unlocks:
 ```
 
 This is the main link between the plot web and the Modules. Rules of thumb:
+- **Give every non-opening Module an `unlocks` entry.** Only the `opening_module` is available without one; the Module Selector evaluates `unlocks` and offers nothing for a Module that has no entry (Design 04 §2). To have a Module available from the start, give it an `unlocks` entry that is already true — such as `{ flag_set: { flag: <armed flag> } }` — or make it the opening Module.
 - Unlock a Module on a **stage flag or an edge**, never on a date.
 - A Module whose first Quest is already moot is never offered; design Modules so that skipping one is safe, because the Want's deadline will fire.
 - A Module that is no longer relevant cannot be retired yet (PR-13). Gate its Quests.
@@ -979,6 +982,24 @@ This is the main link between the plot web and the Modules. Rules of thumb:
 | A long arc made of several Campaigns | **target:** a Campaign Succession (PR-10), where the next Campaign starts from the world state the last one left. **Until it lands:** one Campaign with Acts, i.e. Modules grouped and unlocked by outcome flags |
 
 Fast-forward restarts any Want timer that was part-run; fast-forward to a boundary where the next clock has not started.
+
+**Arming later acts.** A Campaign with Acts arms its later threads when an act ends, not all at day 0 — otherwise their Want clocks run out before the party arrives. Write a genesis event per later thread whose `when` is the earlier act's exit flag, guarded by `not <thread>_armed`; only the day-0 genesis uses `day_reached: 0`. Each fires once, and the thread's own first events re-guard on its armed flag, so nothing fires early.
+
+## 5.8 Agency in a Campaign
+
+A published Campaign has a **spine** (its acts, its ladder, its villain) and a set of choices the player owns. State the difference, or the GM will run the ladder as a checklist.
+
+| Fixed (the spine) | Owned by the player |
+|---|---|
+| The acts, in order, and their exit flags | **Which** threads to arm and **how** to resolve them |
+| The rungs of the ladder | **The way** each rung is cut: kill, expose, turn or starve |
+| The endings on offer | **Which** ending, and at **what named price** |
+
+Three patterns make the choices real rather than cosmetic:
+
+1. **At least two ways per rung.** Every cuttable rung offers at least two of kill, expose, turn and starve, each a Quest that is a Resolution Path of the same Want. A dead head hurries the thread's idle ending (a sweep), never ends it — so "kill" is a way to *rush* a rung, not to cut it cleanly.
+2. **Ways that matter.** Record the way in a per-way flag, and let a consequence event turn it into an edge or Fact later content reads (§3.3). A turned ally is an edge; an exposed secret is a Fact the world now knows.
+3. **A gate can be rushed.** Offer a cheaper path through a hard gate (name the villain on partial proof) that arms the clock early and leaves the expensive preparation undone. The shortcut is real because the cost is real.
 
 ---
 
@@ -1016,7 +1037,7 @@ To try the Ferryman's Debt without touching the vault: `tools/verify-example.sh`
 
 A scenario is a YAML file **you write by hand** — the script you would play if you were the player, plus the assertions you want to hold. Nothing generates it: the example's `scenarios/` are hand-written, and no generator wrote one. The simulator replays it — scripting the player and other threads, running the world day by day — and checks what you expect.
 
-A scenario tests the **Conditions and Effects web**, not the game. It is a *model of the world layer, not the engine*: whether events fire on the days you designed, whether Want deadlines expire, whether flags and edges land where you meant, whether every terminal is reachable, and whether a thread closes cleanly when it ends. It does **not** cover rooms, encounters, combat, items or narration, and it skips the Conditions it cannot model — `has_item`, `disposition_*`, `faction_rep_gte`, `season_is`, `player_level_gte` and `milestone_complete` (Appendix B) — so a Quest is run whole rather than milestone by milestone. Where the specs are silent it follows a named assumption rather than the engine (A-1…A-6, pilot-thread-findings); a passing scenario therefore proves the design is coherent *before any engine exists*, not that the engine will behave the same.
+A scenario tests the **Conditions and Effects web**, not the game. It is a *model of the world layer, not the engine*: whether events fire on the days you designed, whether Want deadlines expire, whether flags and edges land where you meant, whether every terminal is reachable, and whether a thread closes cleanly when it ends. It does **not** cover rooms, encounters, combat, items or narration, and it skips the Conditions it cannot model — `has_item`, `disposition_*`, `faction_rep_gte`, `season_is`, `player_level_gte` and `milestone_complete` (Appendix B) — so a Quest is run whole rather than milestone by milestone. Where the specs are silent it follows a named assumption rather than the engine (A-1…A-6, pilot-thread-findings); a passing scenario therefore proves the design is coherent *before any engine exists*, not that the engine will behave the same. Scenarios are discovered from `vault.scenarios` in `world.config.yaml` — one directory, read recursively — so a Campaign's scenarios live in `campaigns/<slug>/scenarios/` with its quest-gates sidecar beside them.
 
 ```yaml
 name: "F5 kill the clerk on day 20"
