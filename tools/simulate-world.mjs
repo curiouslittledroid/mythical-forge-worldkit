@@ -12,6 +12,7 @@
  * ASSUMPTION below and is recorded in meta/pilot-thread-findings.md.
  *
  * Usage:  node tools/simulate-world.mjs [scenario.yaml ...] [--repo <game-ready-repo>] [--quiet] [--coverage]
+ *          [--md] [--state <day>] [--expect] [--check-gates]
  *         (no scenario argument: run every scenario in the directory world.config.yaml names
  *          as `vault.scenarios`, whose quest-gates sidecar is read from the same place)
  *
@@ -51,6 +52,13 @@ const REPO = resolve(flagArg('--repo') ?? process.env.GAME_READY_REPO ?? cfg.gam
 const QUIET = args.includes('--quiet');
 const COVERAGE = args.includes('--coverage');
 const MD = args.includes('--md');
+const EXPECT = args.includes('--expect');
+const CHECK_GATES = args.includes('--check-gates');
+const stateArg = flagArg('--state');
+const STATE_DAY = stateArg !== undefined ? Number(stateArg) : null;
+if (STATE_DAY !== null && !Number.isInteger(STATE_DAY)) { console.error('--state needs a day number'); process.exit(2); }
+// In table mode the verdict and summary are noise after the table: send them to stderr.
+const say = (m) => (MD ? console.error : console.log)(m);
 const MAX_ROUNDS = 8;
 const scenarioFiles = args.filter((a, i) => a.endsWith('.yaml') && args[i - 1] !== '--repo');
 
@@ -74,13 +82,14 @@ const SCENARIOS_DIR = cfg.scenariosDir;
 let QUEST_GATES = {};
 
 function loadWorld(campaignId) {
-  const w = { events: new Map(), wants: new Map(), npcs: new Map(), quests: new Map(), modules: new Map(), facts: new Map(), edges0: new Set(), campaign: null };
+  const w = { events: new Map(), wants: new Map(), npcs: new Map(), factions: new Map(), quests: new Map(), modules: new Map(), facts: new Map(), edges0: new Set(), campaign: null };
   const add = (e, ctx = {}) => {
     switch (e.kind) {
       case 'WORLD_EVENT': w.events.set(e.id, e); break;
       case 'WANT': w.wants.set(e.id, e); break;
       case 'NPC': w.npcs.set(e.id, e); break;
       case 'FACT': w.facts.set(e.id, e); break;
+      case 'FACTION': w.factions.set(e.id, e); break;
       case 'RELATIONSHIP': w.edges0.add(`${e.from}|${e.kind_of}|${e.to}`); break;
       case 'QUEST': w.quests.set(e.id, { ...e, module: ctx.module }); break;
       case 'MODULE': w.modules.set(e.id, e); break;
@@ -282,7 +291,7 @@ function doAction(a, st, w) {
 
 // ─── Running a scenario ──────────────────────────────────────────────────────────
 
-function run(scn, w, { quiet = false } = {}) {
+function run(scn, w, { quiet = false, end } = {}) {
   const st = newState(w);
   let ffEffects = null;
   if (scn.start?.fast_forward) {
@@ -292,8 +301,9 @@ function run(scn, w, { quiet = false } = {}) {
   }
   const byDay = new Map();
   for (const a of [...(scn.inputs ?? []), ...(scn.actions ?? [])]) byDay.set(a.day, [...(byDay.get(a.day) ?? []), a]);
-  const end = scn.run_days ?? 400;
-  for (let d = st.day; d <= end; d += 1) {
+  const horizon = scn.run_days ?? 400;
+  const endDay = end === undefined ? horizon : Math.min(end, horizon);
+  for (let d = st.day; d <= endDay; d += 1) {
     st.day = d;
     settle(st, w);
     for (const a of byDay.get(d) ?? []) { doAction(a, st, w); settle(st, w); }
@@ -391,6 +401,90 @@ function printMd(scn, st) {
   for (const r of rows) console.log(`| ${r.day} | ${r.src} | ${r.what.join('; ')} |`);
 }
 
+// ─── The three authoring helpers ────────────────────────────────────────────────
+
+/** The declared effect-only flags, from the manifest the transformer wrote. */
+function declaredFlags() {
+  const mf = join(REPO, 'manifest.yaml');
+  if (!existsSync(mf)) return new Set();
+  return new Set((readYaml(mf).flags ?? []).map((x) => x.id));
+}
+
+/** A human-readable snapshot of the sandbox at the day the run stopped. */
+function printState(scn, st, day, w) {
+  const bar = '─'.repeat(Math.max(2, 58 - scn.name.length));
+  console.log(`\n── ${scn.name} — state at day ${day} ${bar}`);
+  console.log(`   player at: ${st.playerLoc}`);
+  const mods = [...st.unlocked].sort().map((m) => `${m} (${st.moduleUnlockDay.get(m) ?? '?'})`);
+  console.log(`   modules unlocked: ${mods.join(', ') || '(none)'}`);
+  const flags = [...st.flags.entries()].sort((a, b) => a[0].localeCompare(b[0])).map(([k, v]) => {
+    const [flag, toward] = k.split('|');
+    const scoped = toward && toward !== '*' ? ` toward ${toward}` : '';
+    return `     - ${flag}${scoped} (×${v.count}, day ${v.first_day})`;
+  });
+  console.log(`   flags (${st.flags.size}):\n${flags.join('\n') || '     (none)'}`);
+  const edges = [...st.edges].sort().map((e) => e.replace(/\|/g, ' '));
+  console.log(`   edges (${edges.length}):\n${edges.map((e) => `     - ${e}`).join('\n') || '     (none)'}`);
+  const wants = [...st.wants.entries()].filter(([, v]) => v.status !== 'dormant').sort((a, b) => a[0].localeCompare(b[0])).map(([id, v]) => `     - ${id} ${v.status}${v.since !== null ? ` (since ${v.since})` : ''}`);
+  console.log(`   wants (${wants.length} not dormant):\n${wants.join('\n') || '     (none)'}`);
+  if (st.dead.size) console.log(`   dead: ${[...st.dead].sort().join(', ')}`);
+  const quests = [...st.quests.entries()].sort((a, b) => a[0].localeCompare(b[0])).map(([id, v]) => `     - ${id} ${v}`);
+  if (quests.length) console.log(`   quests:\n${quests.join('\n')}`);
+  if (st.facts.size) console.log(`   facts revealed: ${[...st.facts].sort().join(', ')}`);
+  const moved = [...st.loc.entries()].filter(([n, l]) => (w.npcs.get(n)?.home ?? l) !== l).sort((a, b) => a[0].localeCompare(b[0])).map(([n, l]) => `     - ${n} → ${l}`);
+  if (moved.length) console.log(`   npc moved:\n${moved.join('\n')}`);
+}
+
+/** Emit the positive `expect:` block a passing run proves, ready to paste into a scenario. */
+function printExpect(scn, st, w) {
+  const lines = ['expect:'];
+  const fired = [...st.firedOn.entries()].sort((a, b) => a[0].localeCompare(b[0]));
+  if (fired.length) {
+    lines.push('  fired_between:');
+    for (const [e, d] of fired) lines.push(`    ${e}: [${d}, ${d}]`);
+  }
+  const flags = [...new Set([...st.flags.entries()].filter(([, v]) => v.count >= 1).map(([k]) => k.split('|')[0]))].sort();
+  if (flags.length) { lines.push('  flags:'); for (const f of flags) lines.push(`    - ${f}`); }
+  const edges = [...st.edges].sort().map((e) => e.replace(/\|/g, ' '));
+  if (edges.length) { lines.push('  edges:'); for (const e of edges) lines.push(`    - "${e}"`); }
+  const wants = [...st.wants.entries()].filter(([, v]) => v.status !== 'dormant').sort((a, b) => a[0].localeCompare(b[0]));
+  if (wants.length) { lines.push('  wants:'); for (const [id, v] of wants) lines.push(`    ${id}: ${v.status}`); }
+  const mods = [...st.unlocked].sort();
+  if (mods.length) { lines.push('  modules:'); for (const m of mods) lines.push(`    - ${m}`); }
+  const moved = [...st.loc.entries()].filter(([n, l]) => (w.npcs.get(n)?.home ?? l) !== l).sort((a, b) => a[0].localeCompare(b[0]));
+  if (moved.length) { lines.push('  locations:'); for (const [n, l] of moved) lines.push(`    ${n}: ${l}`); }
+  console.log(lines.join('\n'));
+}
+
+/** Reference-check a quest-gates sidecar against the loaded world and the declared flags. */
+function checkGates(gates, w, flags) {
+  const problems = [];
+  const walk = (c) => {
+    if (c === null || typeof c !== 'object' || Array.isArray(c)) return;
+    const [name] = Object.keys(c);
+    const v = c[name];
+    switch (name) {
+      case 'all': case 'any': for (const x of v) walk(x); break;
+      case 'not': walk(v); break;
+      case 'flag_set': case 'flag_count_gte': if (!flags.has(v.flag)) problems.push(`unknown flag '${v.flag}'`); break;
+      case 'event_occurred': if (!w.events.has(v)) problems.push(`unknown event '${v}'`); break;
+      case 'npc_alive': if (!w.npcs.has(v)) problems.push(`unknown npc '${v}'`); break;
+      case 'fact_revealed': if (!w.facts.has(v)) problems.push(`unknown fact '${v}'`); break;
+      case 'quest_state': case 'milestone_complete': if (!w.quests.has(v.quest)) problems.push(`unknown quest '${v.quest}'`); break;
+      case 'in_location': if (v.entity !== 'PLAYER' && !w.npcs.has(v.entity)) problems.push(`unknown entity '${v.entity}'`); break;
+      case 'edge_exists': {
+        for (const end of [v.from, v.to]) if (end !== 'PLAYER' && !w.npcs.has(end) && !w.factions.has(end)) problems.push(`unknown edge endpoint '${end}'`);
+        break;
+      }
+    }
+  };
+  for (const [qid, c] of Object.entries(gates ?? {})) {
+    if (!w.quests.has(qid)) { problems.push(`gate names unknown quest '${qid}'`); continue; }
+    walk(c);
+  }
+  return [...new Set(problems)];
+}
+
 // ─── Main ────────────────────────────────────────────────────────────────────────
 
 if (!scenarioFiles.length && !SCENARIOS_DIR) {
@@ -404,6 +498,7 @@ let failed = 0;
 const seenEvents = new Set();
 const seenDeadlines = new Set();
 const seenQuests = new Set();
+const gatesChecked = new Set();
 let worldRef = null;
 for (const f of files) {
   const scn = readYaml(f);
@@ -412,21 +507,37 @@ for (const f of files) {
     ? resolve(dirname(f), scn.quest_gates_file)
     : gatesFile(dirname(f));
   QUEST_GATES = ownGates && existsSync(ownGates) ? readYaml(ownGates) : {};
+
+  if (CHECK_GATES) {
+    const key = ownGates ?? f;
+    if (gatesChecked.has(key)) continue;
+    gatesChecked.add(key);
+    const w = loadWorld(scn.campaign ?? 'camp_dustport_pilot');
+    const problems = checkGates(QUEST_GATES, w, declaredFlags());
+    console.log(`   gates ${basename(key)}: ${problems.length ? '' : 'ok'}`);
+    for (const p of problems) console.log(`     ✗ ${p}`);
+    if (problems.length) failed += 1;
+    continue;
+  }
+
   const w = loadWorld(scn.campaign ?? 'camp_dustport_pilot');
   worldRef = w;
-  const { st, ffEffects } = run(scn, w);
+  const { st, ffEffects } = run(scn, w, { end: STATE_DAY ?? undefined });
+  if (STATE_DAY !== null) { printState(scn, st, st.day, w); continue; }
+  if (EXPECT) { printExpect(scn, st, w); continue; }
+
   const fails = check(scn, st);
   if (MD) printMd(scn, st);
   else if (!QUIET) printRun(scn, st, ffEffects);
   const verdict = fails.length === 0 ? 'PASS' : 'FAIL';
-  console.log(`   ${verdict}: ${scn.name} (max cascade ${st.maxRounds} rounds)`);
-  for (const x of fails) console.log(`     ✗ ${x}`);
+  say(`   ${verdict}: ${scn.name} (max cascade ${st.maxRounds} rounds)`);
+  for (const x of fails) say(`     ✗ ${x}`);
   if (fails.length) failed += 1;
   for (const e of st.fired) seenEvents.add(e);
   for (const e of st.deadlinesFired) seenDeadlines.add(e);
   for (const q of st.questsDone) seenQuests.add(q);
 }
-console.log(`\n${files.length} scenario(s): ${files.length - failed} passed, ${failed} failed`);
+if (!EXPECT && STATE_DAY === null && !CHECK_GATES) say(`\n${files.length} scenario(s): ${files.length - failed} passed, ${failed} failed`);
 
 if (COVERAGE && worldRef) {
   console.log('\n── coverage across all scenarios ─────────────────────────────────────────');

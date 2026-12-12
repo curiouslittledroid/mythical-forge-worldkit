@@ -25,6 +25,14 @@ terminal-flag rule (a terminal's flag is read by nothing, anywhere — react wit
 act-by-act arming, a "ways that matter" consequence-event pattern, and a short "Agency in a
 Campaign" section.
 
+`tools/simulate-world.mjs` gains three authoring helpers and one fix, all prompted by the same
+session: `--state <day>` prints a sandbox snapshot at a day (flags, edges, unlocked Modules, Want
+statuses, moved NPCs); `--expect` emits the positive `expect:` block a passing run proves, ready to
+paste into a scenario; `--check-gates` reference-checks a quest-gates sidecar (unknown flags, quests,
+NPCs, events, facts and edge endpoints); and `--md` now sends its verdict and summary to stderr so
+the table output is clean. The simulator also loads factions, so `--check-gates` can validate edge
+endpoints.
+
 ## 3.4.1 — the export died inside its own progress report
 
 `./export-template.sh v3.4.0 ../world-template --force` printed the first twenty paths it was about to
