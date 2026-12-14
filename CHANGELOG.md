@@ -33,6 +33,17 @@ NPCs, events, facts and edge endpoints); and `--md` now sends its verdict and su
 the table output is clean. The simulator also loads factions, so `--check-gates` can validate edge
 endpoints.
 
+`thread-pattern.md` gains section 3.2, **What a trait flag is** — the sixth flag family, which the
+vocabulary table had only named. A trait is a property of one entity rather than an event in a
+thread (a bloodline, a taint, an oath), so it is authored as a Fact plus an entity-scoped flag set
+and tested with `toward` (CP-4), because the engine has no `has_trait` predicate and the vocabulary
+is closed. The section states the rules authors were rediscovering world by world: `toward` is what
+scopes the name, so one flag serves every entity that has it; the genesis event sets it, never the
+story; it takes no `<thread>_` prefix; and the two halves are separate authoring acts that can
+drift. It also records the shape a check will report: because the setter is a Campaign's genesis
+event, a World-layer-only check calls the trait set by nothing, which is expected rather than a
+missing producer.
+
 ## 3.4.1 — the export died inside its own progress report
 
 `./export-template.sh v3.4.0 ../world-template --force` printed the first twenty paths it was about to

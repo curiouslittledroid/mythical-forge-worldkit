@@ -69,7 +69,7 @@ The two are tied by ids: the overlay carries `campaign_id`, and the Campaign doe
 | **Intent** | "A deadline passed; this *may* now happen." A proposal, not a fact. | a Want's `on_deadline` | the World Event that applies it, if the guards still hold | `ferry_collect_due` |
 | **Outcome** | Which fork the player took. | a Quest contract | the thread, Campaigns, Modules | `ferry_debt_paid` |
 | **Counter** | Repeated acts counted to a threshold. | several sources, once each | a `flag_count_gte` Condition | `<thread>_<act>_count` |
-| **Trait** | A property of one entity (CP-4). | the genesis event | Conditions that name `toward` | a trait flag, scoped to one NPC |
+| **Trait** | A property of one entity (CP-4, section 3.2). | the genesis event | Conditions that name `toward` | a trait flag, scoped to one NPC |
 | **Input / Output** | A flag one thread reads that another sets. | other thread | this thread | `<other-thread>_<output>` |
 
 **Edges are the current state; flags are the history.** Custody of Reed is the edge `faction_ferry_creditors CONTROLS npc_tomas_reed` (or `faction_dust_ferrymen GUARDS npc_tomas_reed`). A flag such as `ferry_sold_on` stays set after he is bought back; the edge does not. Conditions that need "is it true now?" test the edge. Conditions that need "did it ever happen?" test the flag. A Fact carries what people know; a flag carries what happened.
@@ -82,6 +82,62 @@ An **armed flag** is a flag whose only job is to say *this thread is live in thi
 - **Armed, a thread runs.** The world moves without the player.
 - **Arming is not a stage.** It says *the thread is live*, not *it is at stage 1*. A Campaign can arm a thread and also set stage flags to start it mid-story (section 5).
 - **Why not a date?** A `day_reached` start would fire in every Sandbox on the same day regardless of Campaign, and an event added in a later version would fire at once in any Sandbox already past that day.
+
+### 3.2 What a trait flag is
+
+A **trait flag** marks a property of **one entity**, not something that happened to a thread: a bloodline,
+a taint, a mark, an oath. It is the sixth family in the table above, and the pattern that carries it is
+**CP-4**.
+
+The engine has no `has_trait` predicate and the vocabulary is closed (conventions §9.7), so a trait is
+authored as **two halves that cannot contradict each other in play**:
+
+| Half | What it is | Carries |
+|---|---|---|
+| The **Fact** | a `FACT` whose `subjects` name the entity, with its knowledge and its reveal path | the truth, who knows it, and how a player learns it |
+| The **flag** | an effect-only flag declared in the flag register, set and tested with `toward` | a predicate a Condition can test |
+
+The flag, declared once in the world's flags block:
+
+```yaml
+- id: flag_x
+  description: "Trait: a property of one entity. Set and tested with toward: npc_x."
+```
+
+Set once, at genesis, by the Campaign that owns the clock:
+
+```yaml
+then:
+  - { set_flag: { flag: flag_x, toward: npc_x } }
+```
+
+Tested in any Condition, naming the same entity:
+
+```yaml
+when: { flag_set: { flag: flag_x, toward: npc_x } }
+```
+
+The rules:
+
+- **`toward` is what makes it a trait.** Without it the flag is global: every entity has the property.
+  With it, one declared name serves every entity that has it — set `flag_x` towards two NPCs and test
+  either; never invent a per-entity flag name.
+- **Set at genesis, not by the story.** A trait is a property of the creature, not an event in it, so a
+  Campaign's genesis event sets it beside the armed flag. Anything the *story* changes is a **stage**
+  or an **outcome** flag.
+- **Name it plainly, with no `<thread>_` prefix.** The prefix claims the flag is thread history, and a
+  trait is not history.
+- **Declare it before you set it** (conventions §9.8; the linter fails an undeclared flag).
+- **The two halves are two authoring acts, so they can drift.** Nothing enforces that the Fact and the
+  flag are written together or agree. Point the Fact's `subjects` at the same entity and set the flag
+  in the same genesis event, so one place carries the pairing.
+- **A World-layer check will call it unset.** The setter is a Campaign's genesis event, so a check that
+  reads only a thread card's own blocks reports the trait as set by nothing and read by a Condition.
+  That is the pattern's expected shape, not a missing setter.
+
+**Which half does what.** The flag gates what the **engine** may do — an event only a marked creature
+can satisfy, a rite only a natural one can bear. The Fact gates what the **player** may know: it is the
+reveal path, and the fiction behind the predicate.
 
 ## 4. Time
 
