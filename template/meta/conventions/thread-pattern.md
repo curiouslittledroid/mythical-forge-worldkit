@@ -272,6 +272,66 @@ Each pattern was found by a scenario that stalled without it; the demo's six sce
 
 A thread does not write Quests. It writes **contracts**: for each outcome, the effects any Resolution Path must apply and the Wants it must retire (a table in the thread card). A Campaign's Module writes the Quest and applies the contract in `on_complete`. This keeps the thread stable while Campaigns vary, and makes "skipped Quests" safe: the Want's deadline is the same fallback the contract replaces.
 
+**Why a contract, and not the Quest itself.** A thread is shared by every Campaign run in the world,
+and each one resolves the same Want with its own scenes, its own NPCs and its own reward.
+
+| What goes wrong without one | What the contract does |
+|---|---|
+| Two Campaigns must resolve the same outcome, with different scenes. | The contract fixes the effects; each Campaign writes its own Quest, and both satisfy the row. |
+| The player skips the hook, or half-does it. | The contract's effects are the effects the Want's deadline would have produced anyway, so not resolving it is a covered path rather than a hole: the Want fires and the world moves on. |
+| The thread must be provable. | A state machine whose outcomes are fixed effects can be simulated. A free-form Quest could not be. |
+
+**A contract has two halves, and both are mandatory.**
+
+| Half | What it is | Why it cannot be left out |
+|---|---|---|
+| **The state it writes** | flags and edges: `set_flag`, `add_edge`, `remove_edge`, `reveal_fact`, `reveal_edge` | the thread's own events and Wants read these afterwards; it is the way back into the machine |
+| **The Wants it retires** | `resolve_want` / `fail_want`, named | a Want is not retired by the world moving past it, so an unlisted Want's `on_deadline` still fires later and the thread contradicts itself |
+
+The links are ids, like everything else in the plot web (section 7.2):
+
+```
+Want.resolution_paths ──► quest_x ──► Quest.from_want
+                             │
+                             ├─ milestones: a chain, each with a `when` Condition
+                             └─ COMPLETED ──► on_complete, once per Sandbox
+                                                └─ the contract: state + retirement
+```
+
+In the demo, the buy-back row reads "set `ferry_debt_paid`; remove `Creditors CONTROLS Reed`; reveal a
+Fact", retiring the debtor's Want and failing the delivery and sale Wants. `quest_ferry_buy_him_back`
+applies exactly that, and adds one thing the row does not name (`reveal_edge` for the clerk's secret
+service):
+
+```yaml
+on_complete:
+  - { set_flag: { flag: ferry_debt_paid } }                    # the outcome flag: what the graph reads
+  - { remove_edge: { from: faction_ferry_creditors, kind: CONTROLS, to: npc_tomas_reed } }
+  - { resolve_want: want_reed_clear_his_debt }                 # retirement, named
+  - { fail_want: want_marsh_deliver_reed }
+  - { fail_want: want_marsh_sell_the_contract }
+```
+
+**A contract is a floor, not a ceiling.** The Quest may add what its Campaign needs — disposition,
+`grant_reward` (legal only in `on_complete`), a `reveal_edge` — and may not subtract a contract
+effect. Authority stays with the thread: a Campaign may override a key beat to `LOCKED` in its
+overlay, and never rewrites the thread's internals.
+
+**The rules that keep contracts honest.**
+
+- **Write state, not only resolution.** `resolve_want` on its own leaves the thread blind: the next
+  event tests a flag that nothing set (CP-11). The contract's outcome flag is what the state graph
+  reads, and it is what a later Campaign fast-forwards past.
+- **Retire what you defeat, explicitly.** The world moving past a Want does not retire it.
+- **Effects in one `on_complete` do not see each other.** One cascade round: a flag you set is not
+  readable by the next Effect in the same list.
+
+**What nothing checks.** No tool compares a Quest's `on_complete` to its contract row. `thread-check`
+proves the interface against the blocks and that the ids resolve; a scenario per outcome proves the
+thread survives. Contract conformance is authoring discipline, and its cost is visible the moment a
+second Campaign writes its own Quest for an outcome: that Quest must be added to the Want's
+`resolution_paths`, and nothing tells the author they forgot.
+
 Until **PR-11**, a Quest has one ending. Alternative outcomes are **alternative Quests** that are Resolution Paths of the same Want. Until **PR-13**, a Quest cannot say it is no longer available; the demo keeps the gates in `campaigns/ferryman-demo/scenarios/quest-gates.yaml` and the simulator refuses a Quest the world has moved past.
 
 ### 8.2 The Campaign's job

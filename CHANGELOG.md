@@ -44,6 +44,18 @@ drift. It also records the shape a check will report: because the setter is a Ca
 event, a World-layer-only check calls the trait set by nothing, which is expected rather than a
 missing producer.
 
+`thread-pattern.md` section 8.1, **Quest contracts**, is the other half of that gap: it said a thread
+writes contracts instead of Quests, and left a reader to infer the shape. It now says why the split
+exists (two Campaigns, one outcome; a skipped Quest must be a covered path; a thread has to be
+simulable), that a contract has two mandatory halves — the state it writes and the Wants it retires
+— and where each one breaks if it is left out. A demo excerpt of `quest_ferry_buy_him_back` against
+its contract row shows the correspondence, and the row's silence about one extra `reveal_edge`
+states the rule that a contract is a floor and not a ceiling. The rules that follow from it are
+written down: resolution without state leaves the thread blind (CP-11), an unretired Want's deadline
+still fires, and Effects in one `on_complete` are one cascade round. Last, the limit: no tool
+compares a Quest to its contract row, so a second Campaign that writes its own Quest must remember
+the Want's `resolution_paths` unaided.
+
 ## 3.4.1 — the export died inside its own progress report
 
 `./export-template.sh v3.4.0 ../world-template --force` printed the first twenty paths it was about to
