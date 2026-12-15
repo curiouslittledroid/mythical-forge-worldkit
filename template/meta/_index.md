@@ -19,7 +19,6 @@ the public site. The registers the kit seeds for you to fill in are in `author-d
 - [[site]] — what this world's site is, and the vocabulary it publishes (in `author-docs/`)
 - [[tag-vocabulary]] — the tags this world's notes may carry (in `author-docs/`)
 - [[open-questions]], [[mechanics-gap-register]], [[names]] — the registers you keep, in `author-docs/`
-- [[campaign-authoring-guide]] — a pointer to the kit's documents
 - [[world-events-design]] — how this world's plot web is built (in `author-docs/`)
 - [[testimony]] — this world's testimony device (in `author-docs/`)
 

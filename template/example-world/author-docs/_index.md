@@ -19,7 +19,6 @@ worked example of the folder a real world fills in.
 - [[open-questions]] — what is unresolved, and what waits on the platform
 - [[timeline]] — the eras the tools read
 - [[site]] — what the demo's site is, and the `site-vocabulary` block the exporter reads
-- [[campaign-authoring-guide]] — the pointer to the kit's own guide
 - [[testimony]] — the demo's testimony device (and its book, [[the-book]])
 
 The flags the transformer copies into the manifest are in [[flags|World Flags]], in `world/`.

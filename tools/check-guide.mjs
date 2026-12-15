@@ -7,8 +7,8 @@
  * Usage:  node tools/check-guide.mjs [guide.md ...]     (default: the authoring guide, see below)
  *
  * The guide is the kit's world-facing document: a world holds it at
- * `meta/conventions/campaign-authoring-guide.md`, and the kit at
- * `template/meta/conventions/campaign-authoring-guide.md`. Both layouts are resolved.
+ * `meta/campaign-authoring-guide.md`, and the kit at
+ * `template/meta/campaign-authoring-guide.md`. Both layouts are resolved.
  */
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -23,7 +23,8 @@ const { parseAuthoredEntity } = authoredContent();
 
 /** First path that exists, so one tool serves the worldkit, the staged kit and a world. */
 const firstExisting = (...paths) => paths.find((p) => existsSync(p));
-const DOC_DIRS = [join(ROOT, 'template', 'meta', 'conventions'), join(ROOT, 'meta', 'conventions'),
+const DOC_DIRS = [join(ROOT, 'template', 'meta'), join(ROOT, 'meta'),
+                  join(ROOT, 'template', 'meta', 'conventions'), join(ROOT, 'meta', 'conventions'),
                   join(ROOT, 'docs'), join(ROOT, 'tools', 'docs')];
 const KIT_GUIDE = DOC_DIRS.map((d) => join(d, 'campaign-authoring-guide.md')).find(existsSync);
 // In the kit this is the demo world (under template/example-world/); in a world it is that world's

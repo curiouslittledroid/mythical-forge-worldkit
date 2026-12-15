@@ -192,7 +192,7 @@ A fork of the kit points the sync at itself with `WORLDKIT_REPO`, which wins ove
 | the kit's conventions §16.1 | how to cite a document by section |
 | `meta/site-publishing.md` | what may be published, redaction, and the audit |
 | `meta/atlas.md` | the map pipeline's four commands and its data |
-| `meta/conventions/campaign-authoring-guide.md` | how to author a thread, a Campaign, its Modules and Quests |
+| `meta/campaign-authoring-guide.md` | how to author a thread, a Campaign, its Modules and Quests |
 | `meta/testimony-guide.md` | voice sheets, and why an account goes stale |
 | `tools/README.md` | each script in detail: what it reads, what it writes, its flags |
 | `ROADMAP.md` | which step you are on, and its **Done when** — the step says which of these prove it |

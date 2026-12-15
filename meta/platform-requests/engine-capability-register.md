@@ -225,7 +225,7 @@ Patterns are defined once in **conventions §9.7**; this table is the register's
 | PF-4 | A platform flag-declaration home (pilot 3) | declared in [[flags\|World Flags]] and copied into `manifest.yaml` | cosmetic |
 | PF-5 | `author-cli validate` should run the codex's thread checks (Step 12a) | the codex's `tools/thread-check.mjs`: flag registry (set and read), own-stage guards, references inside Conditions and Effects | the validator's producer analysis (Design 23.3 §8) covers part of it |
 | PF-6 | An optional `thread: <slug>` label on any authored entity (Step 12a, [[world-events-design]] section 7.2) | the codex records membership with a `_thread` directive and the thread note's `thread:` frontmatter; `tools/transform.mjs` strips it today and emits it as `thread:` when `EMIT_THREAD_LABEL=1` and the platform accepts the field (checked: the package rejects `thread` today as an unrecognized field) | metadata only, no rule meaning: for tooling, observability, `author-cli diff` grouping and the narrator's context retrieval |
-| PF-7 | An optional `resolved_when` Condition on `WANT` (found in a design review of the guide): a Want that is resolved by state, not only by an Effect | CP-11: a guarded World Event per Want (`evt_ferry_missing` and `evt_ferry_settled` in [[campaign-authoring-guide]] section 4.7 are the pattern) | ergonomic; the watcher event does the same job at the cost of boilerplate on every Want |
+| PF-7 | An optional `resolved_when` Condition on `WANT` (found in a design review of the guide): a Want that is resolved by state, not only by an Effect | CP-11: a guarded World Event per Want (`evt_ferry_missing` and `evt_ferry_settled` in the kit's `meta/campaign-authoring-guide.md` §4.7 are the pattern) | ergonomic; the watcher event does the same job at the cost of boilerplate on every Want |
 
 ### BD- closed as by design
 
@@ -287,7 +287,7 @@ world holds the document a name refers to, not where this file sits.
 
 - `meta/conventions/conventions.md` — the rules the register's vocabularies feed
 - `meta/thread-pattern.md` — the graph the Conditions and Effects move
-- `meta/conventions/campaign-authoring-guide.md` — the authoring how-to
+- `meta/campaign-authoring-guide.md` — the authoring how-to
 - `meta/site-publishing.md` — what reaches the public site
 - `author-docs/mechanics-gap-register.md` — which of these requests **this** world's lore is waiting on
 - `world/flags.md` — the world's declared effect-only flags

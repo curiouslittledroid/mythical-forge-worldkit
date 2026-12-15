@@ -70,6 +70,7 @@ echo "== the sync, from the payload alone"
 for placed in meta/conventions/conventions.md meta/tooling.md \
               meta/site-publishing.md meta/tag-vocabulary-guide.md meta/testimony-guide.md \
               meta/licensing.md meta/atlas.md meta/agent-protocol.md meta/thread-pattern.md \
+              meta/campaign-authoring-guide.md \
               meta/templates .pi/prompts .github/workflows/checks.yml \
               .github/workflows/site.yml .github/workflows/tooling-drift.yml; do
   [ -e "$W/$placed" ] || { echo "verify-payload: the sync did not place $placed" >&2; exit 1; }

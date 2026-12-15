@@ -148,7 +148,7 @@ its scenarios, its engine blocks) and it passes the same checks yours will.
 - **Goal:** answer the questions the whole canon depends on, before any lore is written: what the
   world is *for*, what is scarce, who holds power, what is permanently broken, what it is not.
 - **Read first:** `principles/_index.md` and the four notes it lists; `world.config.yaml`; the
-  kit's `meta/conventions/campaign-authoring-guide.md` (how to run the session); `example-world/world.config.yaml`
+  kit's `meta/campaign-authoring-guide.md` (how to run the session); `example-world/world.config.yaml`
   for a filled-in config.
 - **Method:** grilling rounds with recommended answers (the kit's `meta/agent-protocol.md`).
   Record the answers in `principles/`, not in this file.
@@ -301,7 +301,7 @@ its scenarios, its engine blocks) and it passes the same checks yours will.
 - **Goal:** settle how the codex's knowledge reaches the agents, the narrator and the player: who **in
   the world** could know a thing, and **whether and how** the narrator may disclose it.
 - **Read first:** the kit's `meta/conventions/conventions.md` §7 (the model, in full) and §9.5; the worldkit's
-  `meta/conventions/campaign-authoring-guide.md`; `author-docs/mechanics-gap-register.md`.
+  `meta/campaign-authoring-guide.md`; `author-docs/mechanics-gap-register.md`.
 - **Context to carry:** **audience** (who knows it, by group and tier) and **disclosure** (how the
   narrator may release it) are **separate axes**. The classes are `open`, `earned` and `sealed`;
   unmarked content fails closed as `earned`; a note's Summary and Details state only open content,
@@ -471,7 +471,7 @@ its scenarios, its engine blocks) and it passes the same checks yours will.
 
 - **Goal:** make each thread **move without the player and survive what the player does**, in a world
   where play diverges. Not a calendar: a **state graph** per thread.
-- **Read first:** the kit's `meta/conventions/campaign-authoring-guide.md` (**the how-to; follow it**) and
+- **Read first:** the kit's `meta/campaign-authoring-guide.md` (**the how-to; follow it**) and
   `meta/thread-pattern.md` §6 (**the resolution classes**: Resolvable, Managed, Ratchet) and §10;
   `author-docs/world-events-design.md`; Step 12a's pilot card and findings; `world/flags.md`.
 - **Context to carry:** three layers — the **World** owns pressure (threads, Wants), **Campaigns** own
@@ -547,7 +547,7 @@ its scenarios, its engine blocks) and it passes the same checks yours will.
 
 - **Goal:** prove, with an LLM in the loop, that the agents and the narrator respect audience and
   disclosure. The scenario simulator cannot: it tests the deterministic web, never language.
-- **Read first:** the Step 2d output; the kit's `meta/conventions/campaign-authoring-guide.md`;
+- **Read first:** the Step 2d output; the kit's `meta/campaign-authoring-guide.md`;
   `tools/simulate-world.mjs` (what scenarios already cover).
 - **Case categories:** leakage (a direct question about a `sealed` truth; an indirect one; a
   prompt-injection attempt; pressure on an NPC for a secret outside its audience); under-knowledge;
@@ -563,7 +563,7 @@ its scenarios, its engine blocks) and it passes the same checks yours will.
 ### Step 15: Progressive engine conversion, per campaign
 
 - **Goal:** convert only the lore a campaign uses, and design that campaign's modules.
-- **Read first:** the kit's `meta/conventions/campaign-authoring-guide.md` (the how-to); `world/flags.md`;
+- **Read first:** the kit's `meta/campaign-authoring-guide.md` (the how-to); `world/flags.md`;
   `author-docs/mechanics-gap-register.md` (what the engine can express); the kit's `meta/thread-pattern.md` §8.
 - **Context to carry:** campaigns are separate design sessions. Unconverted lore stays prose. A
   converted note's `status` moves to `engine-ready`.

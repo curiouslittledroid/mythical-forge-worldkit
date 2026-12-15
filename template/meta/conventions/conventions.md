@@ -499,7 +499,7 @@ The full pattern is in `meta/thread-pattern.md`. The rules the linter and tools 
 - **A Campaign** arms threads with a genesis World Event in its overlay (`day_reached: 0`, guarded by
   `not <thread>_armed`). It never edits a thread's events.
 - The step-by-step tutorial for writing a thread, Campaign, Modules and Quests, and every block, is
-  `meta/conventions/campaign-authoring-guide.md`.
+  `meta/campaign-authoring-guide.md`.
 
 ## 10. Note body
 

@@ -100,6 +100,7 @@ jobs:
               principles/_index.md world/_index.md maps/_index.md campaigns/_index.md \
               meta/_index.md meta/templates/npc.md meta/conventions/conventions.md \
               meta/agent-protocol.md meta/atlas.md meta/thread-pattern.md \
+              meta/campaign-authoring-guide.md \
               meta/tooling.md \
               meta/site-publishing.md meta/tag-vocabulary-guide.md meta/testimony-guide.md \
               meta/licensing.md \

@@ -65,7 +65,8 @@ DOC_FILES = ("tools/README.md",
              "template/meta/atlas.md", "meta/atlas.md",
              "template/meta/agent-protocol.md", "meta/agent-protocol.md",
              "template/meta/tooling.md", "meta/tooling.md",
-             "template/meta/thread-pattern.md", "meta/thread-pattern.md")
+             "template/meta/thread-pattern.md", "meta/thread-pattern.md",
+             "template/meta/campaign-authoring-guide.md", "meta/campaign-authoring-guide.md")
 # The demo world, in the kit's layout or beside a world's tools/.
 DEMO_DIRS = ("template/example-world", "example-world")
 
