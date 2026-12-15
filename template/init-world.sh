@@ -284,15 +284,16 @@ else
 fi
 rm -f /tmp/init-world-lint.$$
 
-todo="$(grep -rl 'REPLACE' principles/ author-docs/canon-digest.md 2>/dev/null | wc -l | tr -d ' ')"
+todo="$(grep -rl 'REPLACE' principles/ author-docs/canon-digest.md world/society/calendar.md 2>/dev/null | wc -l | tr -d ' ')"
 say ""
 say "$TITLE now has an identity. What is left is the world itself:"
 say ""
 say "  1. Read AGENTS.md, then principles/ — four notes written as questions."
 say "  2. Open ROADMAP.md and start at Step 0b. Work by interview; the answers are the world."
 say "  3. Write your own site/public/favicon.svg (a placeholder ships) and the hero art."
-say "  4. Fill anything still marked REPLACE — $todo file(s) carry prompts in principles/ and"
-say "     author-docs/canon-digest.md, and lint will warn about each one until you do."
+say "  4. Fill anything still marked REPLACE — $todo file(s), in principles/,"
+say "     author-docs/canon-digest.md and world/society/calendar.md. Lint will warn"
+say "     about each one until you do."
 say "  5. Read LICENSE — all rights reserved, which is the right default. Change it if you want"
 say "     others to reuse the world: a licence you grant cannot be taken back."
 say "  6. Check world.config.yaml: spelling (british?), features, content_descriptors, and the"
