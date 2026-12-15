@@ -44,6 +44,17 @@ The World never mentions the player. A Campaign decides which of the World's thr
 
 A **block** is a fenced `engine` code block of YAML inside a note. The transformer extracts it and writes one file per entity.
 
+
+~~~markdown
+
+```engine
+kind: FACTION
+id: faction_crimson_league
+name: The Crimson League
+summary: "A scattered druidic network repairing the leylines and watching for the Choir."
+```
+~~~
+
 | Block `kind` | Lives in the note of | Part |
 |---|---|---|
 | `FLAGS` (a `flags` block, not an entity) | the world's flag register | 4.1 |
@@ -109,9 +120,24 @@ home: loc_dustport
  kind: NPC
  id: npc_tomas_reed
  ...)
+ 
+ ```engine-example
+kind: WANT
+id: want_reed_cover_the_skim
+npc_id: npc_tomas_reed
+priority: 1
+desire: "Cover his skim before the Wardens' audit."
+stakes: "If the audit finds the shortfall, he is stripped and handed to the Quiet Rooms."
+urgent_when: { day_reached: 5 }
+deadline_days: 35
+on_deadline:
+  - { set_flag: { flag: licence_sold_to_highest } }
+methods: [PERSUADE, HIRE, STEAL]
+forbidden: [VIOLENCE]
+```
 ~~~
 
-- **`engine-example`** is the same fence for blocks that are not real yet. The linter and `thread-check` read them; the transformer does not. A note with any real `engine` block must say `engine: true`.
+- **`engine-example`** is the fence for engine blocks that are not real yet. The linter and `thread-check` read them; the transformer does not. A note with any real `engine` block must say `engine: true` in the frontmatter.
 - **Never author** `author_id`, `world_id` (except inside a `CAMPAIGN` block), or derived values (`hp`, `ac`, `bab`, `cr`). The linter and schema reject them.
 - Write prose in **British English**. `toward` is a YAML key and is fine inside a block; in prose write *towards*.
 
