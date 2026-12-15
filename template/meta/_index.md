@@ -14,10 +14,10 @@ the public site. The registers the kit seeds for you to fill in are in `author-d
 
 - [[flags|World Flags]] — the effect-only flags (in `world/`)
 - [[timeline]] — the eras
-- [[tag-vocabulary]] — which tags earn an index page
 - [[world-conventions]] — the world's decisions on top of the kit's rules
 - [[canon-digest]] — the one-page summary a fresh session reads first (in `author-docs/`)
 - [[site]] — what this world's site is, and the vocabulary it publishes (in `author-docs/`)
+- [[tag-vocabulary]] — the tags this world's notes may carry (in `author-docs/`)
 - [[open-questions]], [[mechanics-gap-register]], [[names]] — the registers you keep, in `author-docs/`
 - [[campaign-authoring-guide]], [[testimony-guide]], [[world-events-design]] — pointers to the
   kit's documents

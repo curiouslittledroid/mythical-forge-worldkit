@@ -53,6 +53,7 @@ PLACEMENT = (
     # A kit document that has moved out of `meta/conventions/` to `meta/` (the folder is being
     # flattened file by file): it travels by name, like the prompts.
     ("template/meta/site-publishing.md", "meta/site-publishing.md", "sync"),
+    ("template/meta/tag-vocabulary-guide.md", "meta/tag-vocabulary-guide.md", "sync"),
     ("template/meta/templates/", "meta/templates/", "sync"),
     ("template/.pi/prompts/", ".pi/prompts/", "sync"),
     ("site-theme/", "site/", "sync"),
@@ -86,6 +87,7 @@ REQUIRED = (
     "template/meta/conventions/conventions.md",
     "template/meta/conventions/tooling.md",
     "template/meta/site-publishing.md",
+    "template/meta/tag-vocabulary-guide.md",
     "template/meta/conventions/agent-protocol.md",
     "template/meta/templates/",
     "template/.pi/prompts/",
@@ -143,6 +145,7 @@ A world that has no `tools/` yet cannot run that, and it is the one case where c
 | `tools/` | `tools/` (never `tools/local/`) | every sync |
 | `template/meta/conventions/` | `meta/conventions/` | every sync |
 | `template/meta/site-publishing.md` | `meta/site-publishing.md` | every sync |
+| `template/meta/tag-vocabulary-guide.md` | `meta/tag-vocabulary-guide.md` | every sync |
 | `template/meta/templates/` | `meta/templates/` | every sync |
 | `template/.pi/prompts/` | `.pi/prompts/` | every sync |
 | `site-theme/` | `site/` (the theme; a world keeps its pages, art and public/) | every sync |

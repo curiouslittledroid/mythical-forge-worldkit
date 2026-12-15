@@ -57,7 +57,9 @@ DOC_DIRS = ("template/meta/conventions", "meta/conventions",
             "template/.pi/prompts", ".pi/prompts")
 # Single files, kit layout then world layout. `site-publishing.md` has left `meta/conventions/`
 # for `meta/` (the folder is being flattened file by file), so it is named here rather than in a dir.
-DOC_FILES = ("tools/README.md", "template/meta/site-publishing.md", "meta/site-publishing.md")
+DOC_FILES = ("tools/README.md",
+             "template/meta/site-publishing.md", "meta/site-publishing.md",
+             "template/meta/tag-vocabulary-guide.md", "meta/tag-vocabulary-guide.md")
 # The demo world, in the kit's layout or beside a world's tools/.
 DEMO_DIRS = ("template/example-world", "example-world")
 

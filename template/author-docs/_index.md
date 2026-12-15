@@ -18,6 +18,7 @@ is extracted by the transformer or published to the site.
 - [[mechanics-gap-register]] — the mechanics the engine cannot express yet, and the workaround in use.
 - [[names]] — the placeholder table, generated from every note's `name_status`.
 - [[site]] — what this world's site is, and the `site-vocabulary` block the exporter reads.
+- [[tag-vocabulary]] — the tags this world's notes may carry, and which of them earn an index page.
 
 ## Links
 

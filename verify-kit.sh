@@ -89,6 +89,8 @@ rsync -a "$ROOT/template/meta/conventions/" "$TMP/world/meta/conventions/"
 # A kit document that has left meta/conventions/ for meta/ (the folder is being flattened file by file).
 [ -f "$ROOT/template/meta/site-publishing.md" ] && \
   cp "$ROOT/template/meta/site-publishing.md" "$TMP/world/meta/site-publishing.md"
+[ -f "$ROOT/template/meta/tag-vocabulary-guide.md" ] && \
+  cp "$ROOT/template/meta/tag-vocabulary-guide.md" "$TMP/world/meta/tag-vocabulary-guide.md"
 mkdir -p "$TMP/world/meta/templates"
 rsync -a "$ROOT/template/meta/templates/" "$TMP/world/meta/templates/"
 mkdir -p "$TMP/gameready"

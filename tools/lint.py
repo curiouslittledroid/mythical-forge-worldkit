@@ -89,9 +89,9 @@ EXCLUDE_DIRS = {".git", ".obsidian", "node_modules", ".trash", "tools", "meta/te
                 # vault). Excluded here so that a world holding them beside its own meta/ notes
                 # neither trips FN002 on a shared basename nor demands frontmatter of a rule book.
                 "meta/conventions",
-                # A kit document that has moved out of the folder to `meta/` (the folder is being
+                # Kit documents that have moved out of the folder to `meta/` (the folder is being
                 # flattened file by file). Still prose: no frontmatter, no id.
-                "meta/site-publishing.md",
+                "meta/site-publishing.md", "meta/tag-vocabulary-guide.md",
                 "site", "site-theme", ".pi",
                 # The kit's own source of the world template. It is a world (the skeleton an author
                 # forks), but it is not THIS vault: it is verified where it is exported, and its
@@ -196,7 +196,7 @@ TAG_NAMING_FAMILIES = ("peoples", "powers", "places")
 
 
 def parse_tag_vocabulary(text: str) -> dict:
-    """Parse the `tags-vocabulary` block in meta/tag-vocabulary.md.
+    """Parse the `tags-vocabulary` block in the world's `author-docs/tag-vocabulary.md`.
 
     Families are `family: [a, b, c]` on one line; `homes:` opens a short-name map, one
     `tag: note` per line. The vocabulary is the single home for what a tag may be, so the
@@ -312,7 +312,7 @@ class Linter:
         for tag in tags:
             if tag not in self.tag_vocab["tags"]:
                 self.add("ERROR", n, 1, "TG001",
-                         f"tag '{tag}' is not in the vocabulary (meta/tag-vocabulary.md)")
+                         f"tag '{tag}' is not in the vocabulary (author-docs/tag-vocabulary.md)")
                 continue
             if tag not in self.tag_vocab["naming"]:
                 continue

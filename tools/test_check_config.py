@@ -232,7 +232,7 @@ class DeclaredPathsCase(Fixture):
 
 class VaultAgainstConfigCase(Fixture):
     def test_a_published_tag_outside_the_vocabulary_is_a_warning(self):
-        self.write("meta/tag-vocabulary.md", note("topic_tags", block=TAGS))
+        self.write("author-docs/tag-vocabulary.md", note("topic_tags", block=TAGS))
         self.replace("author-docs/site.md", "published_tags: [quay]",
                      "published_tags: [quay, ferry]")
         self.assertIn("published tag(s) ['ferry'] are not in the world's `tags-vocabulary`",

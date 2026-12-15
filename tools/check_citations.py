@@ -85,7 +85,7 @@ ALIASES = {
     "capability register": "meta/platform-requests/engine-capability-register.md",
     "campaign-authoring-guide": "meta/conventions/campaign-authoring-guide.md",
     "thread-pattern": "meta/conventions/thread-pattern.md",
-    "tag-vocabulary": "meta/conventions/tag-vocabulary.md",
+    "tag-vocabulary-guide": "meta/tag-vocabulary-guide.md",
     "agent-protocol": "meta/conventions/agent-protocol.md",
     "licensing": "meta/conventions/licensing.md",
 }
@@ -204,7 +204,8 @@ VAULT_DIRS = ("world/", "campaigns/", "principles/", "maps/", "meta/", "author-d
 
 # The kit's world-facing documents that have moved OUT of `meta/conventions/` to `meta/` (the
 # folder is being flattened file by file). (kit path, world path).
-FLAT_DOCS = (("template/meta/site-publishing.md", "meta/site-publishing.md"),)
+FLAT_DOCS = (("template/meta/site-publishing.md", "meta/site-publishing.md"),
+             ("template/meta/tag-vocabulary-guide.md", "meta/tag-vocabulary-guide.md"))
 # The same documents as a world holds them, for classifying a citation.
 FLAT_TOKENS = frozenset(world for _kit, world in FLAT_DOCS)
 

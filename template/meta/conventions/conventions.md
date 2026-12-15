@@ -693,9 +693,8 @@ When a note cites a rule by number, name the document in the same sentence:
 - In the kit's own voice: `meta/conventions/conventions.md` §9.6. A world holds the same document
   at the same path and cites it as "the kit's `conventions.md` §9.6".
 - **Never a wikilink** into the kit (the kit's documents are prose, not notes: no frontmatter, no id,
-  and the linter does not read them as part of the vault) and **never a bare basename**:
-  `tag-vocabulary.md` is two different documents in a world — the kit's
-  `meta/conventions/tag-vocabulary.md` and the world's `meta/tag-vocabulary.md`.
+  and the linter does not read them as part of the vault) and **never a bare basename**: a basename
+  alone does not say which document it is. Name the path.
 - **A number only if the document numbers its sections.** A document whose sections have names is
   cited by name: "the section on required reviewers".
 - A citation of where something *used to be* says so: "formerly the `site.md` document, §3.4".
