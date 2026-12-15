@@ -26,7 +26,7 @@ python3 tools/sync-agent-protocol.py --check    # exit 1 on drift (what CI runs)
 The markers, in the world's file:
 
 ```
-<!-- BEGIN agent-protocol — synced from the worldkit's meta/conventions/agent-protocol.md; edit that, not this -->
+<!-- BEGIN agent-protocol — synced from the worldkit's meta/agent-protocol.md; edit that, not this -->
 <!-- END agent-protocol -->
 ```
 

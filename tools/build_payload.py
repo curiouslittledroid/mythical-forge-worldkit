@@ -56,6 +56,9 @@ PLACEMENT = (
     ("template/meta/tag-vocabulary-guide.md", "meta/tag-vocabulary-guide.md", "sync"),
     ("template/meta/testimony-guide.md", "meta/testimony-guide.md", "sync"),
     ("template/meta/licensing.md", "meta/licensing.md", "sync"),
+    ("template/meta/atlas.md", "meta/atlas.md", "sync"),
+    ("template/meta/agent-protocol.md", "meta/agent-protocol.md", "sync"),
+    ("template/meta/tooling.md", "meta/tooling.md", "sync"),
     ("template/meta/templates/", "meta/templates/", "sync"),
     ("template/.pi/prompts/", ".pi/prompts/", "sync"),
     ("site-theme/", "site/", "sync"),
@@ -87,12 +90,12 @@ REQUIRED = (
     "tools/LICENSE",
     "tools/LICENSE-CONTENT",
     "template/meta/conventions/conventions.md",
-    "template/meta/conventions/tooling.md",
+    "template/meta/tooling.md",
     "template/meta/site-publishing.md",
     "template/meta/tag-vocabulary-guide.md",
     "template/meta/testimony-guide.md",
     "template/meta/licensing.md",
-    "template/meta/conventions/agent-protocol.md",
+    "template/meta/agent-protocol.md",
     "template/meta/templates/",
     "template/.pi/prompts/",
     "template/example-world/world.config.yaml",
@@ -152,6 +155,9 @@ A world that has no `tools/` yet cannot run that, and it is the one case where c
 | `template/meta/tag-vocabulary-guide.md` | `meta/tag-vocabulary-guide.md` | every sync |
 | `template/meta/testimony-guide.md` | `meta/testimony-guide.md` | every sync |
 | `template/meta/licensing.md` | `meta/licensing.md` | every sync |
+| `template/meta/atlas.md` | `meta/atlas.md` | every sync |
+| `template/meta/agent-protocol.md` | `meta/agent-protocol.md` | every sync |
+| `template/meta/tooling.md` | `meta/tooling.md` | every sync |
 | `template/meta/templates/` | `meta/templates/` | every sync |
 | `template/.pi/prompts/` | `.pi/prompts/` | every sync |
 | `site-theme/` | `site/` (the theme; a world keeps its pages, art and public/) | every sync |

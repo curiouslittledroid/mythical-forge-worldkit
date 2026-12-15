@@ -36,7 +36,7 @@ kit's `meta/conventions/conventions.md` §3); how `world/` is organised inside i
 | `world/`, `campaigns/` | The lore. **The transformer scans these two only.** |
 | `maps/` | Coordinate data and the atlas. |
 | `site/` | The public, player-facing site, if the world publishes one. |
-| `tools/` | The worldkit's tools, vendored and pinned. **`tools/local/` is the world's own** and the sync never touches it. Which script to run, and when: the kit's `meta/conventions/tooling.md`; each script in detail: `tools/README.md`. |
+| `tools/` | The worldkit's tools, vendored and pinned. **`tools/local/` is the world's own** and the sync never touches it. Which script to run, and when: the kit's `meta/tooling.md`; each script in detail: `tools/README.md`. |
 | `meta/templates/` | One template per note type, **mirrored from the kit**: never add a file here, it will be deleted. |
 | `example-world/` | The demo world the kit ships, mirrored here so you have something to read. **Keep it**: it is the kit's worked example, and the tools skip it. `./init-world.sh --fetch-example` restores it if it was deleted. |
 
@@ -150,7 +150,7 @@ its scenarios, its engine blocks) and it passes the same checks yours will.
 - **Read first:** `principles/_index.md` and the four notes it lists; `world.config.yaml`; the
   kit's `meta/conventions/campaign-authoring-guide.md` (how to run the session); `example-world/world.config.yaml`
   for a filled-in config.
-- **Method:** grilling rounds with recommended answers (the kit's `meta/conventions/agent-protocol.md`).
+- **Method:** grilling rounds with recommended answers (the kit's `meta/agent-protocol.md`).
   Record the answers in `principles/`, not in this file.
 - **Produce:** a filled `world.config.yaml` (id, title, slug, tagline, description, author, licence,
   spelling, feature switches); `principles/pillars.md` and `principles/permanence-rules.md` `agreed`;
@@ -247,7 +247,7 @@ its scenarios, its engine blocks) and it passes the same checks yours will.
   define and which this world does not contain.
 - **Context to carry:** the pipeline needs the engine's schema package installed —
   `@curiouslittledroid/authored-content`, one npm dependency, with a `NODE_AUTH_TOKEN` that has
-  `read:packages` (`meta/conventions/tooling.md` has the two lines). Without it the first engine tool
+  `read:packages` (`meta/tooling.md` has the two lines). Without it the first engine tool
   stops and names the install. Lint, citations, disclosure and the site build never need it.
 - **Tasks:** choose a slice of a dozen or so entities (a place, its routes, two or three NPCs, their
   Wants, a handful of Facts, a few Relationships, one World Event, the flags they need); write the
@@ -506,7 +506,7 @@ its scenarios, its engine blocks) and it passes the same checks yours will.
 ### Step 13: Maps
 
 - **Goal:** drawable and shareable maps, for players and for the GM.
-- **Read first:** the kit's `meta/conventions/atlas.md`; the world's coordinate data and `maps/`.
+- **Read first:** the kit's `meta/atlas.md`; the world's coordinate data and `maps/`.
 - **Context to carry:** keep a **GM version** and a **player version**. Decide the frame (what
   coordinates mean), the plate ladder (world → region → site) and the finish (a generated skeleton the
   world's own script renders, hand-finished at the end).
@@ -517,7 +517,7 @@ its scenarios, its engine blocks) and it passes the same checks yours will.
 - **Produce:** the sheets in `maps/svg/`, the register note, and the world's own atlas script in
   `tools/local/`.
 - **Done when:** the user confirms the map matches the geography, and the checks in the worldkit's
-  `meta/conventions/atlas.md` pass before anything is hand-finished.
+  `meta/atlas.md` pass before anything is hand-finished.
 
 ---
 

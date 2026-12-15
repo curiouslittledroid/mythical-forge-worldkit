@@ -7,7 +7,7 @@ the rule that follows from it — **no world literals anywhere**.
 
 A tool is a script in `tools/` plus a test beside it. Keep both in the same commit. And say who
 it is for: a world author runs `tools/` on their own content and never edits it, so a tool whose
-output an author must act on belongs there (and in `meta/conventions/tooling.md`), while an
+output an author must act on belongs there (and in `meta/tooling.md`), while an
 assertion about the toolchain belongs in a suite.
 
 1. **Name it for what it does**, not for where it is used: `voice_stale.py`, not `myworld-voices.py`.

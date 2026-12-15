@@ -2,7 +2,7 @@
 
 This repository is a **starting point for a new built world**: a vault-shaped repository with the
 rules, the tools and the note templates already in place, and every question still unanswered.
-**Which command to run, and when** is the kit's `meta/conventions/tooling.md`: the runbook for the
+**Which command to run, and when** is the kit's `meta/tooling.md`: the runbook for the
 everyday loop, the pre-commit gate and publishing.
 
 It is **not a world**. It carries one small worked example — `example-world/`, the worldkit's demo
@@ -136,7 +136,7 @@ will fail the build if a citation rots.
 | Know how to write a note | the kit's `meta/conventions/conventions.md`, then `meta/world-conventions.md` for this world's own choices |
 | Write a thread, a Campaign or a Quest | the kit's `meta/conventions/campaign-authoring-guide.md` |
 | See a finished example | `example-world/` |
-| Know which script to run, and when | the kit's `meta/conventions/tooling.md` |
+| Know which script to run, and when | the kit's `meta/tooling.md` |
 | Check my work | `python3 tools/lint.py` |
 | Prove the whole pipeline | `tools/verify-world.sh` |
 | Publish the player-facing view | the kit's `meta/site-publishing.md`, plus this world's `author-docs/site.md` |

@@ -44,10 +44,10 @@ only serious mistake available in this repository.
 
 - **What a world looks like.** The kit supplies the shape; the world fills it. If a decision is about one world's lore, it belongs in that world's repo, and the answer here is a documented seam (a config key), not a default.
 - **The engine's vocabulary.** Relationship kinds, flags, judgement tags, effects, tactics and content descriptors are fixed by the platform. Do not invent one here; add a request to `meta/platform-requests/engine-capability-register.md`.
-- **The protocol's wording.** `meta/conventions/agent-protocol.md` is read by every world's agent: it must stay true for a world that shares none of this repo's other choices.
+- **The protocol's wording.** `meta/agent-protocol.md` is read by every world's agent: it must stay true for a world that shares none of this repo's other choices.
 
 ## The protocol itself
 
 This file is the **kit's** brief. The shared protocol — how an agent works on a world, the vault and
-engine rules, the writing conventions — is `meta/conventions/agent-protocol.md`, and it is *not* synced into this
+engine rules, the writing conventions — is `meta/agent-protocol.md`, and it is *not* synced into this
 file: this repo is its source, and a self-sync would say nothing. Read it before changing it.

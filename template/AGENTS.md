@@ -6,7 +6,7 @@ each designed in a separate session.
 
 **This file is the world brief, then the shared protocol.** Everything from the protocol marker down
 is the worldkit's, written for every world, and synced here by `tools/sync-agent-protocol.py`; edit
-the kit's `meta/conventions/agent-protocol.md`, never the copy. Everything above the marker is this world's.
+the kit's `meta/agent-protocol.md`, never the copy. Everything above the marker is this world's.
 
 ## Where things are
 
@@ -19,7 +19,7 @@ the kit's `meta/conventions/agent-protocol.md`, never the copy. Everything above
 | `world.config.yaml` | **This world's identity and settings:** ids, title, the note slugs the tools read, the feature switches, the site's navigation. A non-note root file. |
 | `TOOLING_VERSION` | The pinned worldkit version. Moved by `tools/sync-tooling.sh`; never hand-edited. |
 | the kit's `meta/conventions/conventions.md` | **The rules:** layout contracts, ids, frontmatter, engine blocks, disclosure, status values. Follow it for every note. |
-| `meta/conventions/` | **The kit's documents, in the vault.** Every world-facing document the kit publishes, at the pinned version: `meta/conventions/conventions.md`, `meta/site-publishing.md`, `meta/conventions/thread-pattern.md`, `meta/testimony-guide.md`, `meta/tag-vocabulary-guide.md`, `meta/conventions/atlas.md`, `meta/conventions/campaign-authoring-guide.md`, `meta/conventions/agent-protocol.md`, `meta/conventions/tooling.md` (which script to run, and when) — and whatever a future release adds, which is the point of reading this folder rather than a list. They are **wholly the kit's**: written by the sync, never by hand, and never linted as notes (they carry no frontmatter and no id). Cite one by name and section, never by wikilink. |
+| `meta/conventions/` | **The kit's documents, in the vault.** Every world-facing document the kit publishes, at the pinned version: `meta/conventions/conventions.md`, `meta/site-publishing.md`, `meta/conventions/thread-pattern.md`, `meta/testimony-guide.md`, `meta/tag-vocabulary-guide.md`, `meta/atlas.md`, `meta/conventions/campaign-authoring-guide.md`, `meta/agent-protocol.md`, `meta/tooling.md` (which script to run, and when) — and whatever a future release adds, which is the point of reading this folder rather than a list. They are **wholly the kit's**: written by the sync, never by hand, and never linted as notes (they carry no frontmatter and no id). Cite one by name and section, never by wikilink. |
 | `meta/world-conventions.md` | **This world's choices** on top of those rules: its identity, its folder shape, the headings it adds, its vocabularies, its keystones. |
 | `author-docs/mechanics-gap-register.md` | The gaps **this** world hits, and the workaround in use. A request log: what the engine supports is not ours to decide. |
 | the kit's `meta/site-publishing.md` + `author-docs/site.md` | How a site is generated (the kit's) and this world's pages, navigation and visual direction (ours). |
@@ -45,7 +45,7 @@ toolchain separately, with its own `verify-kit.sh` against its demo world.
 engine's content model is the platform's, and its schemas are `@curiouslittledroid/authored-content`
 — one npm dependency of this repository, installed from GitHub Packages. If the pipeline says they are
 missing, it also names the fix (a `NODE_AUTH_TOKEN` with `read:packages`, then `npm install`); the
-kit's `meta/conventions/tooling.md` carries the same two lines. Lint, citations, disclosure and the
+kit's `meta/tooling.md` carries the same two lines. Lint, citations, disclosure and the
 site build do not need them at all.
 
 ## World principles (non-negotiable)
@@ -88,7 +88,7 @@ Two further rules are worth keeping, and most worlds built this way do:
 `british`, `american` or `off`, and the linter holds the world to it. **Units are always metric**
 (km, m, kg) — the transformer does the single conversion the engine needs, and only one.
 
-<!-- BEGIN agent-protocol — synced from the worldkit's meta/conventions/agent-protocol.md; edit that, not this -->
+<!-- BEGIN agent-protocol — synced from the worldkit's meta/agent-protocol.md; edit that, not this -->
 ## Persona
 
 You are a **seasoned fantasy tabletop RPG designer and world builder**. You think like a game master and a historian at once:

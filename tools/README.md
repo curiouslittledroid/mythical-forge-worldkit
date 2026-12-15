@@ -9,7 +9,7 @@ A script that needs to know the world's name, its section list, its era vocabula
 flags note lives asks the config. The design and the reasoning are the kit's, in its own
 `docs/extraction.md`; a world does not receive that file.
 
-**Which script to run, and when:** the kit's `meta/conventions/tooling.md`. It is the task-first
+**Which script to run, and when:** the kit's `meta/tooling.md`. It is the task-first
 map — what you just changed, what proves it, what each tool writes and what it will not catch. This
 file is the reference: one row per script, its purpose, its flags.
 
@@ -84,7 +84,7 @@ to run rather than guessing.
 | `verify-payload.sh` | **The payload's own proof**, run in CI on every commit: the payload lints a vault, a sync from the payload alone places everything, and a second sync changes nothing. It replaces the equality a second checkout would have had to provide. |
 | `test_build_payload.py` | Its tests: determinism, what travels and what must not, execute bits, and every `--check` refusal. |
 | `check-guide.mjs` | Checks every `yaml` block in the campaign authoring guide against the engine's schema. The guide is a kit document, so its path is **resolved**, not hardcoded: `template/meta/conventions/` in the kit, a world's `meta/conventions/`, or an argument. |
-| `sync-agent-protocol.py` | Writes the kit's `meta/conventions/agent-protocol.md` into `AGENTS.md`, between the marked region. `--check` fails on drift and is what CI runs. A world's `AGENTS.md` is its own brief plus this region; the protocol is duplicated on purpose, because an agent may never follow a link out of the repository, and the duplication is kept honest by this tool. |
+| `sync-agent-protocol.py` | Writes the kit's `meta/agent-protocol.md` into `AGENTS.md`, between the marked region. `--check` fails on drift and is what CI runs. A world's `AGENTS.md` is its own brief plus this region; the protocol is duplicated on purpose, because an agent may never follow a link out of the repository, and the duplication is kept honest by this tool. |
 | `atlas_yaml.py` | Reads and validates `maps/atlas-features.yaml` (the reader is `yaml_subset.py`; this owns the atlas schema). |
 | `atlas_tables.py` | Renders `maps/atlas-features.md` from the YAML; `--check` fails if it is stale. |
 | `atlas_diff.py` | Compares the YAML with `HEAD` or a file; reports added, removed, moved and changed features. |
@@ -99,7 +99,7 @@ proof is `tools/verify-world.sh`; its config's is `check_config.py`.
 
 ## Atlas tools
 
-The mechanism, the data schema and the recipes are the kit's `meta/conventions/atlas.md`; a world's own frame,
+The mechanism, the data schema and the recipes are the kit's `meta/atlas.md`; a world's own frame,
 sheets and drawing rules are that world's business. Short version:
 
 ```

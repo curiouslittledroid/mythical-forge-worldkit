@@ -191,7 +191,7 @@ A fork of the kit points the sync at itself with `WORLDKIT_REPO`, which wins ove
 | the kit's conventions §7 | disclosure classes, and how a section's class is decided |
 | the kit's conventions §16.1 | how to cite a document by section |
 | `meta/site-publishing.md` | what may be published, redaction, and the audit |
-| `meta/conventions/atlas.md` | the map pipeline's four commands and its data |
+| `meta/atlas.md` | the map pipeline's four commands and its data |
 | `meta/conventions/campaign-authoring-guide.md` | how to author a thread, a Campaign, its Modules and Quests |
 | `meta/testimony-guide.md` | voice sheets, and why an account goes stale |
 | `tools/README.md` | each script in detail: what it reads, what it writes, its flags |

@@ -61,7 +61,10 @@ DOC_FILES = ("tools/README.md",
              "template/meta/site-publishing.md", "meta/site-publishing.md",
              "template/meta/tag-vocabulary-guide.md", "meta/tag-vocabulary-guide.md",
              "template/meta/testimony-guide.md", "meta/testimony-guide.md",
-             "template/meta/licensing.md", "meta/licensing.md")
+             "template/meta/licensing.md", "meta/licensing.md",
+             "template/meta/atlas.md", "meta/atlas.md",
+             "template/meta/agent-protocol.md", "meta/agent-protocol.md",
+             "template/meta/tooling.md", "meta/tooling.md")
 # The demo world, in the kit's layout or beside a world's tools/.
 DEMO_DIRS = ("template/example-world", "example-world")
 

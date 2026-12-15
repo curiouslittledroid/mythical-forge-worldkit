@@ -40,7 +40,8 @@
 #                     kit's conventions.md §7" is meta/conventions/conventions.md. Wholly the kit's,
 #                     so a document deleted upstream goes away -- which is how the capability
 #                     register left every world: it was never an author's document.
-#   meta/site-publishing.md, meta/tag-vocabulary-guide.md, meta/testimony-guide.md, meta/licensing.md
+#   meta/site-publishing.md, meta/tag-vocabulary-guide.md, meta/testimony-guide.md, meta/licensing.md,
+#   meta/atlas.md, meta/agent-protocol.md, meta/tooling.md
 #                     the kit documents that have left meta/conventions/ for meta/ (the folder is
 #                     being flattened file by file), copied by name. Wholly the kit's.
 #   meta/templates/   the canonical note templates (mirrored: this directory is wholly the kit's,
@@ -117,7 +118,7 @@ if [ "$DRY" = 0 ] && [ "$FORCE" = 0 ] && [ -z "${SYNC_REEXEC:-}" ] && [ -d "$WOR
   dirty="$(git -C "$WORLD_ROOT" status --porcelain -- \
              tools meta/templates meta/conventions \
              meta/site-publishing.md meta/tag-vocabulary-guide.md meta/testimony-guide.md \
-             meta/licensing.md site/src \
+             meta/licensing.md meta/atlas.md meta/agent-protocol.md meta/tooling.md site/src \
              site/image-prompts/README.md site/image-prompts/_style.md \
              .pi/prompts/atlas-refresh.md .pi/prompts/image-accept.md \
              .pi/prompts/image-iterate.md .pi/prompts/image-prompt.md \
@@ -352,6 +353,12 @@ mkplace "$WORLD_ROOT/meta/conventions"
   cpfile "$TMP/kit/template/meta/testimony-guide.md" "$WORLD_ROOT/meta/testimony-guide.md"
 [ -f "$TMP/kit/template/meta/licensing.md" ] && \
   cpfile "$TMP/kit/template/meta/licensing.md" "$WORLD_ROOT/meta/licensing.md"
+[ -f "$TMP/kit/template/meta/atlas.md" ] && \
+  cpfile "$TMP/kit/template/meta/atlas.md" "$WORLD_ROOT/meta/atlas.md"
+[ -f "$TMP/kit/template/meta/agent-protocol.md" ] && \
+  cpfile "$TMP/kit/template/meta/agent-protocol.md" "$WORLD_ROOT/meta/agent-protocol.md"
+[ -f "$TMP/kit/template/meta/tooling.md" ] && \
+  cpfile "$TMP/kit/template/meta/tooling.md" "$WORLD_ROOT/meta/tooling.md"
 mkplace "$WORLD_ROOT/meta/templates"
 [ -d "$TMP/kit/template/meta/templates" ] && $RS --delete "$TMP/kit/template/meta/templates/" "$WORLD_ROOT/meta/templates/"
 

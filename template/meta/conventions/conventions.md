@@ -139,7 +139,7 @@ A **zone** is the engine's lazy-hydration unit (Design 04.1 §3) and an authored
 Rules:
 
 - **The region notes define the zones.** The atlas draws them; nothing else invents one.
-  `python3 tools/atlas_yaml.py maps/atlas-features.yaml` plus the atlas check (`meta/conventions/atlas.md`)
+  `python3 tools/atlas_yaml.py maps/atlas-features.yaml` plus the atlas check (`meta/atlas.md`)
   keeps the two homes in step.
 - **Two scales, and a zone is never a site.** A continent is a zone, and each of its regions is too.
   A settlement, site or other place **is not a zone**: it carries `zone:` and its own `loc_` id. An
@@ -575,7 +575,7 @@ conventions note. Rooms, encounters and quests get templates with the campaign p
 
 Every list below is closed, and none of them is authoritative: the **schema package can be asked**,
 and its answer is what `transform` and `validate` enforce. Once it is installed
-(`meta/conventions/tooling.md` has the two lines), this prints the live lists at the version this
+(`meta/tooling.md` has the two lines), this prints the live lists at the version this
 world pins:
 
 ```bash

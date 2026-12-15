@@ -95,6 +95,9 @@ rsync -a "$ROOT/template/meta/conventions/" "$TMP/world/meta/conventions/"
   cp "$ROOT/template/meta/testimony-guide.md" "$TMP/world/meta/testimony-guide.md"
 [ -f "$ROOT/template/meta/licensing.md" ] && \
   cp "$ROOT/template/meta/licensing.md" "$TMP/world/meta/licensing.md"
+for f in atlas.md agent-protocol.md tooling.md; do
+  [ -f "$ROOT/template/meta/$f" ] && cp "$ROOT/template/meta/$f" "$TMP/world/meta/$f"
+done
 mkdir -p "$TMP/world/meta/templates"
 rsync -a "$ROOT/template/meta/templates/" "$TMP/world/meta/templates/"
 mkdir -p "$TMP/gameready"

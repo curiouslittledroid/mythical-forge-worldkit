@@ -99,8 +99,8 @@ jobs:
               world.config.yaml init-world.sh AGENTS.md README.md ROADMAP.md LICENSE \
               principles/_index.md world/_index.md maps/_index.md campaigns/_index.md \
               meta/_index.md meta/templates/npc.md meta/conventions/conventions.md \
-              meta/conventions/agent-protocol.md \
-              meta/conventions/tooling.md \
+              meta/agent-protocol.md meta/atlas.md \
+              meta/tooling.md \
               meta/site-publishing.md meta/tag-vocabulary-guide.md meta/testimony-guide.md \
               meta/licensing.md \
               .pi/prompts/new-creature.md \

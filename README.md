@@ -62,8 +62,8 @@ Then write `world.config.yaml` (**the one file a world must supply**) and start 
 config's schema is `meta/conventions/conventions.md` §2; a worked example is the demo world's config at
 `template/example-world/world.config.yaml`.
 
-**Which command to run, and when** is the runbook: `meta/conventions/tooling.md` in a world, or
-`template/meta/conventions/tooling.md` here. It maps what you just changed to the command that proves
+**Which command to run, and when** is the runbook: `meta/tooling.md` in a world, or
+`template/meta/tooling.md` here. It maps what you just changed to the command that proves
 it — the everyday loop, the pre-commit gate, publishing, and what each tool writes.
 `tools/README.md` is the script-by-script reference beside it.
 

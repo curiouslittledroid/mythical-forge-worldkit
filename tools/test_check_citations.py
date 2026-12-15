@@ -78,8 +78,8 @@ class TestFails(VaultCase):
         self.assertIn("meta/conventions/conventions.md", message)
 
     def test_a_document_that_numbers_nothing(self):
-        self.write("meta/conventions/atlas.md", "# Atlas\n## What it is\n")
-        self.write("note.md", "See `meta/conventions/atlas.md` §4.\n")
+        self.write("meta/atlas.md", "# Atlas\n## What it is\n")
+        self.write("note.md", "See `meta/atlas.md` §4.\n")
         (_, level, message), = self.issues()
         self.assertEqual("error", level)
         self.assertIn("numbers nothing", message)

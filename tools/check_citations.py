@@ -15,7 +15,7 @@ What this checks:
    error even if §4 would have been plausible.
 3. **The number exists** as a heading, or as a numbered table row (`| 14.32 |`), or the cited
    number is a prefix of one (§9 is satisfied by §9.1).
-4. **The path exists.** `meta/conventions/atlas.md` that no longer exists is an error, not a silent pass.
+4. **The path exists.** `meta/atlas.md` that no longer exists is an error, not a silent pass.
 
 Deliberately not checked: citations of the platform's specs (`Design 23 §1.1`), paths outside the
 repository, and **historical** citations — "formerly `meta/site-publishing.md` §3.4" describes where something
@@ -86,7 +86,7 @@ ALIASES = {
     "campaign-authoring-guide": "meta/conventions/campaign-authoring-guide.md",
     "thread-pattern": "meta/conventions/thread-pattern.md",
     "tag-vocabulary-guide": "meta/tag-vocabulary-guide.md",
-    "agent-protocol": "meta/conventions/agent-protocol.md",
+    "agent-protocol": "meta/agent-protocol.md",
     "licensing": "meta/licensing.md",
 }
 
@@ -207,7 +207,10 @@ VAULT_DIRS = ("world/", "campaigns/", "principles/", "maps/", "meta/", "author-d
 FLAT_DOCS = (("template/meta/site-publishing.md", "meta/site-publishing.md"),
              ("template/meta/tag-vocabulary-guide.md", "meta/tag-vocabulary-guide.md"),
              ("template/meta/testimony-guide.md", "meta/testimony-guide.md"),
-             ("template/meta/licensing.md", "meta/licensing.md"))
+             ("template/meta/licensing.md", "meta/licensing.md"),
+             ("template/meta/atlas.md", "meta/atlas.md"),
+             ("template/meta/agent-protocol.md", "meta/agent-protocol.md"),
+             ("template/meta/tooling.md", "meta/tooling.md"))
 # The same documents as a world holds them, for classifying a citation.
 FLAT_TOKENS = frozenset(world for _kit, world in FLAT_DOCS)
 

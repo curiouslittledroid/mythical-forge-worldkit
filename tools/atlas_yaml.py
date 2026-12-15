@@ -8,7 +8,7 @@ atlas **schema** and the command-line check. Standard library only.
 feature kinds or its type vocabulary: the file declares its frames, and every list-valued top-level
 key is a section. What this validates is structure — a frame an entry names must be declared, an id
 must be unique, geometry must be well formed — not a world's taxonomy. See
-`meta/conventions/atlas.md`.
+`meta/atlas.md`.
 
     python3 tools/atlas_yaml.py maps/atlas-features.yaml
 
