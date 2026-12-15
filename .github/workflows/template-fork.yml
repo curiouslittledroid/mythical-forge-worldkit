@@ -101,7 +101,7 @@ jobs:
               meta/_index.md meta/templates/npc.md meta/conventions/conventions.md \
               meta/conventions/licensing.md meta/conventions/agent-protocol.md \
               meta/conventions/tooling.md \
-              meta/site-publishing.md meta/tag-vocabulary-guide.md \
+              meta/site-publishing.md meta/tag-vocabulary-guide.md meta/testimony-guide.md \
               .pi/prompts/new-creature.md \
               tools/lint.py tools/check_config.py tools/verify-world.sh tools/sync-tooling.sh \
               tools/LICENSE tools/LICENSE-CONTENT \

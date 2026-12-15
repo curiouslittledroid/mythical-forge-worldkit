@@ -91,6 +91,8 @@ rsync -a "$ROOT/template/meta/conventions/" "$TMP/world/meta/conventions/"
   cp "$ROOT/template/meta/site-publishing.md" "$TMP/world/meta/site-publishing.md"
 [ -f "$ROOT/template/meta/tag-vocabulary-guide.md" ] && \
   cp "$ROOT/template/meta/tag-vocabulary-guide.md" "$TMP/world/meta/tag-vocabulary-guide.md"
+[ -f "$ROOT/template/meta/testimony-guide.md" ] && \
+  cp "$ROOT/template/meta/testimony-guide.md" "$TMP/world/meta/testimony-guide.md"
 mkdir -p "$TMP/world/meta/templates"
 rsync -a "$ROOT/template/meta/templates/" "$TMP/world/meta/templates/"
 mkdir -p "$TMP/gameready"

@@ -205,7 +205,8 @@ VAULT_DIRS = ("world/", "campaigns/", "principles/", "maps/", "meta/", "author-d
 # The kit's world-facing documents that have moved OUT of `meta/conventions/` to `meta/` (the
 # folder is being flattened file by file). (kit path, world path).
 FLAT_DOCS = (("template/meta/site-publishing.md", "meta/site-publishing.md"),
-             ("template/meta/tag-vocabulary-guide.md", "meta/tag-vocabulary-guide.md"))
+             ("template/meta/tag-vocabulary-guide.md", "meta/tag-vocabulary-guide.md"),
+             ("template/meta/testimony-guide.md", "meta/testimony-guide.md"))
 # The same documents as a world holds them, for classifying a citation.
 FLAT_TOKENS = frozenset(world for _kit, world in FLAT_DOCS)
 

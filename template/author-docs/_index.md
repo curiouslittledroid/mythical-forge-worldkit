@@ -19,6 +19,7 @@ is extracted by the transformer or published to the site.
 - [[names]] — the placeholder table, generated from every note's `name_status`.
 - [[site]] — what this world's site is, and the `site-vocabulary` block the exporter reads.
 - [[tag-vocabulary]] — the tags this world's notes may carry, and which of them earn an index page.
+- [[testimony]] — this world's testimony device: its book, its cast and its worked example.
 
 ## Links
 

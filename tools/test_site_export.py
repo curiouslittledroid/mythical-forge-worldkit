@@ -634,7 +634,7 @@ class TestProseShape(SiteCase):
 
 
 class TestTestimony(SiteCase):
-    """A `## Testimony` section is lifted into frontmatter (meta/conventions/testimony.md section 3.4)."""
+    """A `## Testimony` section is lifted into frontmatter (meta/testimony-guide.md §1.1)."""
 
     ACCOUNT = (
         "## Testimony\n**Disclosure:** open\n"

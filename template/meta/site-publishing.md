@@ -163,11 +163,11 @@ do. Both answers are the world's and live in the `site-vocabulary` block, in the
 - **Tags are outside the changelog hash.** Refiling a note is not a lore revision. Tags are inside
   the keystone scan, though: a sealed term in a tag is a hit like any other.
 
-**Voice:** lore pages in third person, present tense; the landing and About pages in direct address ("you"). **The one exception is testimony** (`meta/conventions/testimony.md` section 3.4), which is first person by definition and always attributed to a named teller.
+**Voice:** lore pages in third person, present tense; the landing and About pages in direct address ("you"). **The one exception is testimony** (`meta/testimony-guide.md` §1.1), which is first person by definition and always attributed to a named teller.
 
-**Testimony and voice sheets** (`meta/conventions/testimony.md` §3.4 and §3.5) are the site's
-one first-person device and the two checks that guard it. They are in `testimony.md`, because they
-are about the *writing* rather than the page.
+**Testimony and voice sheets** (`meta/testimony-guide.md` §1.1 and §1.2) are the site's one
+first-person device and the two checks that guard it. They are in `meta/testimony-guide.md`, because
+they are about the *writing* rather than the page.
 
 ## 4. The landing page
 
@@ -266,5 +266,5 @@ gh workflow run site.yml -f publish=true
 ## Links
 
 - `conventions.md` §7 — the disclosure classes the publish axis rests on
-- `testimony.md` — the accounts, the voice sheets and the two checks
+- `meta/testimony-guide.md` — the accounts, the voice sheets and the two checks
 - a world's own site note — its audience, its landing copy, its visual direction and its launch state
