@@ -165,7 +165,7 @@ A world that vendors the kit receives both at `tools/LICENSE` and `tools/LICENSE
 MIT requires its notice to travel with every copy — and a world's `tools/` is a copy. A world's own
 lore stays the world's, under the world's own `LICENSE`.
 
-**`template/meta/conventions/licensing.md` is the reasoning:** why MIT and not Apache-2.0 or the GPL,
+**`template/meta/licensing.md` is the reasoning:** why MIT and not Apache-2.0 or the GPL,
 why CC BY and not BY-SA, why a world starts restrictive, and how the notices are enforced rather
-than declared. It is world-facing (a world holds it at `meta/conventions/licensing.md`), because a
+than declared. It is world-facing (a world holds it at `meta/licensing.md`), because a
 world author has to know what they inherit and what they may not relicence.

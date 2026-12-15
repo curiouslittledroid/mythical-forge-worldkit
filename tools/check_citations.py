@@ -87,7 +87,7 @@ ALIASES = {
     "thread-pattern": "meta/conventions/thread-pattern.md",
     "tag-vocabulary-guide": "meta/tag-vocabulary-guide.md",
     "agent-protocol": "meta/conventions/agent-protocol.md",
-    "licensing": "meta/conventions/licensing.md",
+    "licensing": "meta/licensing.md",
 }
 
 # A line can opt out: fixture text in a test, or an example of a BAD citation in documentation.
@@ -206,7 +206,8 @@ VAULT_DIRS = ("world/", "campaigns/", "principles/", "maps/", "meta/", "author-d
 # folder is being flattened file by file). (kit path, world path).
 FLAT_DOCS = (("template/meta/site-publishing.md", "meta/site-publishing.md"),
              ("template/meta/tag-vocabulary-guide.md", "meta/tag-vocabulary-guide.md"),
-             ("template/meta/testimony-guide.md", "meta/testimony-guide.md"))
+             ("template/meta/testimony-guide.md", "meta/testimony-guide.md"),
+             ("template/meta/licensing.md", "meta/licensing.md"))
 # The same documents as a world holds them, for classifying a citation.
 FLAT_TOKENS = frozenset(world for _kit, world in FLAT_DOCS)
 

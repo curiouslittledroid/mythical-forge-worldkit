@@ -155,5 +155,5 @@ By contributing, you agree that your contribution is licensed under the kit's ow
 agreement — there is no CLA — which means you must have the right to contribute what you send: your
 own work, or work whose licence permits this use.
 
-The kit's `licensing.md` (vendored into a world at `meta/conventions/licensing.md`) explains the
+The kit's `licensing.md` (vendored into a world at `meta/licensing.md`) explains the
 split, and why it is a split.
