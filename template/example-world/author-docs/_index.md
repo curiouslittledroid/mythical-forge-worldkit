@@ -16,6 +16,7 @@ worked example of the folder a real world fills in.
 
 - [[canon-digest]] — the one-page summary of the demo world
 - [[names]] — the placeholder table and the naming rules
+- [[open-questions]] — what is unresolved, and what waits on the platform
 - [[calendar]], [[timeline]] — the chronology and the eras the tools read
 - [[site-decisions]] — the site's vocabularies
 - [[campaign-authoring-guide]] — the pointer to the kit's own guide

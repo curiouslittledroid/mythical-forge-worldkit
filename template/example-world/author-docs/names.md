@@ -33,9 +33,3 @@ so change that field and rebuild this list rather than editing a row by hand.
 | [[idra-vance]] | The enforcer who replaces a failed clerk | [[the-creditors-clerks]] |
 | [[dustport]], [[saltmarch]], [[vigil]] | The three towns on [[the-reach]] | `world/places/` |
 | [[the-dust-ferrymen]], [[the-creditors-clerks]] | The guild and the collection office | `world/factions/` |
-
-## Agreed
-
-| Name | Refers to |
-|---|---|
-| The Ferryman's Debt | The demo's thread, its Campaign, and the title of the world |
