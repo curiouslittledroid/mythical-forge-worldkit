@@ -30,7 +30,8 @@ kit's `meta/conventions/conventions.md` §3); how `world/` is organised inside i
 | the kit's `meta/conventions/conventions.md` | **The rules:** layout, ids, frontmatter, engine blocks, disclosure, status. |
 | `meta/conventions/` | Every world-facing kit document, at the pinned version. Written by the sync, never by hand. |
 | `meta/world-conventions.md` | **This world's choices** on top of those rules: its folder shape, the headings it adds, its vocabularies, its keystones. |
-| `meta/` | This world's own decisions: `meta/canon-digest.md`, `meta/names.md`, `meta/open-questions.md`, `meta/mechanics-gap-register.md`, the site notes. Never extracted by the transformer. |
+| `meta/` | This world's decisions the tools find by id: `meta/canon-digest.md`, `meta/names.md`, the site notes. Never extracted by the transformer. |
+| `author-docs/` | Documents the worldkit supplies for the author to fill in: `author-docs/open-questions.md`, `author-docs/mechanics-gap-register.md`. Seeded when the world is created, **never overwritten by a sync**. Never extracted by the transformer. |
 | `principles/` | The four notes that decide what the world is. **Nothing else can be written well until they are answered.** |
 | `world/`, `campaigns/` | The lore. **The transformer scans these two only.** |
 | `maps/` | Coordinate data and the atlas. |
@@ -94,7 +95,7 @@ The session protocol is the same for every step; only the class of work changes.
 | 1b | The conflicts between the fall and the present | Creative | Not started | `world/history/` era and war notes | 1 |
 | 2 | Powers, places and their people | Creative | Not started | `world/places/`, `world/factions/`, `world/npcs/`, the interdependence matrix | 0b, 1 |
 | 2a | Pilot one slice through the pipeline | Coding | Not started | a Game Ready Repository slice, `meta/pilot-findings.md` | 2 |
-| 2b | Mechanics gap register | Coding | Not started | `meta/mechanics-gap-register.md` | 2a |
+| 2b | Mechanics gap register | Coding | Not started | `author-docs/mechanics-gap-register.md` | 2a |
 | 2c | Platform request hand-off | Mixed | Not started | the requests and their recorded answers | 2b |
 | 2d | The lore and disclosure model | Mixed | Not started | `disclosure:` on every note, `tools/disclosure.py` green | 2b |
 | 2e | Retire `visibility` (only a world older than the model has it) | Coding | Done (nothing to do) | — | 2d |
@@ -264,14 +265,14 @@ its scenarios, its engine blocks) and it passes the same checks yours will.
 - **Goal:** list every mechanic the world needs and classify whether the engine can express it, so
   you stop designing things it cannot run. **Design within what the engine can run.**
 - **Read first:** `meta/conventions/conventions.md` §9–§11 (the vocabulary the engine does have),
-  `meta/mechanics-gap-register.md` (this world's rows — start it here), the world's rule-heavy notes,
+  `author-docs/mechanics-gap-register.md` (this world's rows — start it here), the world's rule-heavy notes,
   `meta/pilot-findings.md`.
 - **Context to carry:** the engine is **closed over the SRD**. It cannot author new spells, feats,
   classes or item properties. Flags, Facts, Effects, World Events and `authority` levels are what
   exist.
 - **Classes:** **A** expressible with the current vocabulary; **B** needs a closed-vocabulary
   extension (a platform release); **C** needs rules-engine support; **D** reshape or drop it in lore.
-- **Produce:** `meta/mechanics-gap-register.md` with one row per mechanic, and the load-bearing ones
+- **Produce:** `author-docs/mechanics-gap-register.md` with one row per mechanic, and the load-bearing ones
   written up as platform requests.
 - **Done when:** every mechanic is classified, and each B or C item has either a written request or a
   lore change.
@@ -282,7 +283,7 @@ its scenarios, its engine blocks) and it passes the same checks yours will.
 
 - **Goal:** get the load-bearing requests in front of the platform repository, and record its answers
   so Steps 14 and 15 know what can be converted.
-- **Read first:** `meta/mechanics-gap-register.md`; the platform repository's own contribution rules
+- **Read first:** `author-docs/mechanics-gap-register.md`; the platform repository's own contribution rules
   (find out whether it takes issues, specs or pull requests **before** writing).
 - **Context to carry:** the platform is a separate repository. This step is **delivery and response**,
   not design: the register is the source, this step carries it.
@@ -300,7 +301,7 @@ its scenarios, its engine blocks) and it passes the same checks yours will.
 - **Goal:** settle how the codex's knowledge reaches the agents, the narrator and the player: who **in
   the world** could know a thing, and **whether and how** the narrator may disclose it.
 - **Read first:** the kit's `meta/conventions/conventions.md` §7 (the model, in full) and §9.5; the worldkit's
-  `meta/conventions/campaign-authoring-guide.md`; `meta/mechanics-gap-register.md`.
+  `meta/conventions/campaign-authoring-guide.md`; `author-docs/mechanics-gap-register.md`.
 - **Context to carry:** **audience** (who knows it, by group and tier) and **disclosure** (how the
   narrator may release it) are **separate axes**. The classes are `open`, `earned` and `sealed`;
   unmarked content fails closed as `earned`; a note's Summary and Details state only open content,
@@ -375,7 +376,7 @@ its scenarios, its engine blocks) and it passes the same checks yours will.
 
 - **Goal:** describe how magic (or technology, or whatever moves this world) actually looks: how it is
   learned, what it costs, how it scars, who polices it, who is blamed.
-- **Read first:** the world's magic notes; `meta/mechanics-gap-register.md` — **check every cost
+- **Read first:** the world's magic notes; `author-docs/mechanics-gap-register.md` — **check every cost
   against it**, because the engine cannot author a new mechanic.
 - **Questions to grill, per tradition:** how it is learned (schools, apprenticeships, inheritance,
   bargains); its signature costs (body, memory, years, sleep, luck); how it scars the land; the public
@@ -390,7 +391,7 @@ its scenarios, its engine blocks) and it passes the same checks yours will.
 ### Step 7: Relics and objects of power
 
 - **Goal:** what the old world left behind, what it does, what it costs and who wants it.
-- **Read first:** the world's history and materials notes; `meta/mechanics-gap-register.md`.
+- **Read first:** the world's history and materials notes; `author-docs/mechanics-gap-register.md`.
 - **Context to carry:** **relics are an SRD item plus narrative.** No new mechanical properties. Every
   relic records its **SRD base** in the standard body line (the kit's `meta/conventions/conventions.md` §9.6);
   if the library has no match, write `[OPEN]` with the nearest equivalent in words and keep
@@ -424,7 +425,7 @@ its scenarios, its engine blocks) and it passes the same checks yours will.
 ### Step 9: Daily life
 
 - **Goal:** the texture of ordinary life: what people eat, drink, earn, fear and pay.
-- **Read first:** the world's place, society and materials notes; `meta/mechanics-gap-register.md`;
+- **Read first:** the world's place, society and materials notes; `author-docs/mechanics-gap-register.md`;
   the kit's `meta/conventions/conventions.md` (the calendar maps onto the engine's day counter).
 - **Questions to grill:** food and agriculture; water and fuel (scarcity is where the plots are);
   housing and clothing; disease and medicine; law and punishment; the calendar and its holidays;
@@ -525,7 +526,7 @@ its scenarios, its engine blocks) and it passes the same checks yours will.
 - **Goal:** the deterministic path from the codex to the Game Ready Repository, reliably enough to run
   in CI.
 - **Read first:** the kit's `meta/conventions/conventions.md` §9–§11; `meta/pilot-findings.md`;
-  `meta/mechanics-gap-register.md`; the engine's own content model, in the platform repository.
+  `author-docs/mechanics-gap-register.md`; the engine's own content model, in the platform repository.
 - **Context to carry:** **the kit owns this.** `tools/transform.mjs`, `tools/validate-world.mjs`,
   `tools/thread-check.mjs` and `tools/simulate-world.mjs` are vendored, not written here; this step is
   the world supplying what they read (notes, config, flags, scenarios) and proving the result. A world
@@ -563,7 +564,7 @@ its scenarios, its engine blocks) and it passes the same checks yours will.
 
 - **Goal:** convert only the lore a campaign uses, and design that campaign's modules.
 - **Read first:** the kit's `meta/conventions/campaign-authoring-guide.md` (the how-to); `world/flags.md`;
-  `meta/mechanics-gap-register.md` (what the engine can express); the kit's `meta/conventions/thread-pattern.md` §8.
+  `author-docs/mechanics-gap-register.md` (what the engine can express); the kit's `meta/conventions/thread-pattern.md` §8.
 - **Context to carry:** campaigns are separate design sessions. Unconverted lore stays prose. A
   converted note's `status` moves to `engine-ready`.
 - **Tasks, per campaign:** arm the threads it uses; set the stage each begins at; write Modules whose
@@ -623,7 +624,7 @@ Separate sessions, once the steps above can support them:
 
 ## 4. Known open items
 
-Carry these into the step that settles them. Also keep `meta/open-questions.md` current; it is the
+Carry these into the step that settles them. Also keep `author-docs/open-questions.md` current; it is the
 vault's own list, and this section is the roadmap's.
 
 - `REPLACE` — nothing yet. Every open item this world opens should be added here with the step that

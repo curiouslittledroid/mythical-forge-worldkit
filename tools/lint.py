@@ -102,7 +102,7 @@ EXCLUDE_DIRS = {".git", ".obsidian", "node_modules", ".trash", "tools", "meta/te
                 # specs written for the platform repository. Neither is a vault note: the kit is
                 # not a world, and only its `verify-kit.sh` fixture vault is linted.
                 "docs", "meta/platform-requests"}
-SCOPE_DIRS = {"principles", "world", "campaigns", "maps", "meta"}
+SCOPE_DIRS = {"principles", "world", "campaigns", "maps", "meta", "author-docs"}
 
 AMERICAN = {  # American spelling -> British (AGENTS.md writing conventions)
     "color": "colour", "colors": "colours", "favor": "favour", "favors": "favours",

@@ -1,7 +1,7 @@
 # Amendments & Roadmap Delta — Hollowfall platform requests (Step 2c)
 
-> **Status:** **APPLIED 2026-11-02** (codex-authored; owner-approved and applied in `mythical-forge`). This is the delivery form of the Hollowfall codex's [Mechanics Gap Register](../mechanics-gap-register.md) (PR-1…PR-16, PF-1…PF-7, M1–M24). Nothing here is applied to any platform spec or task; the platform owner applies it. Modelled on `docs/design-reviews/Design 23 - Amendments & Roadmap Delta.md`.
-> **Source:** `meta/mechanics-gap-register.md` (the register, which stays authoritative for *why*) and `meta/platform-requests/Design 24 - Lore, Disclosure & the Knowledge Ledger.md` (the new subsystem).
+> **Status:** **APPLIED 2026-11-02** (codex-authored; owner-approved and applied in `mythical-forge`). This is the delivery form of the Hollowfall codex's Mechanics Gap Register (`author-docs/mechanics-gap-register.md` in that codex) (PR-1…PR-16, PF-1…PF-7, M1–M24). Nothing here is applied to any platform spec or task; the platform owner applies it. Modelled on `docs/design-reviews/Design 23 - Amendments & Roadmap Delta.md`.
+> **Source:** `author-docs/mechanics-gap-register.md` (the register, which stays authoritative for *why*) and `meta/platform-requests/Design 24 - Lore, Disclosure & the Knowledge Ledger.md` (the new subsystem).
 > **Companions:** Design 24 (§1–§11) · proposed ADRs 0008 and 0009 in `adr/`.
 > **Legend:** `[ ]` open · `[~]` in progress · `[x]` applied · `[!]` blocked on a decision. All items start `[ ]`.
 > **Verification:** every claim about the current code below was checked against `packages/authored-content` on **2026-11-02**. Re-check before applying.

@@ -63,8 +63,8 @@ One note per creature in `world/creatures/<slug>.md`, from `meta/templates/creat
 Then update, each fact in **one home**:
 - the biome's own note: its row and its hazards;
 - `world/creatures/_index.md`: each creature added to the world's own index table;
-- `meta/names.md` for a new placeholder, `meta/open-questions.md` for anything `[OPEN]`;
-- `meta/mechanics-gap-register.md` only if the creature needs a mechanic the engine cannot express.
+- `meta/names.md` for a new placeholder, `author-docs/open-questions.md` for anything `[OPEN]`;
+- `author-docs/mechanics-gap-register.md` only if the creature needs a mechanic the engine cannot express.
 
 ## 4. Check, then report
 Run, and fix every failure: `python3 tools/lint.py`, `python3 tools/check_citations.py`, then

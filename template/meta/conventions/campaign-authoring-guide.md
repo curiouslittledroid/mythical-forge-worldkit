@@ -49,9 +49,9 @@ A **block** is a fenced `engine` code block of YAML inside a note. The transform
 
 ```engine
 kind: FACTION
-id: faction_crimson_league
-name: The Crimson League
-summary: "A scattered druidic network repairing the leylines and watching for the Choir."
+id: faction_dust_ferrymen
+name: The Dust Ferrymen
+summary: "Dustport's guild of ferrymen. It stands surety for its members' debts when it is asked early."
 ```
 ~~~
 
@@ -123,17 +123,17 @@ home: loc_dustport
  
  ```engine-example
 kind: WANT
-id: want_reed_cover_the_skim
+id: want_reed_clear_his_debt
+_thread: ferry
 npc_id: npc_tomas_reed
 priority: 1
-desire: "Cover his skim before the Wardens' audit."
-stakes: "If the audit finds the shortfall, he is stripped and handed to the Quiet Rooms."
-urgent_when: { day_reached: 5 }
-deadline_days: 35
-on_deadline:
-  - { set_flag: { flag: licence_sold_to_highest } }
-methods: [PERSUADE, HIRE, STEAL]
-forbidden: [VIOLENCE]
+desire: "Clear his water-debt before the clerk comes for him."
+stakes: "He has no plan. The clerk has a deadline."
+urgent_when: { flag_set: { flag: ferry_armed } }
+methods: [PERSUADE, HIRE, STEAL, FLEE]
+forbidden: []
+resolution_paths: [quest_ferry_pay_the_debt, quest_ferry_smuggle_him_out, quest_ferry_buy_him_back]
+authority: OPEN
 ```
 ~~~
 

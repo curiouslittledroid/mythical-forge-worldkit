@@ -194,7 +194,7 @@ def context(text: str, pos: int) -> str:
     return text[start:pos]
 
 
-VAULT_DIRS = ("world/", "campaigns/", "principles/", "maps/", "meta/")
+VAULT_DIRS = ("world/", "campaigns/", "principles/", "maps/", "meta/", "author-docs/")
 
 
 def vaultish(token: str) -> bool:

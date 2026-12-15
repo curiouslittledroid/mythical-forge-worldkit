@@ -9,8 +9,8 @@ engine: false
 
 # World Notes
 
-**Summary:** The vault's contents, and the world's own working documents: the notes the tools find by id, the decisions about
-the public site, and the registers a session keeps up to date. None of this is lore.
+**Summary:** The vault's contents, and this world's own notes: the notes the tools find by id, and the decisions about
+the public site. The registers the kit seeds for you to fill in are in `author-docs/`. None of this is lore.
 
 - [[flags|World Flags]] — the effect-only flags (in `world/`)
 - [[calendar]], [[timeline]] — the chronology and the eras
@@ -18,7 +18,8 @@ the public site, and the registers a session keeps up to date. None of this is l
 - [[tag-vocabulary]] — which tags earn an index page
 - [[world-conventions]] — the world's decisions on top of the kit's rules
 - [[canon-digest]] — the one-page summary a fresh session reads first
-- [[open-questions]], [[mechanics-gap-register]], [[names]] — the working registers
+- [[open-questions]], [[mechanics-gap-register]] — the registers you fill in, in `author-docs/`
+- [[names]] — the generated placeholder table
 - [[campaign-authoring-guide]], [[testimony-guide]], [[world-events-design]] — pointers to the
   kit's documents
 

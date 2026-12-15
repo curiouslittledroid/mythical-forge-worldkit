@@ -26,8 +26,8 @@ A **deterministic transformer** extracts those entities from the codex.
 4. **Structure and ids first; convert only what a campaign uses.**
 5. **Closed vocabularies are not extended in the codex.** If a note needs a relationship kind, flag,
    effect, tactic, descriptor or mechanic the engine lacks, log it in the world's
-   `meta/mechanics-gap-register.md`. Never invent it in an engine block. The engine cannot author new
-   spells, feats, classes or item properties.
+   `author-docs/mechanics-gap-register.md`. Never invent it in an engine block. The engine cannot
+   author new spells, feats, classes or item properties.
 6. **Never author derived or stamped values:** no `hp`, `ac`, `bab`, `cr`, and no `author_id` or
    `world_id` (except `world_id` inside a CAMPAIGN block, where the schema requires it).
 7. **No canon in Dataview queries.** Agents cannot render them. Dashboards are convenience only.
@@ -49,13 +49,14 @@ The **top-level contracts** are fixed, because the tooling depends on them:
 ├── world/              THE LORE. The transformer scans this.
 ├── campaigns/<id>/     campaigns, modules, sites, quests. The transformer scans this.
 ├── maps/               coordinate data, the atlas and images
-├── meta/               the world's own decisions, templates and registers. Never extracted.
+├── meta/               the world's own decisions, templates and reference documents. Never extracted.
+├── author-docs/        the kit's skeletons the author fills in. Never extracted, never overwritten.
 ├── site/               the public player-facing site, if the world publishes one. Never extracted.
 └── tools/              the kit's scripts, plus tools/local/ for the world's own
 ```
 
 - The transformer scans **`world/` and `campaigns/` only**. `meta/` (including templates and
-  examples) is never extracted.
+  examples) and `author-docs/` are never extracted.
 - **How `world/` is organised inside is the world's business.** The tooling needs the directory and
   nothing else: the folder names in a world describe that world's shape, and a world with no gods
   has no `gods/`.
@@ -465,9 +466,9 @@ Rules:
 
 Some world properties have no engine field. **Do not invent one.** §9.6 covers a value the engine
 will have later, and `thread-pattern.md` carries the structural patterns already in force as `CP-`
-cards. Classify the rest in your own `meta/mechanics-gap-register.md`, which is where a world records
-the gaps *it* hits and the workaround in force. What the engine does about them is the kit owner's
-call, not a world's.
+cards. Classify the rest in your own `author-docs/mechanics-gap-register.md`, which is where a world
+records the gaps *it* hits and the workaround in force. What the engine does about them is the kit
+owner's call, not a world's.
 
 ### 9.8 Threads, flags, Campaigns and Modules
 
@@ -613,10 +614,11 @@ one, which is here so you can read rather than run.
 closed vocabularies stay closed (`conventions.md` §2, item 5): a note that needs a mechanic the engine
 lacks uses the vocabulary that does exist, writes the value it needs in the **standard body line** if
 the field is coming (§9.6), uses the stand-in pattern in force if one exists (§9.7), and **logs it in
-`meta/mechanics-gap-register.md`** with the workaround. That log is a **request**, not a decision: a
-world cannot extend a closed vocabulary by naming what it is missing, and the catalogue of what the
-platform has been asked for is the kit owner's, kept with the platform rather than in the vault. The
-kit never assumes a gap is universal — a mechanic one world needs may be irrelevant to another.
+`author-docs/mechanics-gap-register.md`** with the workaround. That log is a **request**, not a
+decision: a world cannot extend a closed vocabulary by naming what it is missing, and the catalogue
+of what the platform has been asked for is the kit owner's, kept with the platform rather than in the
+vault. The kit never assumes a gap is universal — a mechanic one world needs may be irrelevant to
+another.
 
 ## 14. Obsidian setup
 

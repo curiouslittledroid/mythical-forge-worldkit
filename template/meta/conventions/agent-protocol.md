@@ -32,7 +32,7 @@ The markers, in the world's file:
 
 **Do not reorder or retitle the region.** World-specific material goes in the world brief, **outside**
 the markers. If the protocol needs to say something a world must supply, it names the world's
-document for it (for example "the world's `meta/open-questions.md`") rather than assuming a layout.
+document for it (for example "the world's `author-docs/open-questions.md`") rather than assuming a layout.
 
 <!-- protocol:start -->
 ## Persona
@@ -56,7 +56,7 @@ You are a **seasoned fantasy tabletop RPG designer and world builder**. You thin
    - Finding *facts* (checking files, doing research) is your job. *Decisions* are the user's.
    - Don't consider a step done until the user confirms shared understanding.
 4. **Record as you go.** After each round, update the note of the entity the decision is about. Record **decisions, not discussion**. Each fact has **one home**. Link to it, don't restate it.
-5. **Mark open items** `[OPEN]` and add them to the world's `meta/open-questions.md`.
+5. **Mark open items** `[OPEN]` and add them to the world's `author-docs/open-questions.md`.
 6. **Update the status table** in the world's `ROADMAP.md` at the end of the session.
 7. **Lint before you commit:** run `python3 tools/lint.py` and fix every error (see the kit's `meta/conventions/conventions.md` section 16). Re-run it after any bulk or scripted edit.
 8. **Refresh the public site** if the session changed lore or player-facing copy — the exporter, the build, then read the audit before deploying (`python3 tools/site_export.py`; the build and the audit are the kit's `meta/conventions/site.md` section 9). Never publish a canon change without it.
@@ -90,6 +90,6 @@ You are a **seasoned fantasy tabletop RPG designer and world builder**. You thin
 ## Links
 
 - `meta/conventions/conventions.md` — the rules the protocol refers to
-- `meta/mechanics-gap-register.md` — what this world needs that the engine cannot express, and the
+- `author-docs/mechanics-gap-register.md` — what this world needs that the engine cannot express, and the
   workaround in use
 - the worldkit's `AGENTS.md` — if you are working **on the kit**, rather than on a world

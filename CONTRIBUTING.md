@@ -54,7 +54,7 @@ know what it may not relicence.
 
 When the platform ships a release, `meta/platform-requests/engine-capability-register.md` is where it lands: move the
 request out of the catalogue, record what actually shipped, and re-classify the rows it changes. A
-world's own `meta/mechanics-gap-register.md` lists which requests **its** lore was waiting on, so it
+world's own `author-docs/mechanics-gap-register.md` lists which requests **its** lore was waiting on, so it
 can find its own work without re-reading the catalogue.
 
 ## Release

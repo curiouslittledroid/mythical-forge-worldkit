@@ -40,7 +40,10 @@ from pathlib import Path
 import yaml_subset
 
 # The vault directories a note id can live in. A world does not renames these (D13).
-SCOPE_DIRS = ("principles", "world", "campaigns", "maps", "meta")
+# `author-docs/` holds the documents the worldkit supplies for the author to fill in: the registers
+# and open questions. They carry ids like any note, and the tools must find them by id, but they are
+# never extracted, never published, and a sync never overwrites them.
+SCOPE_DIRS = ("principles", "world", "campaigns", "maps", "meta", "author-docs")
 
 FEATURES = {"site", "atlas", "testimony", "voice"}
 SPELLING = {"british", "american", "off"}

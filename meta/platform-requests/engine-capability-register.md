@@ -9,7 +9,7 @@ with the other material written *for the platform*, and **not** in `template/met
 world receives it, and a world cannot be given a say in what the platform supports by being handed
 its open questions.
 
-A world keeps its own `meta/mechanics-gap-register.md`, the gaps *that world* hits, numbered `M1…`.
+A world keeps its own `author-docs/mechanics-gap-register.md`, the gaps *that world* hits, numbered `M1…`.
 It is a request log, not a catalogue: the kit owner decides whether an entry becomes a platform
 request, and that decision is recorded here. A world may quote an id from this file (`PR-10`,
 `CP-8`) in its own notes, because those ids are stable.
@@ -289,5 +289,5 @@ world holds the document a name refers to, not where this file sits.
 - `meta/conventions/thread-pattern.md` — the graph the Conditions and Effects move
 - `meta/conventions/campaign-authoring-guide.md` — the authoring how-to
 - `meta/conventions/site.md` — what reaches the public site
-- `meta/mechanics-gap-register.md` — which of these requests **this** world's lore is waiting on
+- `author-docs/mechanics-gap-register.md` — which of these requests **this** world's lore is waiting on
 - `world/flags.md` — the world's declared effect-only flags

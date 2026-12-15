@@ -21,7 +21,7 @@ the kit's `meta/conventions/agent-protocol.md`, never the copy. Everything above
 | the kit's `meta/conventions/conventions.md` | **The rules:** layout contracts, ids, frontmatter, engine blocks, disclosure, status values. Follow it for every note. |
 | `meta/conventions/` | **The kit's documents, in the vault.** Every world-facing document the kit publishes, at the pinned version: `meta/conventions/conventions.md`, `meta/conventions/site.md`, `meta/conventions/thread-pattern.md`, `meta/conventions/testimony.md`, `meta/conventions/tag-vocabulary.md`, `meta/conventions/atlas.md`, `meta/conventions/campaign-authoring-guide.md`, `meta/conventions/agent-protocol.md`, `meta/conventions/tooling.md` (which script to run, and when) — and whatever a future release adds, which is the point of reading this folder rather than a list. They are **wholly the kit's**: written by the sync, never by hand, and never linted as notes (they carry no frontmatter and no id). Cite one by name and section, never by wikilink. |
 | `meta/world-conventions.md` | **This world's choices** on top of those rules: its identity, its folder shape, the headings it adds, its vocabularies, its keystones. |
-| `meta/mechanics-gap-register.md` | The gaps **this** world hits, and the workaround in use. A request log: what the engine supports is not ours to decide. |
+| `author-docs/mechanics-gap-register.md` | The gaps **this** world hits, and the workaround in use. A request log: what the engine supports is not ours to decide. |
 | the kit's `meta/conventions/site.md` + `meta/site.md` | How a site is generated (the kit's) and this world's pages, navigation and visual direction (ours). |
 | the kit's `meta/conventions/campaign-authoring-guide.md` | **How to author a thread, a Campaign, its Modules and Quests.** The how-to; the world's own design note is the why. |
 | `meta/templates/` | One template per note type, **vendored from the kit and mirrored by the sync**: never add a file here, it will be deleted. This world's own examples go elsewhere in `meta/`. |
@@ -110,7 +110,7 @@ You are a **seasoned fantasy tabletop RPG designer and world builder**. You thin
    - Finding *facts* (checking files, doing research) is your job. *Decisions* are the user's.
    - Don't consider a step done until the user confirms shared understanding.
 4. **Record as you go.** After each round, update the note of the entity the decision is about. Record **decisions, not discussion**. Each fact has **one home**. Link to it, don't restate it.
-5. **Mark open items** `[OPEN]` and add them to the world's `meta/open-questions.md`.
+5. **Mark open items** `[OPEN]` and add them to the world's `author-docs/open-questions.md`.
 6. **Update the status table** in the world's `ROADMAP.md` at the end of the session.
 7. **Lint before you commit:** run `python3 tools/lint.py` and fix every error (see the kit's `meta/conventions/conventions.md` section 16). Re-run it after any bulk or scripted edit.
 8. **Refresh the public site** if the session changed lore or player-facing copy — the exporter, the build, then read the audit before deploying (`python3 tools/site_export.py`; the build and the audit are the kit's `meta/conventions/site.md` section 9). Never publish a canon change without it.

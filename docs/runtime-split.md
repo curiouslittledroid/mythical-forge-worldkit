@@ -4,7 +4,7 @@
 `meta/conventions/tooling.md` (which command, when) and the setup paragraph of `README.md`, which
 this decision will eventually settle.
 
-Evidence measured against `hollowfall-codex` at the `v3.4.2` pin, 2026-12-14. Line counts are that
+Evidence measured against `<world>-codex` at the `v3.4.2` pin, 2026-12-14. Line counts are that
 world's vendored `tools/`, which is a faithful copy of the kit's at the pin.
 
 ## The question, stated honestly

@@ -77,7 +77,7 @@ TAG_LABELS: dict[str, str] = {}
 TAKEN_RE: "re.Pattern[str]" = re.compile(r"\bCY\s*(\d{2,4})\b")
 
 # Link targets that are design material, not lore: the link goes, the words stay.
-INFRASTRUCTURE_PREFIXES = ("campaigns/", "world/plot-web/", "meta/", "maps/", "principles/")
+INFRASTRUCTURE_PREFIXES = ("campaigns/", "world/plot-web/", "meta/", "author-docs/", "maps/", "principles/")
 INFRASTRUCTURE_FILES: set[str] = set()
 
 # A layered history event: the three attributed views that publish, and the one that never does.
