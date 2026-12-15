@@ -182,7 +182,7 @@ its scenarios, its engine blocks) and it passes the same checks yours will.
   versions** and the **real truth**, and place them on a dated timeline. This is the step that makes
   "layered secrets" mechanical: the same event, known differently by different people.
 - **Read first:** the kit's `meta/conventions/conventions.md` §7 (audience and disclosure); `principles/pillars.md`;
-  `meta/timeline.md`; `example-world/meta/timeline.md` (the demo world's dated events).
+  `meta/timeline.md`; `example-world/author-docs/timeline.md` (the demo world's dated events).
 - **Context to carry:** decide the **era scale** and the anchors (the world's `T0`, the present, the
   big gaps). Decide which events need a note; most do not — one per event that somebody *lies about*.
 - **Questions to grill:** which events need a ledger row; what each people, place and faction
