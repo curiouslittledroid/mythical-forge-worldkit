@@ -23,4 +23,4 @@ This note exists so a session writing a testimony knows where the rules are, and
 
 ## Links
 
-- [[the-book]], [[site-decisions]], `meta/conventions/testimony.md`
+- [[the-book]], [[site]], `meta/conventions/testimony.md`

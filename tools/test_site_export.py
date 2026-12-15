@@ -408,7 +408,7 @@ class TestLinks(SiteCase):
 
 
 class TestTags(SiteCase):
-    """Only the curated public vocabulary publishes (meta/site.md section 3.3)."""
+    """Only the curated public vocabulary publishes (the kit's `meta/conventions/site.md` §3.3)."""
 
     def test_only_published_tags_reach_the_page(self):
         self.write("world/places/a.md", note(

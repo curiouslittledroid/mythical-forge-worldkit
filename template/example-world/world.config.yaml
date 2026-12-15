@@ -33,7 +33,7 @@ vault:
     calendar: topic_calendar
     eras: topic_timeline
     testimony_book: item_readers_book
-    site_vocabulary: topic_site_decisions
+    site_vocabulary: topic_site
   # Scenarios are world content and belong with their campaign. Optional: omit it and the
   # simulator needs explicit scenario files. A quest-gates sidecar is looked for beside them.
   scenarios: campaigns/ferryman-demo/scenarios

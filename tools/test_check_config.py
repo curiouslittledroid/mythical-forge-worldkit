@@ -32,7 +32,7 @@ vault:
     flags: topic_flags
     calendar: topic_calendar
     eras: topic_eras
-    site_vocabulary: topic_site_decisions
+    site_vocabulary: topic_site
   process_docs:
     - README.md
     - NOTES.md
@@ -78,7 +78,7 @@ class Fixture(unittest.TestCase):
         self.write("meta/flags.md", note("topic_flags", block=FLAGS))
         self.write("world/society/calendar.md", note("topic_calendar", block=CALENDAR))
         self.write("meta/eras.md", note("topic_eras", block=ERAS))
-        self.write("author-docs/site-decisions.md", note("topic_site_decisions", block=VOCABULARY))
+        self.write("author-docs/site.md", note("topic_site", block=VOCABULARY))
         self.write("world/places/quay.md", note("loc_quay", "SETTLEMENT"))
         (self.root / "campaigns/test/scenarios").mkdir(parents=True)
 
@@ -179,19 +179,19 @@ class BlockShapeCase(Fixture):
         self.assertIn("2-6 capital letters", self.messages())
 
     def test_a_published_tag_must_be_a_slug(self):
-        self.write("author-docs/site-decisions.md", note(
-            "topic_site_decisions", block=VOCABULARY.replace("[quay]", "[Quay]").replace("[quay]", "[Quay]")))
+        self.write("author-docs/site.md", note(
+            "topic_site", block=VOCABULARY.replace("[quay]", "[Quay]").replace("[quay]", "[Quay]")))
         self.assertTrue(self.messages(), "an upper-case tag is not a slug")
 
     def test_a_repeated_published_tag_is_an_error(self):
-        self.write("author-docs/site-decisions.md", note(
-            "topic_site_decisions", block=VOCABULARY.replace("published_tags: [quay]",
+        self.write("author-docs/site.md", note(
+            "topic_site", block=VOCABULARY.replace("published_tags: [quay]",
                                                              "published_tags: [quay, quay]")))
         self.assertIn("listed twice", self.messages())
 
     def test_a_missing_vocabulary_list_is_a_warning(self):
-        self.write("author-docs/site-decisions.md", note(
-            "topic_site_decisions", block="```site-vocabulary\npublished_tags: [quay]\n```"))
+        self.write("author-docs/site.md", note(
+            "topic_site", block="```site-vocabulary\npublished_tags: [quay]\n```"))
         self.assertIn("does not declare `keystones:`", self.messages("WARN"))
 
     def test_a_flag_without_an_id_is_an_error(self):
@@ -233,7 +233,7 @@ class DeclaredPathsCase(Fixture):
 class VaultAgainstConfigCase(Fixture):
     def test_a_published_tag_outside_the_vocabulary_is_a_warning(self):
         self.write("meta/tag-vocabulary.md", note("topic_tags", block=TAGS))
-        self.replace("author-docs/site-decisions.md", "published_tags: [quay]",
+        self.replace("author-docs/site.md", "published_tags: [quay]",
                      "published_tags: [quay, ferry]")
         self.assertIn("published tag(s) ['ferry'] are not in the world's `tags-vocabulary`",
                       self.messages("WARN"))

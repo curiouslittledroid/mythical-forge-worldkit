@@ -91,7 +91,7 @@ fixed, and a build that publishes new lore should show them moving.
 
 `keyword_hits` scans published text for the world's **sealed keystones**: the `keystones:` list in
 the `site-vocabulary` block (conventions §7.4 says what a keystone is; the block is in the note
-`vault.notes.site_vocabulary` names, which the template ships as `author-docs/site-decisions.md`). **The
+`vault.notes.site_vocabulary` names, which the template ships as `author-docs/site.md`). **The
 list is the world's, not the kit's, and a new world starts with `keystones: []` — an empty list
 switches the scan off, so `keyword_hits: 0` proves nothing until you fill it in.** A hit is not
 automatically a leak: it is a line a human reads before deploying. **A build may be deployed only
@@ -139,7 +139,7 @@ A note's `tags:` are a hand-written index trail, not a taxonomy: a working vault
 of them, many used once, plus spelling variants. Published raw they would make a tag meaningless. So
 **the exporter decides which tags publish**, the same deny-by-default way it decides which sections
 do. Both answers are the world's and live in the `site-vocabulary` block, in the note
-`vault.notes.site_vocabulary` names (the template ships it as `author-docs/site-decisions.md`):
+`vault.notes.site_vocabulary` names (the template ships it as `author-docs/site.md`):
 
 | Key | What it is |
 |---|---|
@@ -186,9 +186,10 @@ changes its own file, not the kit's.
 
 - Prompts live in **`site/image-prompts/`**, one note per image. Each note is both machine-readable and a checklist: frontmatter (model, aspect, resolution, count, crops), a `prompt` body, an `Avoid` list, a `Checks` table with a canon source per row, and an iteration log. The house style lives once, in `_style.md`; generated candidates live in `image-prompts/candidates/` and are **gitignored** (evidence, not deliverables). The process — four commands, the note shape, the prompt rules — is in `site/image-prompts/README.md`, which is the authority. Only accepted images reach `public/img/`.
 - **One hero image for launch**, and it is a **drop-in**: a file named
-  `site/public/img/hero-dust-road.{avif,webp,jpg,png,svg}` is used automatically; with no file the
-  landing page draws an SVG scene instead. Alt text and credit live in `site/src/lib/site.ts`.
-  Everything else is CSS until real art exists.
+  `site/public/img/<hero_file>.{avif,webp,jpg,png,svg}`, where `<hero_file>` is `site.hero_file` in
+  `world.config.yaml`, is used automatically; with no file the landing page draws an SVG scene
+  instead. Alt text and credit live in `site/src/lib/site.ts`. Everything else is CSS until real art
+  exists.
 - Each accepted image yields three crops: 21:9 hero (≥3000 px), 16:9 social card, 4:5 mobile.
 - **A plate reaches a page by being accepted, not by being placed.** The exporter (`tools/site_export.py`, `load_plates`) reads `site/image-prompts/*.md` and joins each plate whose frontmatter says `status: accepted` to the canon notes in its `canon:` list. It takes the crop named by `page_image:` (default `<output>-16x9.jpg`) and passes it into the page's generated frontmatter as `image` / `imageAlt`; `EntryLayout.astro` renders it above the body. The join is skipped when the crop file is missing, so a page can never carry a broken image, and an image path is never written into a lore note. To change which page shows a plate, edit its `canon:` list; to change the picture, edit `page_image:`; to pull it, set `status: iterating`.
 - **Reject** any image that contradicts canon (metal towers, an ocean, green grass): the image is the first thing a reader trusts.
@@ -205,7 +206,7 @@ site/                       Astro project; only this folder is published
   src/components/           EntryCard, SearchBox, FollowForm
   src/layouts/              BaseLayout (nav, footer), EntryLayout (marginalia, TOC)
   src/lib/site.ts           site constants, inline-markdown helper, sort keys, date and tag labels
-  src/styles/app.css        the Dust Road tokens and prose styles (Tailwind 4)
+  src/styles/app.css        the theme's design tokens and prose styles (Tailwind 4)
   src/content/generated/    exporter output (gitignored)
   src/data/generated/       navigation, changelog, redirects (gitignored)
   public/                   favicon and, later, art (the world's; the kit ships a neutral favicon)

@@ -114,7 +114,7 @@ The session protocol is the same for every step; only the class of work changes.
 | 14 | The transformer pipeline | Coding | Not started (the kit's) | the Game Ready Repository, generated | 2a, 2b, 2d, 12a |
 | 14a | The lore and disclosure eval set | Mixed | Not started | `tools/evals/` | 2d, 14 |
 | 15 | Progressive engine conversion, per campaign | Mixed | Not started | `engine-ready` notes; the Game Ready Repository | 14 |
-| 16 | The public codex site | Mixed | Not started | `tools/site_export.py`, `site/`, `meta/site.md` | 2d (can run beside 14) |
+| 16 | The public codex site | Mixed | Not started | `tools/site_export.py`, `site/`, `author-docs/site.md` | 2d (can run beside 14) |
 
 Steps can be done in any order where `Depends on` allows. The suggested order is the table's, top to
 bottom. Every note from Step 2 on follows the kit's `meta/conventions/conventions.md` and the templates from
@@ -580,7 +580,7 @@ its scenarios, its engine blocks) and it passes the same checks yours will.
 - **Goal:** publish the player-facing view of the codex — **open content only, no GM material** — as a
   static site that rebuilds whenever the lore does.
 - **Read first:** the kit's `meta/conventions/site.md` (the whole document: rules, page anatomy, deploy);
-  `meta/site.md` (this world's pages, navigation and visual direction — **write it in this step**);
+  `author-docs/site.md` (this world's pages, navigation and visual direction — **write it in this step**);
   `world.config.yaml` (`site:` — url, doorways, sections, blurbs, the search placeholder, the content
   descriptors); `tools/disclosure.py`, `tools/lint.py`; `site/image-prompts/`.
 - **Context to carry:** `disclosure` is the only publish axis, and the exporter **ports the
@@ -590,7 +590,7 @@ its scenarios, its engine blocks) and it passes the same checks yours will.
   `site/src/pages/about.astro`, `site/src/pages/follow.astro`). Those three are the world's files: the
   sync never overwrites them.
 - **Tasks, in order:**
-  1. Fill the `site:` section and write `meta/site.md`; set the world's own copy on the three pages.
+  1. Fill the `site:` section and write `author-docs/site.md`; set the world's own copy on the three pages.
   2. **Export:** `python3 tools/site_export.py` (stdlib only) — it applies every redaction rule in the
      kit's `meta/conventions/site.md` §2.2. It writes the pages to `site/src/content/generated/`, and
      `site/src/data/generated/site.json`, `site/src/data/generated/navigation.json`,
@@ -605,7 +605,7 @@ its scenarios, its engine blocks) and it passes the same checks yours will.
      workflow in `.github/workflows/site.yml`. The worldkit's `site/infra/README.md` is the procedure;
      the world's own values go in `site/infra/state.json` and a note in `meta/`.
   6. **Later:** the art (one plate per image, `site/image-prompts/`), the glossary, the map, the people.
-- **Produce:** `site/`, the audit, `meta/site.md`, and a live URL.
+- **Produce:** `site/`, the audit, `author-docs/site.md`, and a live URL.
 - **Done when:** every published word comes from an `open` section, the audit has been read and is
   clean, and a session's refresh step reproduces the live site from a clean checkout.
 

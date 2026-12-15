@@ -18,7 +18,7 @@ worked example of the folder a real world fills in.
 - [[names]] — the placeholder table and the naming rules
 - [[open-questions]] — what is unresolved, and what waits on the platform
 - [[timeline]] — the eras the tools read
-- [[site-decisions]] — the site's vocabularies
+- [[site]] — what the demo's site is, and the `site-vocabulary` block the exporter reads
 - [[campaign-authoring-guide]] — the pointer to the kit's own guide
 
 The flags the transformer copies into the manifest are in [[flags|World Flags]], in `world/`.

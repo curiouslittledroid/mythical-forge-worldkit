@@ -26,7 +26,7 @@ vault:
     calendar: topic_calendar
     eras: topic_timeline
     testimony_book: item_readers_book
-    site_vocabulary: topic_site_decisions
+    site_vocabulary: topic_site
   # Scenarios belong with their campaign. Omit this and the simulator wants explicit files.
   scenarios: campaigns/REPLACE_ME/scenarios
   # Spelling the linter accepts (SP001): british (the default) | american | off. Units are not a

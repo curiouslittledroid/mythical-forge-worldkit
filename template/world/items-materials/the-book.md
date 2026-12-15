@@ -26,4 +26,4 @@ is published. The mechanism is the kit's `testimony.md` section 3.4.
 
 ## Links
 
-- [[site-decisions]]
+- [[site]]

@@ -183,7 +183,7 @@ QUOTE_MAX = 220
 
 # Design vocabulary that has no place on a player page: register ids, section refs and
 # engine-mapping asides. Published text is scrubbed of them and the note is listed in the
-# audit as `internal_references`, for the prose to be fixed at source (meta/site.md 2.2).
+# audit as `internal_references`, for the prose to be fixed at source (the kit's conventions/site.md §2.2).
 DESIGN_TOKEN = (r"\b(?:CP|PR|PF|DT|S|FM|DS|ID|LK|EN|REF)-\d{1,3}\b"
                 r"|\b[MV]\d{1,2}\b"
                 r"|§\s?\d+(?:\.\d+)*")
@@ -192,7 +192,7 @@ DESIGN_PAREN_RE = re.compile(
     re.IGNORECASE)
 DESIGN_TOKEN_RE = re.compile(DESIGN_TOKEN)
 # "…are still [OPEN] for Step 12/15." — a roadmap reference in lore prose. Expected to be zero
-# once the prose is fixed; scrubbed and logged as a guard (meta/site.md 2.2).
+# once the prose is fixed; scrubbed and logged as a guard (the kit's conventions/site.md §2.2).
 STEP_SENTENCE_RE = re.compile(r"[^.\n]*\bStep \d+(?:/\d+)?\b[^.\n]*\.?[ \t]*")
 DESIGN_FIELD_RE = re.compile(r"^\s*(?:[-*+]\s+)?\*\*[^*]+:\*\*[\s.,;:()]*$")
 # Engine-facing fields that are not lore: `- **SRD base:** a blade`, `| **Engine form** | ... |`.

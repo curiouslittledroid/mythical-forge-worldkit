@@ -144,8 +144,8 @@ def scan_docs(root: Path) -> dict[str, Doc]:
             continue
         docs[rel] = Doc(path, rel)
     # `template/` is skipped: its skeleton notes and its example world are a DIFFERENT world, and
-    # indexing them would let `meta/site.md` (a world note the kit does not hold) resolve to the
-    # template's copy of the same name. The kit's own world-facing documents under it are the
+    # indexing them would let `author-docs/site.md` (a world note the kit does not hold) resolve to
+    # the template's copy of the same name. The kit's own world-facing documents under it are the
     # exception -- they are cited by section from the tools, and must resolve here.
     conventions = root / "template" / "meta" / "conventions"
     if conventions.is_dir():
@@ -167,7 +167,7 @@ def candidate_docs(token: str, docs: dict[str, Doc]) -> list[Doc]:
                 found.append(doc)
     if not found and "/" not in token:
         # A bare basename may match anywhere (there is nothing else to go on), but a token that names
-        # a directory must not: `meta/site.md` is not the kit's `meta/conventions/site.md`.
+        # a directory must not: `author-docs/site.md` is not the kit's `meta/conventions/site.md`.
         base = token.split("/")[-1]
         found = [doc for rel, doc in docs.items() if rel.split("/")[-1] == base]
     if not found:

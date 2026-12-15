@@ -23,6 +23,6 @@ tags: [REPLACE]
    them before writing notes, or every note invents its own.
 2. **Which tags are structural rather than thematic?** (Peoples, regions and eras are usually
    frontmatter fields, not tags.)
-3. **Which earn an index page?** Those go in `author-docs/site-decisions.md`'s `published_tags` as well.
+3. **Which earn an index page?** Those go in `author-docs/site.md`'s `published_tags` as well.
 
 `REPLACE` the list above.

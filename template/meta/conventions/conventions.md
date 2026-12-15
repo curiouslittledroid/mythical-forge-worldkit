@@ -695,7 +695,7 @@ When a note cites a rule by number, name the document in the same sentence:
 - **Never a wikilink** into the kit (the kit's documents are prose, not notes: no frontmatter, no id,
   and the linter does not read them as part of the vault) and **never a bare basename**: `site.md`
   is two different documents in a world — the kit's `meta/conventions/site.md` and the world's
-  `meta/site.md`.
+  `author-docs/site.md`.
 - **A number only if the document numbers its sections.** A document whose sections have names is
   cited by name: "the section on required reviewers".
 - A citation of where something *used to be* says so: "formerly the `site.md` document, §3.4".
