@@ -29,15 +29,15 @@ It exists to do three things no other device in the codex can:
 
 ## 1. The specification
 
-### 1.1 Testimony (the Reader's account)
+### 1.1 Testimony (the keeper's account)
 
 Some pages carry an **account**: a first-person passage, reported speech from a named person who was there, three paragraphs long or more. **To write one, follow the procedure (§2 on)** — this section is the specification. It is not the page's voice and not a Folklore (a Folklore is what a *region* believes, one or two sentences, unattributed).
 
-- **It is canon, and it lives in the note.** A `## Testimony` section in the note it describes, marked `**Disclosure:** open`. One home per account. Its home, its cast and its voice sheets are the world's own (`author-docs/testimony.md`) and [[the-readers-book]].
-- **The first line is the entry heading, in the Reader's own voice** — he is the one writing, so it says **me**, not "him": `**CY 649, in the BLAZE.** **Sabel Cray**, at the slips in Dustport — told to me.` Its order is fixed and it is his: **the date first** (he never omits it and never puts it elsewhere), **then the person**, **then the place**, then how the account reached him (`copied from her letters`, `told to me`, `my own eyes`). This line is load-bearing: it tells the exporter who is speaking, when, and therefore which volume of the book the account belongs in.
+- **It is canon, and it lives in the note.** A `## Testimony` section in the note it describes, marked `**Disclosure:** open`. One home per account. Its home, its cast and its voice sheets are the world's own — its `author-docs/testimony.md` and its book note.
+- **The first line is the entry heading, in the keeper's own voice** — he is the one writing, so it says **me**, not "him": `**CY 649, in <SEASON>.** **<teller>**, at <place> — told to me.` Its order is fixed and it is his: **the date first** (he never omits it and never puts it elsewhere), **then the person**, **then the place**, then how the account reached him (`copied from her letters`, `told to me`, `my own eyes`). This line is load-bearing: it tells the exporter who is speaking, when, and therefore which volume of the book the account belongs in.
 - **`**Quote:**` on the next line is optional.** It is the pull-quote. Without one, the opening sentence is used.
-- **The exporter lifts the section out of the body** into `testimony:` frontmatter (`teller`, `transmission`, `heading`, `quote`, `taken`, `paragraphs`). The layout shows the **pull-quote at the head with the byline `CY <year> · <teller>`** — date first, because the date is the entry's identity — and the **whole account after the body** under *From the Reader's book*, with his heading quoted as his words. A testimony that is `earned` or `sealed` is dropped like any other section; an attribution with no account under it is dropped and logged as `testimony without an account`.
-- **The book runs to four volumes over seventy-five years**, and each volume has its own page. A volume asks for its accounts with **`testimony_index: <first>-<last>`** in frontmatter; its page assembles the accounts taken in those years, **oldest first**, each under the title of the page that owns it. Every account falls in exactly one volume — the first whose range holds its year. `testimony_index: true` collects everything, undated accounts included. The account keeps its one home; a volume page is a reading order, assembled the way a tag page is.
+- **The exporter lifts the section out of the body** into `testimony:` frontmatter (`teller`, `transmission`, `heading`, `quote`, `taken`, `paragraphs`). The layout shows the **pull-quote at the head with the byline `CY <year> · <teller>`** — date first, because the date is the entry's identity — and the **whole account after the body** under *From the book*, with his heading quoted as his words. A testimony that is `earned` or `sealed` is dropped like any other section; an attribution with no account under it is dropped and logged as `testimony without an account`.
+- **The book may run to several volumes** over the keeper's years, and each volume has its own page. A volume asks for its accounts with **`testimony_index: <first>-<last>`** in frontmatter; its page assembles the accounts taken in those years, **oldest first**, each under the title of the page that owns it. Every account falls in exactly one volume — the first whose range holds its year. `testimony_index: true` collects everything, undated accounts included. The account keeps its one home; a volume page is a reading order, assembled the way a tag page is.
 - **An account with no `CY` year is a defect**, because it silently claims to describe the present. It is not placed in any volume and is listed in the audit as `testimony_undated`; a dated account outside every volume is listed as `testimony_unplaced`.
 - **The rule that keeps it consistent: a testimony may contradict another testimony; it may never contradict the note it lives in.** Two tellers disagreeing is playable. A teller contradicting the Details above them is a defect.
 - **No figures** in an account unless the figure is the point, and then it must equal the note's. A figure may also name a person who is not an NPC — the point is texture, not a hook.
@@ -47,11 +47,11 @@ Some pages carry an **account**: a first-person passage, reported speech from a 
 
 ### 1.2 Voice sheets and staleness
 
-- **The sheets live in `## Author Notes` of [[the-readers-book]]**: authoring material, never published. Six parts per teller — range, blind spots, wrong about, signature, never says, samples. Two are machine-readable, and those two are the checks.
+- **The sheets live in `## Author Notes` of the world's book note**: authoring material, never published. Six parts per teller — range, blind spots, wrong about, signature, never says, samples. Two are machine-readable, and those two are the checks.
 - **`voice_stale.py` reads git history, not frontmatter.** `git blame --line-porcelain` gives every line a commit and an author time; the note is split into sections with the same parser the linter and the exporter use; the newest line in the voice section is compared with the newest line anywhere else. Body newer than voice = **stale**. Nothing is stamped into a note, and no derived value is authored — a recorded date would be a second source of truth that can lie.
 - **Three verdicts, because most of the book is old on purpose.** An account taken within `RECENT_YEARS` (5) of the present must still agree with the canon around it — that is **`STALE`** when it does not. An account taken before that window is **old by design**: it describes its own moment, and is not nagged about. An account with **no year is `undated`** and is always reported, because it claims to be current. The present year is read from [[calendar]], which owns the count; the script does not restate it.
 - **Its limits:** an uncommitted edit is invisible to blame, so a dirty note reads `unknown`, never `ok`; a squash-merge or whole-file rewrite makes everything simultaneous, which causes **misses, never false alarms**; author time is used, not committer time, because a rebase preserves it.
-- **The reference case:** before any testimony existed it was run against the 18 `## Folklore` sections — **7 flagged**, of which two were true drift and two revealed defects the check was never meant to find (a Folklore that was really a register statement, and three pages believing the same thing in the same words). Four needed no change. That ratio is why it reports rather than gates.
+- **The reference case:** first run against a world's existing `## Folklore` sections, it flagged a handful — and most of them needed no change, because an old account is not a wrong one. That ratio is why it reports rather than gates, and never blocks a build.
 
 ## 2. How to use the procedure
 
@@ -65,7 +65,7 @@ Some pages carry an **account**: a first-person passage, reported speech from a 
 
 ### 1. Choose the page
 
-The account lives in the note it describes, so choose the **note whose open Details contain the fact you are voicing**. Not the faction; the thing. A pilgrim's dawn belongs on [[vigil]], not on the Church.
+The account lives in the note it describes, so choose the **note whose open Details contain the fact you are voicing**. Not the faction; the thing. A pilgrim's dawn belongs on the place's own note, not on the faith's.
 
 Check the note publishes: its Details must be `open`, or the page will not exist. `python3 tools/disclosure.py --check` must stay clean.
 
@@ -80,13 +80,13 @@ Every entry opens the same way, because he always writes it that way: **the date
 ```markdown
 ## Testimony
 **Disclosure:** open
-**CY 601, in the MELT.** **Edith Vane**, at Vigil — copied from her letters, after her death.
+**CY 601, in <SEASON>.** **<teller>**, at <place> — copied from her letters, after her death.
 ```
 
 - The **date is first and is never omitted.** An account with no `CY <n>` silently claims to describe the present, and `voice_stale.py` will report it.
-- **A date is approximate when he wrote the entry later than the event — never because the event is old.** This is the one to get right. An entry made in CY 578 is dated exactly, because he made it in CY 578 and knew the year; it does not matter that it is seventy years ago now. What costs him the date is **the delay between the happening and the page**: a conversation taken down the same evening is exact, and a letter copied after the writer's death is `CY 601, or near it — the MELT.` The hedge vocabulary is closed — **or near it**, **or thereabouts**, **as near as I can make it**, **I make it**, **my best reckoning**, **so far as I know**, **I cannot be sure** — and any of them makes the site print the byline as **`c. CY 601`**, so the reader is never given a precision he did not claim.
+- **A date is approximate when he wrote the entry later than the event — never because the event is old.** This is the one to get right. An entry made in CY 578 is dated exactly, because he made it in CY 578 and knew the year; it does not matter how long ago it is now. What costs him the date is **the delay between the happening and the page**: a conversation taken down the same evening is exact, and a letter copied after the writer's death is `CY 601, or near it — <SEASON>.` The hedge vocabulary is closed — **or near it**, **or thereabouts**, **as near as I can make it**, **I make it**, **my best reckoning**, **so far as I know**, **I cannot be sure** — and any of them makes the site print the byline as **`c. CY 601`**, so the reader is never given a precision he did not claim.
 - The **teller is the first bold run that is not the date.**
-- Seasons are MELT, BLAZE, LOW, CHILL ([[calendar]]).
+- Seasons use the world's own names ([[calendar]]).
 - The section **must be marked `**Disclosure:** open`** on the line under the heading, and there may be only **one** `## Testimony` per note.
 
 ### 4. Add the pull-quote (optional but worth it)
@@ -111,7 +111,7 @@ Then run §7's checks before you move on.
 ## 4. The voice sheet
 
 
-One sheet per hand, in `## Author Notes` of [[the-readers-book]]. Six parts; **two are machine-checked** and four are for the reader.
+One sheet per hand, in `## Author Notes` of the world's book note. Six parts; **two are machine-checked** and four are for the reader.
 
 | Part | What it holds | Checked |
 |---|---|---|
@@ -124,8 +124,8 @@ One sheet per hand, in `## Author Notes` of [[the-readers-book]]. Six parts; **t
 
 Two notes on writing them:
 
-- **"Wrong about" is the anti-drift device.** A teller with a declared misunderstanding can be out of date without being in error, and the reader gets to feel clever. Edith believes the well under the Tithe-house is the Giver's own. It is not, and she never finds out.
-- **"Never says" is about class and trade, not vocabulary size.** Sabel is a wrecker who cannot read: *resonant* and *provenance* are not hers. The Reader is a bookman: he **quotes** trade jargon, he does not use it.
+- **"Wrong about" is the anti-drift device.** A teller with a declared misunderstanding can be out of date without being in error, and the reader gets to feel clever. A teller might believe the well under a house is a god's own, and never find out otherwise.
+- **"Never says" is about class and trade, not vocabulary size.** A wrecker who cannot read does not own words like *resonant* or *provenance*; the keeper is a bookman, so he **quotes** trade jargon rather than using it.
 
 A sheet is written **when the hand's first account is written**. Until then `voice_lint` warns and does not fail — that warning is the reminder, not a bug.
 
@@ -145,14 +145,14 @@ The exporter lifts the section **out of the body** into page frontmatter, and th
 
 | Frontmatter | Rendered as |
 |---|---|
-| `testimony.quote` | the **pull-quote at the head**, set in IBM Plex Serif, byline `CY 649 · Sabel Cray` |
-| `testimony.heading` | the entry heading, quoted verbatim under *From the Reader's book* — which **links back to [[the-readers-book]]** |
-| `testimony.paragraphs` | the account, after the body, in Plex Serif |
+| `testimony.quote` | the **pull-quote at the head**, set in the theme's serif, byline `CY 649 · <teller>` |
+| `testimony.heading` | the entry heading, quoted verbatim under *From the book*, which links back to the world's book note |
+| `testimony.paragraphs` | the account, after the body, in the theme's serif |
 | `testimony.taken` | which **volume** of the book collects it, and `voice_stale`'s verdict |
 
-**Volumes.** The book runs to four volumes, one page each, and each declares its years with `testimony_index: <first>-<last>`. An account is collected by the first volume whose range holds its year; `testimony_index: true` collects everything. The audit records the placement as `testimony`, and anything unplaced as `testimony_unplaced` (dated but in no volume) or `testimony_undated` (no year at all).
+**Volumes.** The book may run to several volumes, one page each, and each declares its years with `testimony_index: <first>-<last>`. An account is collected by the first volume whose range holds its year; `testimony_index: true` collects everything. The audit records the placement as `testimony`, and anything unplaced as `testimony_unplaced` (dated but in no volume) or `testimony_undated` (no year at all).
 
-**To add a volume:** a new ITEM note, `testimony_index: <a>-<b>`, a row in [[the-readers-book]]'s `## The volumes` table. No code changes.
+**To add a volume:** a new ITEM note, `testimony_index: <a>-<b>`, a row in the book note's `## The volumes` table. No code changes.
 
 ## 7. The two checks
 
