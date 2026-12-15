@@ -48,7 +48,7 @@ class TransportCase(unittest.TestCase):
             "TOOLING_VERSION": "v9.9.9\n",
             "LICENSE": "MIT\n",
             "LICENSE-CONTENT": "CC BY 4.0\n",
-            "template/meta/conventions/conventions.md": "# Conventions\n",
+            "template/meta/world-conventions-guide.md": "# Conventions\n",
             "template/meta/templates/npc.md": "# npc\n",
             "template/.pi/prompts/new-creature.md": "# kit prompt\n",
             "site/src/lib/site.ts": "// theme\n",

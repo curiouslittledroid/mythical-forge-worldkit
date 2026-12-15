@@ -348,7 +348,7 @@ list is written `[]` — a world that has declared no flags yet says exactly tha
 
 **Declared but missing is not absent.** The inert rule covers a world that never mentions eras; a
 world that names a note in `vault.notes.eras` and whose note carries no block is a promise the vault
-does not keep, and `tools/check_config.py` reports it as an error, naming the note (`conventions.md`
+does not keep, and `tools/check_config.py` reports it as an error, naming the note (`world-conventions-guide.md`
 §16 has the check and its levels).
 
 Opening and closing fences must match. To show a block *inside* a block, wrap it in a longer fence
@@ -593,7 +593,7 @@ one, which is here so you can read rather than run.
 - **Entity kinds:** `NPC`, `WANT`, `FACT`, `RELATIONSHIP`, `WORLD_EVENT`, `QUEST`, `ROOM`, `SITE`,
   `ENCOUNTER`, `FACTION`, `ITEM`, `MONSTER`, `MODULE`, `CAMPAIGN`, `CAMPAIGN_OVERLAY`, `MIGRATION`,
   `OVERLAND_GRAPH`, `ZONE`. The note type each corresponds to, and its id prefix, are in
-  `conventions.md` §5.1.
+  `world-conventions-guide.md` §5.1.
 - **Relationship kinds:** `KIN_OF`, `ALLY_OF`, `RIVAL_OF`, `ENEMY_OF`, `LOVES`, `FEARS`, `DISTRUSTS`,
   `OWES`, `MEMBER_OF`, `LEADS`, `SERVES`, `SECRETLY_SERVES`, `EMPLOYS`, `RESIDES_AT`, `GUARDS`,
   `CONTROLS`, `OWNS`, `SEEKS`, `KNOWS_SECRET_OF`, `BELIEVES`.
@@ -611,7 +611,7 @@ one, which is here so you can read rather than run.
   combine into a state graph, is `campaign-authoring-guide.md` and `thread-pattern.md`.
 
 **When a value is not there, the engine does not have it — and that is not yours to decide.** The
-closed vocabularies stay closed (`conventions.md` §2, item 5): a note that needs a mechanic the engine
+closed vocabularies stay closed (`world-conventions-guide.md` §2, item 5): a note that needs a mechanic the engine
 lacks uses the vocabulary that does exist, writes the value it needs in the **standard body line** if
 the field is coming (§9.6), uses the stand-in pattern in force if one exists (§9.7), and **logs it in
 `author-docs/mechanics-gap-register.md`** with the workaround. That log is a **request**, not a
@@ -690,8 +690,8 @@ that a config fault is named once, in the terms of the key that is wrong.
 
 When a note cites a rule by number, name the document in the same sentence:
 
-- In the kit's own voice: `meta/conventions/conventions.md` §9.6. A world holds the same document
-  at the same path and cites it as "the kit's `conventions.md` §9.6".
+- In the kit's own voice: `meta/world-conventions-guide.md` §9.6. A world holds the same document
+  at the same path and cites it as "the kit's `world-conventions-guide.md` §9.6".
 - **Never a wikilink** into the kit (the kit's documents are prose, not notes: no frontmatter, no id,
   and the linter does not read them as part of the vault) and **never a bare basename**: a basename
   alone does not say which document it is. Name the path.

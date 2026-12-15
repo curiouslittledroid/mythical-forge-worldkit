@@ -42,7 +42,7 @@ know what it may not relicence.
 - **A rule change is a code change.** If you change what `tools/lint.py` accepts, change the
   conventions section, the template and the linter's test **in the same commit**. A rule that exists
   in the linter but not in the conventions is invisible to an author; the reverse is a lie.
-- **`meta/conventions/conventions.md` keeps its section numbering.** Sections are cited by number from worlds and from
+- **`meta/world-conventions-guide.md` keeps its section numbering.** Sections are cited by number from worlds and from
   other kit documents. Add to the end, or deprecate a number in place — never renumber.
 - **A closed vocabulary is closed.** Relationship kinds, judgement tags, effects, tactics and content
   descriptors belong to the engine. If the world needs something it cannot express, that is a

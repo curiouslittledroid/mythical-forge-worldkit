@@ -18,8 +18,8 @@ the kit's `meta/agent-protocol.md`, never the copy. Everything above the marker 
 | `ROADMAP.md` | The ordered work plan, per-step context and status tracker. **Start here for what to do next.** |
 | `world.config.yaml` | **This world's identity and settings:** ids, title, the note slugs the tools read, the feature switches, the site's navigation. A non-note root file. |
 | `TOOLING_VERSION` | The pinned worldkit version. Moved by `tools/sync-tooling.sh`; never hand-edited. |
-| the kit's `meta/conventions/conventions.md` | **The rules:** layout contracts, ids, frontmatter, engine blocks, disclosure, status values. Follow it for every note. |
-| `meta/conventions/` | **The kit's documents, in the vault.** Every world-facing document the kit publishes, at the pinned version: `meta/conventions/conventions.md`, `meta/site-publishing.md`, `meta/thread-pattern.md`, `meta/testimony-guide.md`, `meta/tag-vocabulary-guide.md`, `meta/atlas.md`, `meta/campaign-authoring-guide.md`, `meta/agent-protocol.md`, `meta/tooling.md` (which script to run, and when) — and whatever a future release adds, which is the point of reading this folder rather than a list. They are **wholly the kit's**: written by the sync, never by hand, and never linted as notes (they carry no frontmatter and no id). Cite one by name and section, never by wikilink. |
+| the kit's `meta/world-conventions-guide.md` | **The rules:** layout contracts, ids, frontmatter, engine blocks, disclosure, status values. Follow it for every note. |
+| `meta/conventions/` | **The kit's documents, in the vault.** Every world-facing document the kit publishes, at the pinned version: `meta/world-conventions-guide.md`, `meta/site-publishing.md`, `meta/thread-pattern.md`, `meta/testimony-guide.md`, `meta/tag-vocabulary-guide.md`, `meta/atlas.md`, `meta/campaign-authoring-guide.md`, `meta/agent-protocol.md`, `meta/tooling.md` (which script to run, and when) — and whatever a future release adds, which is the point of reading this folder rather than a list. They are **wholly the kit's**: written by the sync, never by hand, and never linted as notes (they carry no frontmatter and no id). Cite one by name and section, never by wikilink. |
 | `meta/world-conventions.md` | **This world's choices** on top of those rules: its identity, its folder shape, the headings it adds, its vocabularies, its keystones. |
 | `author-docs/mechanics-gap-register.md` | The gaps **this** world hits, and the workaround in use. A request log: what the engine supports is not ours to decide. |
 | the kit's `meta/site-publishing.md` + `author-docs/site.md` | How a site is generated (the kit's) and this world's pages, navigation and visual direction (ours). |
@@ -101,7 +101,7 @@ You are a **seasoned fantasy tabletop RPG designer and world builder**. You thin
 
 ## How to work (session protocol)
 
-1. **Read** the world's `ROADMAP.md` (its context sections), the kit's `meta/conventions/conventions.md`, the world's `author-docs/canon-digest.md`, then only the notes listed under the step's **Read first**. Don't load the whole canon.
+1. **Read** the world's `ROADMAP.md` (its context sections), the kit's `meta/world-conventions-guide.md`, the world's `author-docs/canon-digest.md`, then only the notes listed under the step's **Read first**. Don't load the whole canon.
 2. **Do not contradict** the canon or the settled decisions. If something looks wrong, raise it as a question. Never silently change a decision.
 3. **Work by interview.** Use the **grilling** approach:
    - Ask **rounds of numbered questions**, each with a **recommended answer** worded so that "yes" accepts it.
@@ -112,13 +112,13 @@ You are a **seasoned fantasy tabletop RPG designer and world builder**. You thin
 4. **Record as you go.** After each round, update the note of the entity the decision is about. Record **decisions, not discussion**. Each fact has **one home**. Link to it, don't restate it.
 5. **Mark open items** `[OPEN]` and add them to the world's `author-docs/open-questions.md`.
 6. **Update the status table** in the world's `ROADMAP.md` at the end of the session.
-7. **Lint before you commit:** run `python3 tools/lint.py` and fix every error (see the kit's `meta/conventions/conventions.md` section 16). Re-run it after any bulk or scripted edit.
+7. **Lint before you commit:** run `python3 tools/lint.py` and fix every error (see the kit's `meta/world-conventions-guide.md` section 16). Re-run it after any bulk or scripted edit.
 8. **Refresh the public site** if the session changed lore or player-facing copy — the exporter, the build, then read the audit before deploying (`python3 tools/site_export.py`; the build and the audit are the kit's `meta/site-publishing.md` section 9). Never publish a canon change without it.
 9. **Commit at the end of each session** with a clear message. Keep the working tree clean.
 
 ## Vault and engine rules
 
-- **One note per entity.** Follow the kit's `meta/conventions/conventions.md`: the id grammar, filenames, frontmatter (`id`, `kind`, `title`, `name_status`, `status`, `engine`) and the note-body contract.
+- **One note per entity.** Follow the kit's `meta/world-conventions-guide.md`: the id grammar, filenames, frontmatter (`id`, `kind`, `title`, `name_status`, `status`, `engine`) and the note-body contract.
 - **Ids match the engine.** Use the engine prefixes (`npc_`, `want_`, `fact_`, `faction_`, `evt_`, `loc_`, ...) from the start. Codex-only ids are `hist_`, `fig_`, `god_`, `race_`, `thread_`, `topic_`. Ids never change once published. Filenames are kebab-case slugs of the title.
 - **Engine blocks live in the note.** A fenced `engine` YAML block inside the entity's note is the only source for the engine copy. The transformer extracts it deterministically. Block homes: a Want in its NPC's note, a Relationship in its `from` note, a Fact in its topic's note, a World Event in its thread note. Templates use `engine-example` blocks until real.
 - **Effect-only flags are declared in the world's flag register** (its `flags` note), never invented in an engine block. A Condition tests a flag; a `set_flag` Effect sets one. That note explains what flags are for and the declare → set → test workflow.

@@ -285,7 +285,7 @@ Every one of these is a kit document, which a world holds at `meta/conventions/`
 are the world's own. **This file is not published into worlds** — the paths below say where a
 world holds the document a name refers to, not where this file sits.
 
-- `meta/conventions/conventions.md` — the rules the register's vocabularies feed
+- `meta/world-conventions-guide.md` — the rules the register's vocabularies feed
 - `meta/thread-pattern.md` — the graph the Conditions and Effects move
 - `meta/campaign-authoring-guide.md` — the authoring how-to
 - `meta/site-publishing.md` — what reaches the public site

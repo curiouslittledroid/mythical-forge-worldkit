@@ -17,7 +17,7 @@ no id check could see it.
     python3 tools/check_doc_examples.py --verbose        # say what was read
     python3 tools/check_doc_examples.py meta/site-publishing.md
 
-Checked: `meta/conventions/*.md`, `meta/templates/*.md`, `.pi/prompts/*.md` and `tools/README.md` — the documents a world
+Checked: the kit's flat documents, `meta/templates/*.md`, `.pi/prompts/*.md` and `tools/README.md` — the documents a world
 receives as the kit's rules and note shapes. In the kit those live under `template/`; in a world they
 are at the root. A world's own `README.md`, `AGENTS.md` and `ROADMAP.md` are the world's, so they are
 not checked: their ids are genuinely that world's.
@@ -45,15 +45,14 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
-# The same grammar the linter uses (conventions.md 5.1). A token that matches is an engine id.
+# The same grammar the linter uses (world-conventions-guide.md 5.1). A token that matches is an engine id.
 ID_RE = re.compile(
     r"\b(?:loc|zone|npc|want|fact|faction|evt|item|mon|mod|camp|quest|room|enc|race|"
     r"hist|fig|god|thread|topic|overlay|mig|rel)_[a-z0-9_]+\b"
 )
 
 # Where the documents live, in the kit first, then in a world.
-DOC_DIRS = ("template/meta/conventions", "meta/conventions",
-            "template/meta/templates", "meta/templates",
+DOC_DIRS = ("template/meta/templates", "meta/templates",
             "template/.pi/prompts", ".pi/prompts")
 # Single files, kit layout then world layout. `site-publishing.md` has left `meta/conventions/`
 # for `meta/` (the folder is being flattened file by file), so it is named here rather than in a dir.
@@ -66,7 +65,8 @@ DOC_FILES = ("tools/README.md",
              "template/meta/agent-protocol.md", "meta/agent-protocol.md",
              "template/meta/tooling.md", "meta/tooling.md",
              "template/meta/thread-pattern.md", "meta/thread-pattern.md",
-             "template/meta/campaign-authoring-guide.md", "meta/campaign-authoring-guide.md")
+             "template/meta/campaign-authoring-guide.md", "meta/campaign-authoring-guide.md",
+             "template/meta/world-conventions-guide.md", "meta/world-conventions-guide.md")
 # The demo world, in the kit's layout or beside a world's tools/.
 DEMO_DIRS = ("template/example-world", "example-world")
 

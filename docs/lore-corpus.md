@@ -12,7 +12,7 @@ sources: ["Design 24", "Design 23.2", "Design 23.5", "Design 07"]
 
 # The Lore Corpus
 
-**Summary:** What the codex hands the engine so that NPC agents and the narrator can know the world. It is **retrieval**, and the platform specified it in Design 24 (approved 2026-11-02, all six open items dispositioned 2026-11-11): a compiled corpus of **Lore chunks**, embedded once at publish into `authored_lore_chunks` (`pgvector`, 1536 dimensions, already provisioned), retrieved through a permission filter and then ranked. The codex owns the chunker because Design 24 §2.2 says the split rules are ours. `tools/lore_export.py` builds the chunks and measures them; the rules are normative in the kit's `meta/conventions/conventions.md` §7.5. Measured 2026-11-14.
+**Summary:** What the codex hands the engine so that NPC agents and the narrator can know the world. It is **retrieval**, and the platform specified it in Design 24 (approved 2026-11-02, all six open items dispositioned 2026-11-11): a compiled corpus of **Lore chunks**, embedded once at publish into `authored_lore_chunks` (`pgvector`, 1536 dimensions, already provisioned), retrieved through a permission filter and then ranked. The codex owns the chunker because Design 24 §2.2 says the split rules are ours. `tools/lore_export.py` builds the chunks and measures them; the rules are normative in the kit's `meta/world-conventions-guide.md` §7.5. Measured 2026-11-14.
 
 ## 1. The shape the engine runs
 
@@ -35,7 +35,7 @@ The rule this places on the codex: **if a gameplay outcome depends on something,
 |---|---|---|
 | 1 | **The codex emits the chunks**, not just classification metadata | Design 24 §2.2 makes the split rules ours, and only the codex knows that a `**Truth:**` line is a layer, a `Named members` roster is not lore, and `## Hooks` is design. Otherwise every prose-convention change becomes a platform release |
 | 2 | **One chunk per paragraph**; a paragraph over 300 words splits at sentence boundaries; nothing is truncated | Measured: median 40 words, p90 126, p99 273. The cap bites 2 chunks in 1,555, both a single long sentence |
-| 3 | **Audience is derived by rule** (the kit's `meta/conventions/conventions.md` §7.5), with `**Known by:**` as the author's override; emitted as groups and tiers, never as NPC ids | NPCs already declare `race`, `groups: [{id, rank}]` and `home`, so the burden is near zero — and a roster edit must not re-embed the corpus |
+| 3 | **Audience is derived by rule** (the kit's `meta/world-conventions-guide.md` §7.5), with `**Known by:**` as the author's override; emitted as groups and tiers, never as NPC ids | NPCs already declare `race`, `groups: [{id, rank}]` and `home`, so the burden is near zero — and a roster edit must not re-embed the corpus |
 | 4 | **Only `sealed` needs a named reveal path** | `earned` is reached by a generic authored path (an NPC in the audience, a document, a check). A per-chunk path would be 376 authored Conditions for no gain; the rule that protects Facts must not be inherited by prose |
 | 5 | **Ask the platform to keep resolved audience out of the chunk hash** — filed as a PR-14 amendment | As specified, a chunk's content hash includes its NPC-id audience, so adding one warden would re-hash and re-embed every chunk that faction can see |
 | 6 | **Measure before A4 freezes top-k** — `tools/lore_export.py --json` is that report | The platform's two numbers (top-k, token cap) cannot be set before the chunk distribution is known, and A4's acceptance criterion asks for exactly this |
@@ -89,6 +89,6 @@ The rule this places on the codex: **if a gameplay outcome depends on something,
 ## 6. Open questions
 
 - **[OPEN]** Whether `## Folklore` (the drafted open face of an earned note) should be a `myth` layer chunk or an `open` `truth` chunk. It is currently `truth`, because it states local belief as fact of the place, not as the myth of the truth.
-- **Decided 2026-11-14: a zone is a widening filter, not a hard one.** A scene's candidates are `subjects` ∩ (the scene's zone ∪ its parent) ∩ audience, then ranked — because audience removes only ~10% of the corpus and `subjects` alone still leaves the whole World reachable. Filed with the PR-14 amendment so it lands in the retriever contract, not in the chunk. Zones themselves are the kit's `meta/conventions/conventions.md` §5.3 and [[game-ready-pipeline]] §9.1.
+- **Decided 2026-11-14: a zone is a widening filter, not a hard one.** A scene's candidates are `subjects` ∩ (the scene's zone ∪ its parent) ∩ audience, then ranked — because audience removes only ~10% of the corpus and `subjects` alone still leaves the whole World reachable. Filed with the PR-14 amendment so it lands in the retriever contract, not in the chunk. Zones themselves are the kit's `meta/world-conventions-guide.md` §5.3 and [[game-ready-pipeline]] §9.1.
 
-See also: the kit's `meta/conventions/conventions.md` §7.5, and a world's `meta/game-ready-pipeline.md`, `author-docs/mechanics-gap-register.md` and `author-docs/open-questions.md`.
+See also: the kit's `meta/world-conventions-guide.md` §7.5, and a world's `meta/game-ready-pipeline.md`, `author-docs/mechanics-gap-register.md` and `author-docs/open-questions.md`.

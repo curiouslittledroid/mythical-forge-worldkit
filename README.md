@@ -59,7 +59,7 @@ A checkout on this machine is still a transport, and is how the tests drive it:
 `WORLDKIT_REPO=/path/to/mythical-forge-worldkit tools/sync-tooling.sh v3.4.0`.
 
 Then write `world.config.yaml` (**the one file a world must supply**) and start authoring notes. The
-config's schema is `meta/conventions/conventions.md` §2; a worked example is the demo world's config at
+config's schema is `meta/world-conventions-guide.md` §2; a worked example is the demo world's config at
 `template/example-world/world.config.yaml`.
 
 **Which command to run, and when** is the runbook: `meta/tooling.md` in a world, or
@@ -91,7 +91,7 @@ site-theme/            the Astro theme, vendored into a world as site/
 template/              the generated world-template's source: the skeleton a new author forks
                        (world.config.yaml, init-world.sh, the brief, the roadmap, principles/,
                        the empty vault) plus the embedded example-world/ demo
-template/meta/conventions/  EVERY WORLD-FACING DOCUMENT: conventions.md (the rules),
+template/meta/conventions/  EVERY WORLD-FACING DOCUMENT: world-conventions-guide.md (the rules),
                        campaign-authoring-guide.md, thread-pattern.md, site.md, testimony.md,
                        tag-vocabulary-guide.md, atlas.md, agent-protocol.md,
                        tooling.md (which script to run, and when), licensing.md (what a world may

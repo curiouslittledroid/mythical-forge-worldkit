@@ -12,7 +12,7 @@ thread and a running campaign. The tools skip it — your lint, your site and yo
 leave it alone — so it costs a folder and answers a question you will ask again. If you delete it and
 change your mind, `./init-world.sh --fetch-example` puts it back at your pinned `TOOLING_VERSION`.
 
-The vault's shape is fixed by the toolchain (the kit's `meta/conventions/conventions.md` §3). What goes in
+The vault's shape is fixed by the toolchain (the kit's `meta/world-conventions-guide.md` §3). What goes in
 it is yours: a world bible for tabletop play, written to be run by a game master, with the lore
 readable in Obsidian, the engine's data extracted from it, and — if you want one — a public site
 generated from its open content.
@@ -133,7 +133,7 @@ will fail the build if a citation rots.
 | I want to… | Do this |
 |---|---|
 | Know what to do next | `ROADMAP.md` |
-| Know how to write a note | the kit's `meta/conventions/conventions.md`, then `meta/world-conventions.md` for this world's own choices |
+| Know how to write a note | the kit's `meta/world-conventions-guide.md`, then `meta/world-conventions.md` for this world's own choices |
 | Write a thread, a Campaign or a Quest | the kit's `meta/campaign-authoring-guide.md` |
 | See a finished example | `example-world/` |
 | Know which script to run, and when | the kit's `meta/tooling.md` |

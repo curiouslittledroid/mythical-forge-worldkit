@@ -19,7 +19,7 @@ sources: []
 REPLACE
 
 ## Secrets
-*(GM-only. Delete this section if there are none. It is `earned` by default; mark a keystone truth with `**Disclosure:** sealed` as the first line. See the kit's `conventions.md` section 7.)*
+*(GM-only. Delete this section if there are none. It is `earned` by default; mark a keystone truth with `**Disclosure:** sealed` as the first line. See the kit's `world-conventions-guide.md` section 7.)*
 
 ## Hooks
 - REPLACE
@@ -31,7 +31,7 @@ REPLACE
 - [OPEN] REPLACE
 
 ## Engine
-*(Rename the info string from `engine-example` to `engine` and set `engine: true` in the frontmatter once the block is real and valid. See the kit's `conventions.md` section 9.)*
+*(Rename the info string from `engine-example` to `engine` and set `engine: true` in the frontmatter once the block is real and valid. See the kit's `world-conventions-guide.md` section 9.)*
 
 ```engine-example
 kind: MODULE

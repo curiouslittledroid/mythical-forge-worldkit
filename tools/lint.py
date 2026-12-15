@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Vault linter for a world codex.
 
-Checks the rules in the kit's meta/conventions/conventions.md that can be checked mechanically, so any
+Checks the rules in the kit's meta/world-conventions-guide.md that can be checked mechanically, so any
 model or human can verify a session's output. Standard library only.
 
 World-specific values come from `world.config.yaml` and the world's fenced blocks (T1); this
@@ -39,7 +39,7 @@ ROOT = Path(__file__).resolve().parent.parent
 #: repository, the kit's included; without them a CI lint of the kit's own root reported FM001 on
 #: two files that are not notes.
 KIT_DOC_FILES = {"README.md", "ROADMAP.md", "AGENTS.md", "CHANGELOG.md", "CONTRIBUTING.md",
-                 "meta/world-conventions.md"}
+                 "author-docs/world-conventions.md"}
 
 def world_config() -> "kit_config.Config | None":
     """The world's config, or None when there is none. Cached per resolved root by kit_config."""
@@ -62,7 +62,7 @@ def era_vocabulary() -> set[str]:
     block = cfg.block("eras") if cfg else None
     return set(block.get("order", [])) if isinstance(block, dict) else set()
 
-# --- Vocabulary (the kit's meta/conventions/conventions.md) -------------------------------------------------
+# --- Vocabulary (the kit's meta/world-conventions-guide.md) -------------------------------------------------
 
 STATUS = {"working", "agreed", "engine-ready", "deprecated"}
 NAME_STATUS = {"working", "agreed"}
@@ -88,7 +88,7 @@ EXCLUDE_DIRS = {".git", ".obsidian", "node_modules", ".trash", "tools", "meta/te
                 # no id, and cited by name and section (never by wikilink -- the kit is not a
                 # vault). Excluded here so that a world holding them beside its own meta/ notes
                 # neither trips FN002 on a shared basename nor demands frontmatter of a rule book.
-                "meta/conventions",
+                "meta/world-conventions-guide.md",
                 # Kit documents that have moved out of the folder to `meta/` (the folder is being
                 # flattened file by file). Still prose: no frontmatter, no id.
                 "meta/site-publishing.md", "meta/tag-vocabulary-guide.md", "meta/testimony-guide.md",

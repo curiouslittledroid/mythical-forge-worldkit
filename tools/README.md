@@ -51,10 +51,10 @@ to run rather than guessing.
 | `kit_config.py` | Reads the world config and its blocks. Import it; also runnable to print a summary. |
 | `kit_config.mjs` | The same, for Node. `loadConfig()`, `mfRoot()`, `block()`, `notePath()`. |
 | `yaml_subset.py` | The strict YAML reader behind both config readers and the atlas. |
-| `lint.py` | The vault linter (only standard-library Python). See the kit's `meta/conventions/conventions.md` §16. |
+| `lint.py` | The vault linter (only standard-library Python). See the kit's `meta/world-conventions-guide.md` §16. |
 | `check_workflows.py` | Loads every `.github/workflows/*.yml` far enough to find a **duplicate key**. A lenient parser keeps the last one; GitHub refuses the file, and the workflow then appears in Actions named by its path, failing every run. Writes nothing. |
 | `test_check_workflows.py` | Its tests. |
-| `check_citations.py` | Resolves every `§N` citation against the document it names and fails on one that does not exist. See the kit's `meta/conventions/conventions.md` §16.1. `--as-world` checks the documents in the layout a world holds them in, beside the demo world: a citation binds to the nearest document named before it, so the two layouts are not the same check, and a guide sentence has passed one and failed the other. |
+| `check_citations.py` | Resolves every `§N` citation against the document it names and fails on one that does not exist. See the kit's `meta/world-conventions-guide.md` §16.1. `--as-world` checks the documents in the layout a world holds them in, beside the demo world: a citation binds to the nearest document named before it, so the two layouts are not the same check, and a guide sentence has passed one and failed the other. |
 | `check_doc_examples.py` | Checks the world-facing documents themselves (and, with `--all`, the whole machinery): every engine id they name must exist in the demo world (`example-world/`) or be an obvious placeholder, and none of the extracted world's phrases may appear. The demo world is the one sanctioned fixture; a doc that teaches another world's ids teaches a reader to copy a vault where nothing resolves. |
 | `test_check_doc_examples.py` | Its tests: a demo id, a placeholder, a predicate, a source-world phrase, and the no-demo-world skip. |
 | `test_lint.py` | Its tests. |
@@ -67,7 +67,7 @@ to run rather than guessing.
 | `voice_lint.py` | Checks each testimony against its teller's voice sheet: vocabulary the teller never says, and places outside their range. |
 | `voice_stale.py` | Reports accounts that claim to describe the present but whose surrounding canon has moved since. Reads the present year from the `chronology` block. |
 | `test_voice.py` | Their tests. |
-| `lore_export.py` | Step 14: builds the **Lore corpus** — one chunk per paragraph, layer-split history events, derived audience, wikilink subjects — and prints the calibration report. `--json PATH` writes every chunk record. See the kit's `meta/conventions/conventions.md` §7.5. |
+| `lore_export.py` | Step 14: builds the **Lore corpus** — one chunk per paragraph, layer-split history events, derived audience, wikilink subjects — and prints the calibration report. `--json PATH` writes every chunk record. See the kit's `meta/world-conventions-guide.md` §7.5. |
 | `test_lore_export.py` | Its tests: chunking, the layer split, the audience rules, tier and race resolution, wikilink subjects. |
 | `transform.mjs` | Codex → Game Ready Repository. Deterministic. |
 | `validate-world.mjs` | Validates a generated Game Ready Repository with `@mythical-forge/authored-content`. |

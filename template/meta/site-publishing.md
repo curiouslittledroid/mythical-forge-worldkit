@@ -265,6 +265,6 @@ gh workflow run site.yml -f publish=true
 
 ## Links
 
-- `conventions.md` §7 — the disclosure classes the publish axis rests on
+- `world-conventions-guide.md` §7 — the disclosure classes the publish axis rests on
 - `meta/testimony-guide.md` — the accounts, the voice sheets and the two checks
 - a world's own site note — its audience, its landing copy, its visual direction and its launch state

@@ -4,7 +4,7 @@
 the tooling out of the first world (`hollowfall-codex`), and continues as ordinary kit maintenance.
 The kit's *users* are worlds; a world's own plan lives in its own `ROADMAP.md`.
 
-**Read first:** `AGENTS.md`, `README.md`, `meta/conventions/conventions.md` §16 (the linter's codes).
+**Read first:** `AGENTS.md`, `README.md`, `meta/world-conventions-guide.md` §16 (the linter's codes).
 
 ## 0. Status
 
@@ -80,5 +80,5 @@ Ordered. Each task is one commit, verified before it lands (see `CONTRIBUTING.md
 
 - `AGENTS.md` — the brief for working here
 - `CONTRIBUTING.md` — how to add a tool, change a rule, or cut a release
-- `meta/conventions/conventions.md` — the rules a world follows
+- `meta/world-conventions-guide.md` — the rules a world follows
 - `meta/platform-requests/engine-capability-register.md` — the platform requests, and where a release lands

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check every section citation against the document it names.
 
-A vault cites its rules by number — "the kit's `meta/conventions/conventions.md` §9.6", "the register's
+A vault cites its rules by number — "the kit's `meta/world-conventions-guide.md` §9.6", "the register's
 corrections table (§14)" — and nothing else in the toolchain notices when one of those numbers
 stops being true. A document that renumbers silently breaks every citation of it, in both
 repositories, and the broken ones read exactly like the correct ones.
@@ -80,7 +80,8 @@ SCAN_SUFFIXES = {".md", ".py", ".sh", ".mjs", ".yaml", ".yml"}
 # world and at `template/meta/conventions/` in the kit, so the alias is written as the SUFFIX both
 # layouts share -- `candidate_docs` matches it against whatever the repository actually has.
 ALIASES = {
-    "conventions": "meta/conventions/conventions.md",
+    "conventions": "meta/world-conventions-guide.md",
+    "world-conventions-guide": "meta/world-conventions-guide.md",
     "engine-capability-register": "meta/platform-requests/engine-capability-register.md",
     "capability register": "meta/platform-requests/engine-capability-register.md",
     "campaign-authoring-guide": "meta/campaign-authoring-guide.md",
@@ -212,7 +213,8 @@ FLAT_DOCS = (("template/meta/site-publishing.md", "meta/site-publishing.md"),
              ("template/meta/agent-protocol.md", "meta/agent-protocol.md"),
              ("template/meta/tooling.md", "meta/tooling.md"),
              ("template/meta/thread-pattern.md", "meta/thread-pattern.md"),
-             ("template/meta/campaign-authoring-guide.md", "meta/campaign-authoring-guide.md"))
+             ("template/meta/campaign-authoring-guide.md", "meta/campaign-authoring-guide.md"),
+             ("template/meta/world-conventions-guide.md", "meta/world-conventions-guide.md"))
 # The same documents as a world holds them, for classifying a citation.
 FLAT_TOKENS = frozenset(world for _kit, world in FLAT_DOCS)
 

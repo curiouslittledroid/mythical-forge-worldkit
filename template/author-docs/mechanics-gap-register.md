@@ -16,7 +16,7 @@ is not published into worlds.
 
 **How to use it:** a note that wants a relationship kind, flag, effect, tactic or content descriptor
 the engine does not have **logs it here** and uses the workaround. Never invent one in an `engine`
-block: the closed vocabularies stay closed. The kit's `conventions.md` section 9.6 has the
+block: the closed vocabularies stay closed. The kit's `world-conventions-guide.md` section 9.6 has the
 rule.
 
 ## Open gaps

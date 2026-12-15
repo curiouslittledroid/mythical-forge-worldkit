@@ -17,7 +17,7 @@ only serious mistake available in this repository.
 | `ROADMAP.md` | The kit's own work plan. **Start here for what to do next.** |
 | `docs/extraction.md` | **The kit's own document.** The record of the extraction from the first world; it names that world throughout, so it does **not** travel with a world. Nothing an author of a world reads. |
 | `template/meta/conventions/` | **Every world-facing document.** A world holds them at `meta/conventions/` at the pinned tag, so this is where an author reads the rules. |
-| ↑ `conventions.md` | **The rules** every world follows: layout contracts, ids, frontmatter, engine blocks, disclosure, status values, the linter's codes. The kit's most load-bearing document. |
+| ↑ `world-conventions-guide.md` | **The rules** every world follows: layout contracts, ids, frontmatter, engine blocks, disclosure, status values, the linter's codes. The kit's most load-bearing document. |
 | ↑ `agent-protocol.md` | The protocol a world's `AGENTS.md` carries verbatim. This repo is its source. |
 | ↑ `campaign-authoring-guide.md` | The how-to for authoring threads, Campaigns, Modules and Quests. |
 | ↑ `thread-pattern.md` | The reference behind the guide — **why** a thread is a state graph. |
@@ -30,7 +30,7 @@ only serious mistake available in this repository.
 
 ## How to work here
 
-1. **Read** `ROADMAP.md`, `template/meta/conventions/conventions.md` (section 16 is the linter) and this file before changing anything.
+1. **Read** `ROADMAP.md`, `template/meta/world-conventions-guide.md` (section 16 is the linter) and this file before changing anything.
    **`docs/` is for kit maintenance only.** If you write something a world author must read, it goes in `template/meta/conventions/`, not `docs/` — that folder is exported into every world, and `docs/` is not.
 2. **The tests are the contract.** A tool change lands with its test. `python3 -m unittest discover -s tools -p 'test_*.py'` runs the Python suites; the Node tools are exercised by `verify-kit.sh`.
 3. **Every tool must run against the Ferryman fixture with no world literals.** `verify-kit.sh` is the proof, and it is what CI runs. If your change makes it depend on a world, it is wrong.

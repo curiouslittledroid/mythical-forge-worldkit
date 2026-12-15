@@ -18,7 +18,7 @@ refers to "Step 12", `meta/site-publishing.md` to "Step 16"), so keep the number
 ### 0.1 Where things are
 
 The canon is the **vault** at the repository root. The top-level layout is fixed by the tooling (the
-kit's `meta/conventions/conventions.md` §3); how `world/` is organised inside it is yours.
+kit's `meta/world-conventions-guide.md` §3); how `world/` is organised inside it is yours.
 
 | Path | What it is |
 |---|---|
@@ -27,7 +27,7 @@ kit's `meta/conventions/conventions.md` §3); how `world/` is organised inside i
 | `ROADMAP.md` | This file. |
 | `world.config.yaml` | **The world's identity:** ids, title, slug, the notes the tools read, the feature switches, the site's navigation. |
 | `TOOLING_VERSION` | The pinned worldkit version. Moved by `tools/sync-tooling.sh`; never hand-edited. |
-| the kit's `meta/conventions/conventions.md` | **The rules:** layout, ids, frontmatter, engine blocks, disclosure, status. |
+| the kit's `meta/world-conventions-guide.md` | **The rules:** layout, ids, frontmatter, engine blocks, disclosure, status. |
 | `meta/conventions/` | Every world-facing kit document, at the pinned version. Written by the sync, never by hand. |
 | `meta/world-conventions.md` | **This world's choices** on top of those rules: its folder shape, the headings it adds, its vocabularies, its keystones. |
 | `meta/` | This world's decisions and the site notes. Never extracted by the transformer. |
@@ -65,7 +65,7 @@ The session protocol is the same for every step; only the class of work changes.
 - In a Mixed step, hand bulk formatting (indexes, repeated notes from a table, `engine` blocks, link
   and lint repair) to a coding model once the decisions are fixed.
 - Whatever does mechanical work, **run `python3 tools/lint.py` afterwards** (the worldkit's
-  `meta/conventions/conventions.md` §16). A generator bug can scramble notes silently; the linter catches it.
+  `meta/world-conventions-guide.md` §16). A generator bug can scramble notes silently; the linter catches it.
 
 ### 0.4 The first moves in this repository
 
@@ -88,7 +88,7 @@ The session protocol is the same for every step; only the class of work changes.
 
 | # | Step | Model | Status | Produces | Depends on |
 |---|---|---|---|---|---|
-| 0a | Conventions and note templates | — | Done (the kit's) | the kit's `meta/conventions/conventions.md`, `meta/templates/` | — |
+| 0a | Conventions and note templates | — | Done (the kit's) | the kit's `meta/world-conventions-guide.md`, `meta/templates/` | — |
 | 0b | Decide what this world is | Creative | Not started | `world.config.yaml`, `principles/pillars.md`, `principles/permanence-rules.md`, `principles/originality-guardrails.md`, `author-docs/canon-digest.md`, `author-docs/names.md` | — |
 | 0c | Tone | Creative | Not started | `principles/tone.md`, `principles/what-to-expect.md` | 0b |
 | 1 | The truth ledger and the history timeline | Creative | Not started | `world/history/`, `meta/timeline.md` | 0b, 0c |
@@ -117,7 +117,7 @@ The session protocol is the same for every step; only the class of work changes.
 | 16 | The public codex site | Mixed | Not started | `tools/site_export.py`, `site/`, `author-docs/site.md` | 2d (can run beside 14) |
 
 Steps can be done in any order where `Depends on` allows. The suggested order is the table's, top to
-bottom. Every note from Step 2 on follows the kit's `meta/conventions/conventions.md` and the templates from
+bottom. Every note from Step 2 on follows the kit's `meta/world-conventions-guide.md` and the templates from
 Step 0a.
 
 ---
@@ -133,8 +133,8 @@ its scenarios, its engine blocks) and it passes the same checks yours will.
 ### Step 0a: Conventions and note templates
 
 - **Goal:** none. The worldkit ships the rules and a template for every note type, and this vault
-  already has them (`meta/conventions/conventions.md`, `meta/templates/`).
-- **Read first:** the kit's `meta/conventions/conventions.md` — §3 (layout), §5 (ids and filenames), §6
+  already has them (`meta/world-conventions-guide.md`, `meta/templates/`).
+- **Read first:** the kit's `meta/world-conventions-guide.md` — §3 (layout), §5 (ids and filenames), §6
   (frontmatter), §7 (disclosure), §9 (note bodies), §16 (the linter).
 - **Produce:** nothing. A world never edits `meta/templates/` (the sync deletes it) and never edits
   the kit's rules: if a rule is wrong for your world, write your version in
@@ -181,7 +181,7 @@ its scenarios, its engine blocks) and it passes the same checks yours will.
 - **Goal:** for every major event, record the **official story**, the **popular myth**, the **rival
   versions** and the **real truth**, and place them on a dated timeline. This is the step that makes
   "layered secrets" mechanical: the same event, known differently by different people.
-- **Read first:** the kit's `meta/conventions/conventions.md` §7 (audience and disclosure); `principles/pillars.md`;
+- **Read first:** the kit's `meta/world-conventions-guide.md` §7 (audience and disclosure); `principles/pillars.md`;
   `meta/timeline.md`; `example-world/author-docs/timeline.md` (the demo world's dated events).
 - **Context to carry:** decide the **era scale** and the anchors (the world's `T0`, the present, the
   big gaps). Decide which events need a note; most do not — one per event that somebody *lies about*.
@@ -242,7 +242,7 @@ its scenarios, its engine blocks) and it passes the same checks yours will.
 
 - **Goal:** prove the codex-to-engine path on one small slice and find the gaps cheaply, before
   converting more.
-- **Read first:** the kit's `meta/conventions/conventions.md` §9–§11 (engine blocks, kinds, ids);
+- **Read first:** the kit's `meta/world-conventions-guide.md` §9–§11 (engine blocks, kinds, ids);
   `example-world/campaigns/ferryman-demo/`; and the engine's own content model, which its schemas
   define and which this world does not contain.
 - **Context to carry:** the pipeline needs the engine's schema package installed —
@@ -264,7 +264,7 @@ its scenarios, its engine blocks) and it passes the same checks yours will.
 
 - **Goal:** list every mechanic the world needs and classify whether the engine can express it, so
   you stop designing things it cannot run. **Design within what the engine can run.**
-- **Read first:** `meta/conventions/conventions.md` §9–§11 (the vocabulary the engine does have),
+- **Read first:** `meta/world-conventions-guide.md` §9–§11 (the vocabulary the engine does have),
   `author-docs/mechanics-gap-register.md` (this world's rows — start it here), the world's rule-heavy notes,
   `meta/pilot-findings.md`.
 - **Context to carry:** the engine is **closed over the SRD**. It cannot author new spells, feats,
@@ -300,7 +300,7 @@ its scenarios, its engine blocks) and it passes the same checks yours will.
 
 - **Goal:** settle how the codex's knowledge reaches the agents, the narrator and the player: who **in
   the world** could know a thing, and **whether and how** the narrator may disclose it.
-- **Read first:** the kit's `meta/conventions/conventions.md` §7 (the model, in full) and §9.5; the worldkit's
+- **Read first:** the kit's `meta/world-conventions-guide.md` §7 (the model, in full) and §9.5; the worldkit's
   `meta/campaign-authoring-guide.md`; `author-docs/mechanics-gap-register.md`.
 - **Context to carry:** **audience** (who knows it, by group and tier) and **disclosure** (how the
   narrator may release it) are **separate axes**. The classes are `open`, `earned` and `sealed`;
@@ -320,7 +320,7 @@ its scenarios, its engine blocks) and it passes the same checks yours will.
 
 - **Goal:** nothing, in a new world. Older worlds carried a `visibility` field built for a printed
   player primer; `disclosure` replaced it, because a site needs per-*section* granularity.
-- **Read first:** the kit's `meta/site-publishing.md` §2 and the kit's `meta/conventions/conventions.md` §6–§7.
+- **Read first:** the kit's `meta/site-publishing.md` §2 and the kit's `meta/world-conventions-guide.md` §6–§7.
 - **Produce:** nothing here. A world that still carries the field deletes the line from every note and
   from the templates, and the linter's `REQUIRED` list shrinks by one.
 - **Done when:** the vault mentions the field only inside fenced `engine` blocks, where it is the
@@ -393,7 +393,7 @@ its scenarios, its engine blocks) and it passes the same checks yours will.
 - **Goal:** what the old world left behind, what it does, what it costs and who wants it.
 - **Read first:** the world's history and materials notes; `author-docs/mechanics-gap-register.md`.
 - **Context to carry:** **relics are an SRD item plus narrative.** No new mechanical properties. Every
-  relic records its **SRD base** in the standard body line (the kit's `meta/conventions/conventions.md` §9.6);
+  relic records its **SRD base** in the standard body line (the kit's `meta/world-conventions-guide.md` §9.6);
   if the library has no match, write `[OPEN]` with the nearest equivalent in words and keep
   `engine: false`.
 - **Questions to grill:** the categories and grades; each grade's cost or side effect; named legendary
@@ -426,7 +426,7 @@ its scenarios, its engine blocks) and it passes the same checks yours will.
 
 - **Goal:** the texture of ordinary life: what people eat, drink, earn, fear and pay.
 - **Read first:** the world's place, society and materials notes; `author-docs/mechanics-gap-register.md`;
-  the kit's `meta/conventions/conventions.md` (the calendar maps onto the engine's day counter).
+  the kit's `meta/world-conventions-guide.md` (the calendar maps onto the engine's day counter).
 - **Questions to grill:** food and agriculture; water and fuel (scarcity is where the plots are);
   housing and clothing; disease and medicine; law and punishment; the calendar and its holidays;
   travel, inns and caravans; entertainment; money in practice (a price table); literacy; superstition.
@@ -443,7 +443,7 @@ its scenarios, its engine blocks) and it passes the same checks yours will.
   monster of the week.
 - **Read first:** the world's geography, cosmology and antagonist notes; `world/creatures/_index.md`
   (**write its rules here first — the `_index` is the authority**); the worldkit's
-  `meta/conventions/conventions.md` §9.6; the project prompt `.pi/prompts/new-creature.md`.
+  `meta/world-conventions-guide.md` §9.6; the project prompt `.pi/prompts/new-creature.md`.
 - **Context to carry:** every creature has **one cause** from the world's own list, and a **tell** — how
   a traveller recognises it. Keep the mix mundane-first; the strange ones only where the history puts
   them. Every creature records its **SRD base** or `[OPEN]`.
@@ -525,7 +525,7 @@ its scenarios, its engine blocks) and it passes the same checks yours will.
 
 - **Goal:** the deterministic path from the codex to the Game Ready Repository, reliably enough to run
   in CI.
-- **Read first:** the kit's `meta/conventions/conventions.md` §9–§11; `meta/pilot-findings.md`;
+- **Read first:** the kit's `meta/world-conventions-guide.md` §9–§11; `meta/pilot-findings.md`;
   `author-docs/mechanics-gap-register.md`; the engine's own content model, in the platform repository.
 - **Context to carry:** **the kit owns this.** `tools/transform.mjs`, `tools/validate-world.mjs`,
   `tools/thread-check.mjs` and `tools/simulate-world.mjs` are vendored, not written here; this step is

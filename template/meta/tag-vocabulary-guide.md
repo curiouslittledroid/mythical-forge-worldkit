@@ -80,5 +80,5 @@ does the reduction **once**, and records it in its own note:
 ## Links
 
 - `meta/site-publishing.md` §3.3 — the published set, the audit fields and the deny-by-default rule
-- `conventions.md` — the `tags:` field and the frontmatter contract
+- `world-conventions-guide.md` — the `tags:` field and the frontmatter contract
 - a world's own tag note — its families, its vocabulary block, its merge and retirement tables

@@ -34,17 +34,15 @@
 #
 # What it replaces (all of it the kit's):
 #   tools/            except tools/local/ — world-owned; the kit never writes it
-#   meta/conventions/ the kit's world-facing documents (conventions, the authoring guide, the
-#                     thread pattern, site, testimony, tag vocabulary, atlas, the agent protocol).
+#   meta/conventions/ RETIRED: the folder is gone from the kit, and a world's stale copy of it is
+#                     removed. Nothing is written there.
+#   meta/world-conventions-guide.md, meta/site-publishing.md, meta/tag-vocabulary-guide.md,
+#   meta/testimony-guide.md, meta/licensing.md, meta/atlas.md, meta/agent-protocol.md,
+#   meta/tooling.md, meta/thread-pattern.md, meta/campaign-authoring-guide.md
+#                     the kit's world-facing documents, all directly in meta/ now, copied by name.
 #                     They live IN the vault, so the rule a world follows is one file away: "the
-#                     kit's conventions.md §7" is meta/conventions/conventions.md. Wholly the kit's,
-#                     so a document deleted upstream goes away -- which is how the capability
-#                     register left every world: it was never an author's document.
-#   meta/site-publishing.md, meta/tag-vocabulary-guide.md, meta/testimony-guide.md, meta/licensing.md,
-#   meta/atlas.md, meta/agent-protocol.md, meta/tooling.md, meta/thread-pattern.md,
-#   meta/campaign-authoring-guide.md
-#                     the kit documents that have left meta/conventions/ for meta/ (the folder is
-#                     being flattened file by file), copied by name. Wholly the kit's.
+#                     kit's world-conventions-guide.md §7" is meta/world-conventions-guide.md.
+#                     Wholly the kit's, so a document deleted upstream goes away.
 #   meta/templates/   the canonical note templates (mirrored: this directory is wholly the kit's,
 #                     so a template deleted upstream goes away. A world's own examples live in its
 #                     own folder, never here.)
@@ -120,7 +118,8 @@ if [ "$DRY" = 0 ] && [ "$FORCE" = 0 ] && [ -z "${SYNC_REEXEC:-}" ] && [ -d "$WOR
              tools meta/templates meta/conventions \
              meta/site-publishing.md meta/tag-vocabulary-guide.md meta/testimony-guide.md \
              meta/licensing.md meta/atlas.md meta/agent-protocol.md meta/tooling.md \
-             meta/thread-pattern.md meta/campaign-authoring-guide.md site/src \
+             meta/thread-pattern.md meta/campaign-authoring-guide.md \
+             meta/world-conventions-guide.md site/src \
              site/image-prompts/README.md site/image-prompts/_style.md \
              .pi/prompts/atlas-refresh.md .pi/prompts/image-accept.md \
              .pi/prompts/image-iterate.md .pi/prompts/image-prompt.md \
@@ -342,11 +341,18 @@ if [ "$DRY" = 0 ] && [ -z "${SYNC_REEXEC:-}" ] && ! cmp -s "$TMP/running.sh" "$W
   [ "$TAG_GIVEN" = 0 ] && reexec_args+=("$TAG")
   SYNC_REEXEC=1 exec bash "$WORLD_ROOT/tools/sync-tooling.sh" "${reexec_args[@]}"
 fi
-mkplace "$WORLD_ROOT/meta/conventions"
-[ -d "$TMP/kit/template/meta/conventions" ] && $RS --delete \
-      "$TMP/kit/template/meta/conventions/" "$WORLD_ROOT/meta/conventions/"
-# The kit documents that have left meta/conventions/ for meta/, by name. The rsync above already
-# deleted the world's old copy under meta/conventions/, so this is the move.
+# `meta/conventions/` is retired: the kit has no such folder, so a world's copy of it is stale and
+# goes. If a future release ever puts a folder there again, the rsync branch takes over.
+if [ -d "$TMP/kit/template/meta/conventions" ]; then
+  mkplace "$WORLD_ROOT/meta/conventions"
+  $RS --delete "$TMP/kit/template/meta/conventions/" "$WORLD_ROOT/meta/conventions/"
+elif [ -d "$WORLD_ROOT/meta/conventions" ]; then
+  if [ "$DRY" = 1 ]; then echo "would remove $WORLD_ROOT/meta/conventions/"; else rm -rf "$WORLD_ROOT/meta/conventions"; fi
+fi
+# The kit's documents, all directly in meta/ now, by name.
+mkplace "$WORLD_ROOT/meta"
+[ -f "$TMP/kit/template/meta/world-conventions-guide.md" ] && \
+  cpfile "$TMP/kit/template/meta/world-conventions-guide.md" "$WORLD_ROOT/meta/world-conventions-guide.md"
 [ -f "$TMP/kit/template/meta/site-publishing.md" ] && \
   cpfile "$TMP/kit/template/meta/site-publishing.md" "$WORLD_ROOT/meta/site-publishing.md"
 [ -f "$TMP/kit/template/meta/tag-vocabulary-guide.md" ] && \

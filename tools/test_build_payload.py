@@ -37,7 +37,7 @@ def make_kit(root: Path, pin: str = "v9.9.9-test") -> Path:
         "tools/local/mine.py": "# world-owned: must never travel\n",
         "tools/docs/old.md": "# retired\n",
         "tools/__pycache__/x.pyc": "not text\n",
-        "template/meta/conventions/conventions.md": "# conventions\n",
+        "template/meta/world-conventions-guide.md": "# conventions\n",
         "template/meta/tooling.md": "# tooling\n",
         "template/meta/agent-protocol.md": "# protocol\n",
         "template/meta/atlas.md": "# atlas\n",
@@ -125,7 +125,7 @@ class WhatTravelsCase(unittest.TestCase):
 
     def test_the_world_facing_material_is_all_there(self):
         for rel in ("tools/lint.py", "tools/sync-tooling.sh", "tools/LICENSE", "tools/LICENSE-CONTENT",
-                    "template/meta/conventions/conventions.md", "template/meta/site-publishing.md",
+                    "template/meta/world-conventions-guide.md", "template/meta/site-publishing.md",
                     "template/meta/tag-vocabulary-guide.md", "template/meta/testimony-guide.md",
                     "template/meta/licensing.md", "template/meta/atlas.md",
                     "template/meta/agent-protocol.md", "template/meta/tooling.md",
@@ -287,7 +287,7 @@ class TheRealKitCase(unittest.TestCase):
     def setUpClass(cls):
         # The payload is built from the KIT: it reads `template/`, which a world does not have. The
         # suite ships in `tools/`, so a world runs it too, and the honest answer there is to say so.
-        if not (REAL_ROOT / "template/meta/conventions").is_dir():
+        if not (REAL_ROOT / "template" / "meta").is_dir():
             raise unittest.SkipTest(
                 "not a kit checkout: a payload is built from template/, which only the kit has"
             )
@@ -326,9 +326,9 @@ class TheRealKitCase(unittest.TestCase):
 
     def test_the_documents_it_carries_are_the_ones_a_world_reads(self):
         with tarfile.open(self.payload) as archive:
-            member = "worldkit-" + self.pin + "/template/meta/conventions/conventions.md"
+            member = "worldkit-" + self.pin + "/template/meta/world-conventions-guide.md"
             self.assertEqual(archive.extractfile(member).read(),
-                             (REAL_ROOT / "template/meta/conventions/conventions.md").read_bytes())
+                             (REAL_ROOT / "template/meta/world-conventions-guide.md").read_bytes())
 
     def test_it_carries_none_of_the_kits_own_maintenance(self):
         with tarfile.open(self.payload) as archive:

@@ -49,9 +49,9 @@ FIXED_MTIME = 315532800
 # staging below reads, so the two cannot drift apart.
 PLACEMENT = (
     ("tools/", "tools/", "sync"),
-    ("template/meta/conventions/", "meta/conventions/", "sync"),
-    # A kit document that has moved out of `meta/conventions/` to `meta/` (the folder is being
-    # flattened file by file): it travels by name, like the prompts.
+    # The kit documents travel by name now: `meta/conventions/` is empty and retired, and the
+    # sync removes a world's stale copy of it. They travel like the prompts.
+    ("template/meta/world-conventions-guide.md", "meta/world-conventions-guide.md", "sync"),
     ("template/meta/site-publishing.md", "meta/site-publishing.md", "sync"),
     ("template/meta/tag-vocabulary-guide.md", "meta/tag-vocabulary-guide.md", "sync"),
     ("template/meta/testimony-guide.md", "meta/testimony-guide.md", "sync"),
@@ -91,7 +91,7 @@ REQUIRED = (
     "tools/lint.py",
     "tools/LICENSE",
     "tools/LICENSE-CONTENT",
-    "template/meta/conventions/conventions.md",
+    "template/meta/world-conventions-guide.md",
     "template/meta/tooling.md",
     "template/meta/thread-pattern.md",
     "template/meta/campaign-authoring-guide.md",
@@ -154,7 +154,7 @@ A world that has no `tools/` yet cannot run that, and it is the one case where c
 | in this archive | a world holds it at | written by |
 |---|---|---|
 | `tools/` | `tools/` (never `tools/local/`) | every sync |
-| `template/meta/conventions/` | `meta/conventions/` | every sync |
+| `template/meta/world-conventions-guide.md` | `meta/world-conventions-guide.md` | every sync |
 | `template/meta/site-publishing.md` | `meta/site-publishing.md` | every sync |
 | `template/meta/tag-vocabulary-guide.md` | `meta/tag-vocabulary-guide.md` | every sync |
 | `template/meta/testimony-guide.md` | `meta/testimony-guide.md` | every sync |
@@ -176,7 +176,7 @@ and CC BY 4.0 covers the documents, the templates and the demo world.
 
 ## What a world owns, and this archive will not touch
 
-`tools/local/`, `meta/world-conventions.md`, `world.config.yaml`, `AGENTS.md` (outside the marked
+`tools/local/`, `author-docs/world-conventions.md`, `world.config.yaml`, `AGENTS.md` (outside the marked
 protocol region), the three site pages (`index`, `about`, `follow`), `site/public/`, the world's art
 and prompt notes, `site/infra/state.json`, and every note in the vault.
 """
@@ -224,7 +224,7 @@ def stage(root: Path, tag: str, dest: Path) -> None:
             raise PayloadError(f"{root} has no {licence}: a copy of the tools may not travel without it")
         shutil.copy2(root / licence, dest / "tools" / licence)
 
-    for rel in ("template/meta/conventions", "template/meta/templates",
+    for rel in ("template/meta/templates",
                 "template/.pi/prompts", "template/example-world"):
         _copy(root / rel, dest / rel, set())
     # The kit documents that have left `meta/conventions/` for `meta/`, copied by name.

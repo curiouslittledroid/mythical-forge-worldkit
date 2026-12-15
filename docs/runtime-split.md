@@ -95,7 +95,7 @@ Two footnotes that matter to the decision:
 5. **The linter stops being patchable.** A 632-line dependency-free `lint.py` is a rule a writer can
    read and fix; the same thing importing the engine's schema package is not.
 6. **Migration surface beyond code.** ~27 documents, `tooling.md` (18 Python commands),
-   `conventions.md`, `site.md`, `atlas.md`, `testimony.md`, three workflows, the prompt files, and
+   `world-conventions-guide.md`, `site.md`, `atlas.md`, `testimony.md`, three workflows, the prompt files, and
    every world's `AGENTS.md`, `README.md` and `ROADMAP.md` — each a chance for documentation to lie
    about a command. Plus a `TOOLING_VERSION` bump and a release.
 7. **CI savings are trivial.** Both runtimes are already installed in `checks.yml` and `site.yml`;

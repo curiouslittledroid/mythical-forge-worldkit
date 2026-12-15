@@ -20,7 +20,7 @@ srd_race: REPLACE            # SRD key the engine uses, e.g. GNOME
 REPLACE
 
 ## Secrets
-*(GM-only. Delete this section if there are none. It is `earned` by default; mark a keystone truth with `**Disclosure:** sealed` as the first line. See the kit's `conventions.md` section 7.)*
+*(GM-only. Delete this section if there are none. It is `earned` by default; mark a keystone truth with `**Disclosure:** sealed` as the first line. See the kit's `world-conventions-guide.md` section 7.)*
 
 ## Hooks
 - REPLACE

@@ -84,9 +84,9 @@ rsync -a --exclude .git --exclude node_modules --exclude __pycache__ \
       "$ROOT/template/example-world/" "$TMP/world/"
 rsync -a --exclude .git --exclude node_modules --exclude __pycache__ \
       "$ROOT/tools/" "$TMP/world/tools/"
-mkdir -p "$TMP/world/meta/conventions"
-rsync -a "$ROOT/template/meta/conventions/" "$TMP/world/meta/conventions/"
-# A kit document that has left meta/conventions/ for meta/ (the folder is being flattened file by file).
+# The kit's world-facing documents: all directly in meta/ now (`meta/conventions/` is retired).
+[ -f "$ROOT/template/meta/world-conventions-guide.md" ] && \
+  cp "$ROOT/template/meta/world-conventions-guide.md" "$TMP/world/meta/world-conventions-guide.md"
 [ -f "$ROOT/template/meta/site-publishing.md" ] && \
   cp "$ROOT/template/meta/site-publishing.md" "$TMP/world/meta/site-publishing.md"
 [ -f "$ROOT/template/meta/tag-vocabulary-guide.md" ] && \

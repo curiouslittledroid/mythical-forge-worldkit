@@ -67,7 +67,7 @@ echo "== the sync, from the payload alone"
   || { echo "verify-payload: the sync failed:" >&2; sed 's/^/  /' "$TMP/sync-1.log" >&2; exit 1; }
 [ "$(tr -d '[:space:]' < "$W/TOOLING_VERSION")" = "$PIN" ] \
   || { echo "verify-payload: the world pinned $(cat "$W/TOOLING_VERSION"), not $PIN" >&2; exit 1; }
-for placed in meta/conventions/conventions.md meta/tooling.md \
+for placed in meta/world-conventions-guide.md meta/tooling.md \
               meta/site-publishing.md meta/tag-vocabulary-guide.md meta/testimony-guide.md \
               meta/licensing.md meta/atlas.md meta/agent-protocol.md meta/thread-pattern.md \
               meta/campaign-authoring-guide.md \

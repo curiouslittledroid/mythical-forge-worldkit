@@ -24,5 +24,5 @@ is extracted by the transformer or published to the site.
 
 ## Links
 
-- The layout contract: the kit's `meta/conventions/conventions.md` §3
+- The layout contract: the kit's `meta/world-conventions-guide.md` §3
 - [[meta/_index|World Notes]] — the world's notes the tools find by id, and the kit's documents it reads

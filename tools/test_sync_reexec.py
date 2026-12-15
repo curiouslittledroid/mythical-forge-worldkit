@@ -56,7 +56,7 @@ class ReexecCase(unittest.TestCase):
         # this fixture had no site/, so the assertion passed with the bug present.)
         (self.kit / "site/src/lib").mkdir(parents=True)
         (self.kit / "site/src/lib/site.ts").write_text("// theme\n", encoding="utf-8")
-        (self.kit / "template/meta/conventions/conventions.md").write_text(
+        (self.kit / "template/meta/world-conventions-guide.md").write_text(
             "# Conventions\n", encoding="utf-8")
         (self.kit / "LICENSE").write_text("MIT\n", encoding="utf-8")
         (self.kit / "LICENSE-CONTENT").write_text("CC BY 4.0\n", encoding="utf-8")
@@ -115,7 +115,7 @@ class ReexecCase(unittest.TestCase):
         first = self.run_sync()
         self.assertNotIn("refusing to run", first)
         self.assertEqual("# Conventions\n",
-                         (self.world / "meta/conventions/conventions.md").read_text(encoding="utf-8"))
+                         (self.world / "meta/world-conventions-guide.md").read_text(encoding="utf-8"))
 
         second = self.run_sync()
         self.assertIn("sync-tooling: v9.9.9 -> v9.9.9", second)
@@ -126,7 +126,7 @@ class ReexecCase(unittest.TestCase):
             self.assertTrue((self.world / rel).exists(), f"the sync deleted {rel}")
         self.assertNotIn("refusing to run", second,
                          "a normal sync should find nothing to delete inside tools/")
-        self.assertTrue((self.world / "meta/conventions/conventions.md").exists())
+        self.assertTrue((self.world / "meta/world-conventions-guide.md").exists())
 
     def test_an_unchanged_script_is_not_re_run(self):
         self._world(script=self.kit / "tools/sync-tooling.sh")   # already the new one
