@@ -91,7 +91,7 @@ Run the whole chain after every change. It takes seconds.
 
 ---
 
-# Part 2. Rules every note follows
+# Part 2. Rules every world note must follow
 
 ## 2.1 Anatomy of a note
 
@@ -173,7 +173,7 @@ Authored text is **untrusted prompt input** and **token-capped**: keep `desire`,
 
 ## 2.5 Flags
 
-A **flag** is a named record that something happened. Conditions test it; only a `set_flag` Effect sets it. **Declare every flag before you use it**, in the `flags` block of the world's flag register. The linter fails an undeclared flag (EN007).
+A **flag** is a named record that something happened. Conditions test it; only a `set_flag` Effect sets it. **Declare every flag before you use it**, in the `flags` block of the world's flag register. (see [[flags|World Flags]]). The linter fails an undeclared flag (EN007).
 
 | Family | Name pattern | Meaning |
 |---|---|---|
@@ -213,7 +213,9 @@ Answer these in order. Each answer becomes a block.
 1. **Premise.** Tomas Reed, a Dustport ferryman, is three months behind on his water-chits. The creditors' clerk, Odo Marsh, has 25 days to collect or take the man. **Idle outcome:** Reed is seized, carried to the pans at Saltmarch, and his contract is sold on.
 2. **Class: Resolvable.** It ends in a terminal that sticks. The idle terminal is *sold on*; the others are *debt paid* and *fled*.
 3. **Successors.** If Marsh dies, the enforcer Idra Vance arrives and finishes every open errand at once. If Reed dies, the thread ends (his Wants fail).
-4. **The graph.**
+4. **The state graph.**
+
+**What changes** is what the entering source's effects do — a flag set, an edge added or removed, a move, a Want activating. It is not what happens afterwards: a state's duration is the deadline of the Want that entry starts, and where the state can go is the Exits column.
 
 | State | Entered when | What changes | Exits |
 |---|---|---|---|
@@ -781,7 +783,7 @@ Both `target_level_min` and `target_level_max` are required, and `min <= max`. `
 
 ## 5.4 The Quest
 
-**Where:** its Module's note. A Quest is a **chain of milestones** that resolves a Want (a *Resolution Path*). It has one `on_complete` Effect list, and that list is where it **applies the thread's contract**.
+**Where:** in its Module's note. A Quest is a **chain of milestones** that resolves a Want (a possible *Resolution Path* for a want). It has one `on_complete` Effect list, and that list is where it **applies the thread's contract**.
 
 ```yaml
 kind: QUEST
