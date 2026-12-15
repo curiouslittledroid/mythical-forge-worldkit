@@ -11,7 +11,7 @@ the kit's `meta/conventions/agent-protocol.md`, never the copy. Everything above
 ## Where things are
 
 > The canon is the **vault** at the repo root (`principles/`, `world/`, `campaigns/`, `maps/`,
-> `meta/`). Read `meta/canon-digest.md` before the detailed notes.
+> `meta/`). Read `author-docs/canon-digest.md` before the detailed notes.
 
 | Path | Purpose |
 |---|---|
@@ -25,7 +25,7 @@ the kit's `meta/conventions/agent-protocol.md`, never the copy. Everything above
 | the kit's `meta/conventions/site.md` + `meta/site.md` | How a site is generated (the kit's) and this world's pages, navigation and visual direction (ours). |
 | the kit's `meta/conventions/campaign-authoring-guide.md` | **How to author a thread, a Campaign, its Modules and Quests.** The how-to; the world's own design note is the why. |
 | `meta/templates/` | One template per note type, **vendored from the kit and mirrored by the sync**: never add a file here, it will be deleted. This world's own examples go elsewhere in `meta/`. |
-| `meta/canon-digest.md` | A one-to-two page summary of the canon. Read it before the detailed notes. |
+| `author-docs/canon-digest.md` | A one-to-two page summary of the canon. Read it before the detailed notes. |
 | `example-world/` | The demo world the kit ships: a small complete world, with engine blocks, a thread, a campaign and passing scenarios. **Read it, and keep it** — it is the kit's worked example, not this world's canon, and the tools skip it. If it is gone, `./init-world.sh --fetch-example` restores it. |
 | `world/`, `principles/`, `campaigns/`, `maps/` | The lore codex (an Obsidian-style vault; the vault root is the repo root). |
 | `tools/` | The worldkit's tools, **vendored**: the transformer, the linter, the site exporter, the scenario simulator. Pinned by `TOOLING_VERSION`; updated by `tools/sync-tooling.sh`. **This directory is the kit's** — only `tools/local/` (this world's own scripts) is ours, and the sync never touches it. |
@@ -101,7 +101,7 @@ You are a **seasoned fantasy tabletop RPG designer and world builder**. You thin
 
 ## How to work (session protocol)
 
-1. **Read** the world's `ROADMAP.md` (its context sections), the kit's `meta/conventions/conventions.md`, the world's `meta/canon-digest.md`, then only the notes listed under the step's **Read first**. Don't load the whole canon.
+1. **Read** the world's `ROADMAP.md` (its context sections), the kit's `meta/conventions/conventions.md`, the world's `author-docs/canon-digest.md`, then only the notes listed under the step's **Read first**. Don't load the whole canon.
 2. **Do not contradict** the canon or the settled decisions. If something looks wrong, raise it as a question. Never silently change a decision.
 3. **Work by interview.** Use the **grilling** approach:
    - Ask **rounds of numbered questions**, each with a **recommended answer** worded so that "yes" accepts it.

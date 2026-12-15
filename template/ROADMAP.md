@@ -30,8 +30,8 @@ kit's `meta/conventions/conventions.md` §3); how `world/` is organised inside i
 | the kit's `meta/conventions/conventions.md` | **The rules:** layout, ids, frontmatter, engine blocks, disclosure, status. |
 | `meta/conventions/` | Every world-facing kit document, at the pinned version. Written by the sync, never by hand. |
 | `meta/world-conventions.md` | **This world's choices** on top of those rules: its folder shape, the headings it adds, its vocabularies, its keystones. |
-| `meta/` | This world's decisions the tools find by id: `meta/canon-digest.md`, the site notes. Never extracted by the transformer. |
-| `author-docs/` | Documents the worldkit supplies for the author to fill in: `author-docs/open-questions.md`, `author-docs/mechanics-gap-register.md`, `author-docs/names.md`. Seeded when the world is created, **never overwritten by a sync**. Never extracted by the transformer. |
+| `meta/` | This world's decisions and the site notes. Never extracted by the transformer. |
+| `author-docs/` | Documents the worldkit supplies for the author to fill in: `author-docs/canon-digest.md`, `author-docs/open-questions.md`, `author-docs/mechanics-gap-register.md`, `author-docs/names.md`. Seeded when the world is created, **never overwritten by a sync**. Never extracted by the transformer. |
 | `principles/` | The four notes that decide what the world is. **Nothing else can be written well until they are answered.** |
 | `world/`, `campaigns/` | The lore. **The transformer scans these two only.** |
 | `maps/` | Coordinate data and the atlas. |
@@ -89,7 +89,7 @@ The session protocol is the same for every step; only the class of work changes.
 | # | Step | Model | Status | Produces | Depends on |
 |---|---|---|---|---|---|
 | 0a | Conventions and note templates | — | Done (the kit's) | the kit's `meta/conventions/conventions.md`, `meta/templates/` | — |
-| 0b | Decide what this world is | Creative | Not started | `world.config.yaml`, `principles/pillars.md`, `principles/permanence-rules.md`, `principles/originality-guardrails.md`, `meta/canon-digest.md`, `author-docs/names.md` | — |
+| 0b | Decide what this world is | Creative | Not started | `world.config.yaml`, `principles/pillars.md`, `principles/permanence-rules.md`, `principles/originality-guardrails.md`, `author-docs/canon-digest.md`, `author-docs/names.md` | — |
 | 0c | Tone | Creative | Not started | `principles/tone.md`, `principles/what-to-expect.md` | 0b |
 | 1 | The truth ledger and the history timeline | Creative | Not started | `world/history/`, `meta/timeline.md` | 0b, 0c |
 | 1b | The conflicts between the fall and the present | Creative | Not started | `world/history/` era and war notes | 1 |
@@ -155,7 +155,7 @@ its scenarios, its engine blocks) and it passes the same checks yours will.
 - **Produce:** a filled `world.config.yaml` (id, title, slug, tagline, description, author, licence,
   spelling, feature switches); `principles/pillars.md` and `principles/permanence-rules.md` `agreed`;
   `principles/originality-guardrails.md` (the absences: what this world must never contain);
-  `meta/canon-digest.md` as a skeleton; `author-docs/names.md` started.
+  `author-docs/canon-digest.md` as a skeleton; `author-docs/names.md` started.
 - **Done when:** a stranger reads `principles/pillars.md` and can say what the world is for and what players do
   in it; `python3 tools/lint.py` is clean apart from the `REPLACE` placeholders you mean to keep.
 - **Watch for:** a world with no absence list is a world with no flavour. Write down what it is *not*.

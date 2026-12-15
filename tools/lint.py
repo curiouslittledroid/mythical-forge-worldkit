@@ -569,7 +569,7 @@ class Linter:
 
     def check_orphans(self):
         for n in self.notes:
-            if n.is_doc or n.rel in ("meta/canon-digest.md",):
+            if n.is_doc or n.rel in ("author-docs/canon-digest.md",):
                 continue
             if self.inbound.get(n.rel, 0) == 0:
                 self.add("WARN", n, 1, "OR001", "orphan: no note links to this one")

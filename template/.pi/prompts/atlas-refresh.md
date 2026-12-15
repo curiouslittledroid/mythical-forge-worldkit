@@ -23,7 +23,7 @@ the sheets and the drawing rules are this world's, in the register.
 
 ## 0. Read first
 
-1. the kit's `conventions.md` (frontmatter, ids, engine blocks) and `meta/canon-digest.md`.
+1. the kit's `conventions.md` (frontmatter, ids, engine blocks) and `author-docs/canon-digest.md`.
 2. `maps/atlas-features.yaml` — the current data. Read it before the notes, so you can recognise
    what has *not* changed. Its `frames:`, `default_frame:` and sections are the contract you extend.
 3. `maps/atlas-register.md` — the world's brief: frame rules, sheet plan, drawing rules,
