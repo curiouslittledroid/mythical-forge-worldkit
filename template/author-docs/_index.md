@@ -14,6 +14,7 @@ with them, and a sync **never overwrites** one — what you write here is yours.
 is extracted by the transformer or published to the site.
 
 - [[canon-digest]] — the one-to-two page summary of the canon; read it before the detailed notes.
+- [[calendar]] — the world's count of years, and the `chronology` block the tools read.
 - [[open-questions]] — everything the world has raised and not settled, with the owner and the state.
 - [[mechanics-gap-register]] — the mechanics the engine cannot express yet, and the workaround in use.
 - [[names]] — the placeholder table, generated from every note's `name_status`.
