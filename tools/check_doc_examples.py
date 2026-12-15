@@ -15,7 +15,7 @@ no id check could see it.
     python3 tools/check_doc_examples.py                  # the world-facing documents
     python3 tools/check_doc_examples.py --all            # the documents and the whole machinery
     python3 tools/check_doc_examples.py --verbose        # say what was read
-    python3 tools/check_doc_examples.py meta/conventions/site.md
+    python3 tools/check_doc_examples.py meta/site-publishing.md
 
 Checked: `meta/conventions/*.md`, `meta/templates/*.md`, `.pi/prompts/*.md` and `tools/README.md` — the documents a world
 receives as the kit's rules and note shapes. In the kit those live under `template/`; in a world they
@@ -55,7 +55,9 @@ ID_RE = re.compile(
 DOC_DIRS = ("template/meta/conventions", "meta/conventions",
             "template/meta/templates", "meta/templates",
             "template/.pi/prompts", ".pi/prompts")
-DOC_FILES = ("tools/README.md",)
+# Single files, kit layout then world layout. `site-publishing.md` has left `meta/conventions/`
+# for `meta/` (the folder is being flattened file by file), so it is named here rather than in a dir.
+DOC_FILES = ("tools/README.md", "template/meta/site-publishing.md", "meta/site-publishing.md")
 # The demo world, in the kit's layout or beside a world's tools/.
 DEMO_DIRS = ("template/example-world", "example-world")
 

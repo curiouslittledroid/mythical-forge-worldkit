@@ -40,6 +40,7 @@ def make_kit(root: Path, pin: str = "v9.9.9-test") -> Path:
         "template/meta/conventions/conventions.md": "# conventions\n",
         "template/meta/conventions/tooling.md": "# tooling\n",
         "template/meta/conventions/agent-protocol.md": "# protocol\n",
+        "template/meta/site-publishing.md": "# site-publishing\n",
         "template/meta/templates/topic.md": "# a template\n",
         "template/.pi/prompts/new-creature.md": "# a prompt\n",
         "template/example-world/world.config.yaml": "world:\n  id: world_fixture\n",
@@ -118,7 +119,8 @@ class WhatTravelsCase(unittest.TestCase):
 
     def test_the_world_facing_material_is_all_there(self):
         for rel in ("tools/lint.py", "tools/sync-tooling.sh", "tools/LICENSE", "tools/LICENSE-CONTENT",
-                    "template/meta/conventions/conventions.md", "template/meta/templates/topic.md",
+                    "template/meta/conventions/conventions.md", "template/meta/site-publishing.md",
+                    "template/meta/templates/topic.md",
                     "template/.pi/prompts/new-creature.md", "template/example-world/world.config.yaml",
                     "site-theme/package.json", "site-theme/src/pages/index.astro",
                     ".github/workflows/tooling-drift.yml", "TOOLING_VERSION", "ARCHIVE.md"):

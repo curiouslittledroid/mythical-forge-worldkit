@@ -40,6 +40,9 @@
 #                     kit's conventions.md §7" is meta/conventions/conventions.md. Wholly the kit's,
 #                     so a document deleted upstream goes away -- which is how the capability
 #                     register left every world: it was never an author's document.
+#   meta/site-publishing.md
+#                     a kit document that has left meta/conventions/ for meta/ (the folder is being
+#                     flattened file by file), copied by name. Wholly the kit's.
 #   meta/templates/   the canonical note templates (mirrored: this directory is wholly the kit's,
 #                     so a template deleted upstream goes away. A world's own examples live in its
 #                     own folder, never here.)
@@ -112,7 +115,7 @@ cpfile() {
 # own art are the world's, so a world is expected to have them dirty.
 if [ "$DRY" = 0 ] && [ "$FORCE" = 0 ] && [ -z "${SYNC_REEXEC:-}" ] && [ -d "$WORLD_ROOT/.git" ]; then
   dirty="$(git -C "$WORLD_ROOT" status --porcelain -- \
-             tools meta/templates meta/conventions site/src \
+             tools meta/templates meta/conventions meta/site-publishing.md site/src \
              site/image-prompts/README.md site/image-prompts/_style.md \
              .pi/prompts/atlas-refresh.md .pi/prompts/image-accept.md \
              .pi/prompts/image-iterate.md .pi/prompts/image-prompt.md \
@@ -337,6 +340,10 @@ fi
 mkplace "$WORLD_ROOT/meta/conventions"
 [ -d "$TMP/kit/template/meta/conventions" ] && $RS --delete \
       "$TMP/kit/template/meta/conventions/" "$WORLD_ROOT/meta/conventions/"
+# The kit documents that have left meta/conventions/ for meta/, by name. The rsync above already
+# deleted the world's old copy under meta/conventions/, so this is the move.
+[ -f "$TMP/kit/template/meta/site-publishing.md" ] && \
+  cpfile "$TMP/kit/template/meta/site-publishing.md" "$WORLD_ROOT/meta/site-publishing.md"
 mkplace "$WORLD_ROOT/meta/templates"
 [ -d "$TMP/kit/template/meta/templates" ] && $RS --delete "$TMP/kit/template/meta/templates/" "$WORLD_ROOT/meta/templates/"
 

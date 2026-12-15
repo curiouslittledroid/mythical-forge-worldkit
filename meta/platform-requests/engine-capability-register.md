@@ -288,6 +288,6 @@ world holds the document a name refers to, not where this file sits.
 - `meta/conventions/conventions.md` — the rules the register's vocabularies feed
 - `meta/conventions/thread-pattern.md` — the graph the Conditions and Effects move
 - `meta/conventions/campaign-authoring-guide.md` — the authoring how-to
-- `meta/conventions/site.md` — what reaches the public site
+- `meta/site-publishing.md` — what reaches the public site
 - `author-docs/mechanics-gap-register.md` — which of these requests **this** world's lore is waiting on
 - `world/flags.md` — the world's declared effect-only flags

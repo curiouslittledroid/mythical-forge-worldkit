@@ -9,7 +9,7 @@ status, its notes, its open items — is yours to fill in as you go. Sections 1,
 on purpose.
 
 **The step numbers are stable.** The worldkit's documents cite them by number (`meta/conventions/thread-pattern.md`
-refers to "Step 12", `meta/conventions/site.md` to "Step 16"), so keep the numbering even if you rename a step.
+refers to "Step 12", `meta/site-publishing.md` to "Step 16"), so keep the numbering even if you rename a step.
 
 ---
 
@@ -320,7 +320,7 @@ its scenarios, its engine blocks) and it passes the same checks yours will.
 
 - **Goal:** nothing, in a new world. Older worlds carried a `visibility` field built for a printed
   player primer; `disclosure` replaced it, because a site needs per-*section* granularity.
-- **Read first:** the kit's `meta/conventions/site.md` §2 and the kit's `meta/conventions/conventions.md` §6–§7.
+- **Read first:** the kit's `meta/site-publishing.md` §2 and the kit's `meta/conventions/conventions.md` §6–§7.
 - **Produce:** nothing here. A world that still carries the field deletes the line from every note and
   from the templates, and the linter's `REQUIRED` list shrinks by one.
 - **Done when:** the vault mentions the field only inside fenced `engine` blocks, where it is the
@@ -579,7 +579,7 @@ its scenarios, its engine blocks) and it passes the same checks yours will.
 
 - **Goal:** publish the player-facing view of the codex — **open content only, no GM material** — as a
   static site that rebuilds whenever the lore does.
-- **Read first:** the kit's `meta/conventions/site.md` (the whole document: rules, page anatomy, deploy);
+- **Read first:** the kit's `meta/site-publishing.md` (the whole document: rules, page anatomy, deploy);
   `author-docs/site.md` (this world's pages, navigation and visual direction — **write it in this step**);
   `world.config.yaml` (`site:` — url, doorways, sections, blurbs, the search placeholder, the content
   descriptors); `tools/disclosure.py`, `tools/lint.py`; `site/image-prompts/`.
@@ -592,7 +592,7 @@ its scenarios, its engine blocks) and it passes the same checks yours will.
 - **Tasks, in order:**
   1. Fill the `site:` section and write `author-docs/site.md`; set the world's own copy on the three pages.
   2. **Export:** `python3 tools/site_export.py` (stdlib only) — it applies every redaction rule in the
-     kit's `meta/conventions/site.md` §2.2. It writes the pages to `site/src/content/generated/`, and
+     kit's `meta/site-publishing.md` §2.2. It writes the pages to `site/src/content/generated/`, and
      `site/src/data/generated/site.json`, `site/src/data/generated/navigation.json`,
      `site/src/data/generated/changelog.json` and `site/src/data/generated/redirects.json`, plus the
      audit at `site/audit/latest.json`. All of them are generated: never hand-edit one.

@@ -18,7 +18,7 @@ What this checks:
 4. **The path exists.** `meta/conventions/atlas.md` that no longer exists is an error, not a silent pass.
 
 Deliberately not checked: citations of the platform's specs (`Design 23 §1.1`), paths outside the
-repository, and **historical** citations — "formerly `meta/conventions/site.md` §3.4" describes where something
+repository, and **historical** citations — "formerly `meta/site-publishing.md` §3.4" describes where something
 used to be, so the rule is to write it with a word that says so. A line containing the words
 A reference to a document this repository does not have (a kit prompt citing a world's atlas
 register, say) is reported as a NOTE: checked where it lives, and visible here, because silence is
@@ -152,6 +152,12 @@ def scan_docs(root: Path) -> dict[str, Doc]:
         for path in sorted(conventions.rglob("*.md")):
             rel = path.relative_to(root).as_posix()
             docs[rel] = Doc(path, rel)
+    # The documents that have moved out of the folder to `template/meta/` (it is being flattened
+    # file by file). They are the kit's, so they are indexed here too.
+    for kit_rel, _world_rel in FLAT_DOCS:
+        path = root / kit_rel
+        if path.is_file():
+            docs[kit_rel] = Doc(path, kit_rel)
     return docs
 
 
@@ -167,7 +173,7 @@ def candidate_docs(token: str, docs: dict[str, Doc]) -> list[Doc]:
                 found.append(doc)
     if not found and "/" not in token:
         # A bare basename may match anywhere (there is nothing else to go on), but a token that names
-        # a directory must not: `author-docs/site.md` is not the kit's `meta/conventions/site.md`.
+        # a directory must not: `author-docs/site.md` is not the kit's `meta/site-publishing.md`.
         base = token.split("/")[-1]
         found = [doc for rel, doc in docs.items() if rel.split("/")[-1] == base]
     if not found:
@@ -196,6 +202,18 @@ def context(text: str, pos: int) -> str:
 
 VAULT_DIRS = ("world/", "campaigns/", "principles/", "maps/", "meta/", "author-docs/")
 
+# The kit's world-facing documents that have moved OUT of `meta/conventions/` to `meta/` (the
+# folder is being flattened file by file). (kit path, world path).
+FLAT_DOCS = (("template/meta/site-publishing.md", "meta/site-publishing.md"),)
+# The same documents as a world holds them, for classifying a citation.
+FLAT_TOKENS = frozenset(world for _kit, world in FLAT_DOCS)
+
+
+def kit_doc(token: str) -> bool:
+    """A kit document: prose the kit owns, held in the vault but not a note. Under
+    `meta/conventions/`, or one that has moved out to `meta/` as the folder is flattened."""
+    return "/conventions/" in token or token in FLAT_TOKENS
+
 
 def vaultish(token: str) -> bool:
     """A reference to something that looks like one of a world's own documents.
@@ -204,7 +222,7 @@ def vaultish(token: str) -> bool:
     note: it is prose the kit owns, held in the vault so a rule is one file away. Those are
     documents, and a citation of one that does not resolve is an ERROR, not a note.
     """
-    if "/conventions/" in token:
+    if kit_doc(token):
         return False
     return token.startswith(VAULT_DIRS) or token in ALIASES
 
@@ -212,7 +230,7 @@ def vaultish(token: str) -> bool:
 def references(ctx: str, docs: dict[str, Doc]) -> list[tuple[int, list[Doc], str]]:
     """(offset, documents, as-written) for every document reference in the context.
 
-    Two forms: a path-like token (`meta/conventions/site.md`) and a PROSE name for a
+    Two forms: a path-like token (`meta/site-publishing.md`) and a PROSE name for a
     kit document ("conventions", "the guide"). A reference to a note in this vault -- `world/places/a.md`
     -- is not a reference to a document, and is ignored so it cannot shadow one.
     """
@@ -222,7 +240,7 @@ def references(ctx: str, docs: dict[str, Doc]) -> list[tuple[int, list[Doc], str
         if token.startswith("http") or token.startswith("~"):
             continue
         candidates = candidate_docs(token, docs)
-        if token.startswith(VAULT_DIRS) and "/conventions/" not in token:
+        if token.startswith(VAULT_DIRS) and not kit_doc(token):
             # A note, not a kit document: citable by number only if it actually numbers sections.
             # Kept even when empty, so it can still say "a document, but not one of this repository's"
             # -- a prompt the kit ships cites the world's atlas register, which lives in a world.
@@ -237,8 +255,8 @@ def references(ctx: str, docs: dict[str, Doc]) -> list[tuple[int, list[Doc], str
         found.append((m.end(), candidates, f"[[{token}]]"))
     for name in ALIASES:
         # The alias is a PROSE name ("the conventions"), so it must be a whole word AND not a
-        # path segment: `meta/conventions/site.md` is one document, not a reference to the
-        # conventions document plus a stray `site.md`.
+        # path segment: `meta/site-publishing.md` is one document, not a reference to the
+        # conventions document plus a stray `site-publishing.md`.
         for m in re.finditer(rf"(?<![\w\-/]){re.escape(name)}(?![\w\-/])", ctx):
             found.append((m.end(), candidate_docs(name, docs), name))
     return sorted(found)
@@ -282,7 +300,7 @@ def check_file(path: Path, rel: str, docs: dict[str, Doc]) -> list[tuple[int, st
         if EXTERNAL.search(ctx):
             continue
         if not refs:
-            # No document named at all: the file's own numbering (a ROADMAP cites its own §0.1).
+            # No document named at all: the file's own numbering (a ROADMAP cites its own sections).
             if before:
                 _, _, token = before[-1]
                 if vaultish(token):
@@ -295,7 +313,7 @@ def check_file(path: Path, rel: str, docs: dict[str, Doc]) -> list[tuple[int, st
                                        f"§{number} cites `{token}`, which this repository does not have"))
                     continue
                 if not (token.startswith(("docs/", "template/docs/"))
-                        or "/conventions/" in token):
+                        or kit_doc(token)):
                     continue                          # not a document of ours; checked where it lives
                 issues.append((line_no, "error", f"§{number}: no document matches `{token}`"))
                 continue
@@ -358,6 +376,12 @@ def as_world(root: Path) -> tuple[tempfile.TemporaryDirectory, Path]:
                          (root / "template/meta/templates", world / "meta/templates")):
         if source.is_dir():
             shutil.copytree(source, dest, dirs_exist_ok=True)
+    for kit_rel, world_rel in FLAT_DOCS:
+        source = root / kit_rel
+        if source.is_file():
+            dest = world / world_rel
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(source, dest)
     demo = root / "template" / "example-world"
     if demo.is_dir():
         shutil.copytree(demo, world, dirs_exist_ok=True)

@@ -85,7 +85,7 @@ class TestFails(VaultCase):
         self.assertIn("numbers nothing", message)
 
     def test_a_path_that_does_not_exist(self):
-        self.write("note.md", "See `meta/conventions/site.md` §4.\n")
+        self.write("note.md", "See `meta/site-publishing.md` §4.\n")
         (_, level, message), = self.issues()
         self.assertEqual("error", level)
         self.assertIn("no document matches", message)

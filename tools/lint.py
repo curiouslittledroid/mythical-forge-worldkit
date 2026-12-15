@@ -89,6 +89,9 @@ EXCLUDE_DIRS = {".git", ".obsidian", "node_modules", ".trash", "tools", "meta/te
                 # vault). Excluded here so that a world holding them beside its own meta/ notes
                 # neither trips FN002 on a shared basename nor demands frontmatter of a rule book.
                 "meta/conventions",
+                # A kit document that has moved out of the folder to `meta/` (the folder is being
+                # flattened file by file). Still prose: no frontmatter, no id.
+                "meta/site-publishing.md",
                 "site", "site-theme", ".pi",
                 # The kit's own source of the world template. It is a world (the skeleton an author
                 # forks), but it is not THIS vault: it is verified where it is exported, and its

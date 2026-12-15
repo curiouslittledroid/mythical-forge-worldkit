@@ -21,7 +21,7 @@ only serious mistake available in this repository.
 | ↑ `agent-protocol.md` | The protocol a world's `AGENTS.md` carries verbatim. This repo is its source. |
 | ↑ `campaign-authoring-guide.md` | The how-to for authoring threads, Campaigns, Modules and Quests. |
 | ↑ `thread-pattern.md` | The reference behind the guide — **why** a thread is a state graph. |
-| ↑ `site.md`, `testimony.md`, `tag-vocabulary.md`, `atlas.md` | How a site is generated, the first-person device, the tag rules, and the map pipeline. |
+| ↑ `site-publishing.md`, `testimony.md`, `tag-vocabulary.md`, `atlas.md` | How a site is generated, the first-person device, the tag rules, and the map pipeline. |
 | ↑ `licensing.md` | Why MIT for the code and CC BY 4.0 for the prose, and **what a world may not relicence**. World-facing, because that is an author's obligation. |
 | `tools/` | The scripts, and the tests beside them. |
 | `site-theme/` | The Astro theme a world installs (vendored into a world as `site/`). |

@@ -86,6 +86,9 @@ rsync -a --exclude .git --exclude node_modules --exclude __pycache__ \
       "$ROOT/tools/" "$TMP/world/tools/"
 mkdir -p "$TMP/world/meta/conventions"
 rsync -a "$ROOT/template/meta/conventions/" "$TMP/world/meta/conventions/"
+# A kit document that has left meta/conventions/ for meta/ (the folder is being flattened file by file).
+[ -f "$ROOT/template/meta/site-publishing.md" ] && \
+  cp "$ROOT/template/meta/site-publishing.md" "$TMP/world/meta/site-publishing.md"
 mkdir -p "$TMP/world/meta/templates"
 rsync -a "$ROOT/template/meta/templates/" "$TMP/world/meta/templates/"
 mkdir -p "$TMP/gameready"

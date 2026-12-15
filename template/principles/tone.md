@@ -30,7 +30,7 @@ Declared in `world.config.yaml` and shown to readers on the site's About page:
 - `REPLACE` (the engine's descriptors, e.g. `VIOLENCE`, `HORROR`, `MATURE_THEMES`)
 
 Then write the sentence the reader needs: what kind of violence, how close the horror sits, and
-anything the table should know before session one. The kit's `meta/conventions/site.md` section 5
+anything the table should know before session one. The kit's `meta/site-publishing.md` section 5
 covers how the site presents it.
 
 ## Links

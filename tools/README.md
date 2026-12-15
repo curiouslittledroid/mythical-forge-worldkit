@@ -75,7 +75,7 @@ to run rather than guessing.
 | `codex-threads.yaml` (generated) | Written by `transform.mjs`: each thread's members and interface. Tooling only; not an entity. |
 | `simulate-world.mjs` | The idle-world and scenario simulator; generates fast-forward start states; reports coverage. |
 | `verify-world.sh` | **A world's pipeline proof.** Copies the vault to a throwaway directory and runs the whole pipeline on the world's **own** content: lint → disclosure → transform → validate → thread-check → voice → every scenario in `vault.scenarios`. **It overlays nothing.** It used to overlay a copy of the kit's teaching example, which meant every world carried a duplicate of a fixture it did not own — and a broken toolchain looked exactly like broken lore. The division now: `verify-kit.sh` (in the kit) proves the **toolchain** against the demo world; this proves the **world**. |
-| `site_export.py` | Exports the **player-facing site content** from the `open` part of every section (see the kit's `meta/conventions/site.md`). Imports `disclosure.classify`; never re-derives it. Emits `site.json` so the Astro build gets the world's branding. |
+| `site_export.py` | Exports the **player-facing site content** from the `open` part of every section (see the kit's `meta/site-publishing.md`). Imports `disclosure.classify`; never re-derives it. Emits `site.json` so the Astro build gets the world's branding. |
 | `test_site_export.py` | Its tests: one per redaction rule. |
 | `site_link_check.py` | Fails the build on any internal link to a file that does not exist. |
 | `site_audit_report.py` | Prints the publish audit into a CI run summary; `--strict` gates the build. |

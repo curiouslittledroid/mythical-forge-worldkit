@@ -12,7 +12,7 @@ engine: false
 **Summary:** What this world's public, player-facing site is — its audience, its landing copy, its
 look, and how far it has got — and the `site-vocabulary` block the exporter reads. **The mechanism —
 the publish axis, the redaction rules, the audit, the page shape, the stack and the deploy — is the
-kit's `meta/conventions/site.md`.** Cite it as "the kit's `meta/conventions/site.md` section N"; never
+kit's `meta/site-publishing.md`.** Cite it as "the kit's `meta/site-publishing.md` section N"; never
 by wikilink. This note holds only what is this world's.
 
 **Status:** `REPLACE` — not published, in progress, or live at <url>. A world that is not going
@@ -66,7 +66,7 @@ to match.
 
 The block below is the world's answers about its own site. `tools/site_export.py` reads it by the id
 `vault.notes.site_vocabulary` names — this note. The mechanism is the kit's
-`meta/conventions/site.md` §3.3.
+`meta/site-publishing.md` §3.3.
 
 ```site-vocabulary
 published_tags: [REPLACE]
