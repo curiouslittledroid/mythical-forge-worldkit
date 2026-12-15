@@ -286,7 +286,7 @@ are the world's own. **This file is not published into worlds** — the paths be
 world holds the document a name refers to, not where this file sits.
 
 - `meta/conventions/conventions.md` — the rules the register's vocabularies feed
-- `meta/conventions/thread-pattern.md` — the graph the Conditions and Effects move
+- `meta/thread-pattern.md` — the graph the Conditions and Effects move
 - `meta/conventions/campaign-authoring-guide.md` — the authoring how-to
 - `meta/site-publishing.md` — what reaches the public site
 - `author-docs/mechanics-gap-register.md` — which of these requests **this** world's lore is waiting on

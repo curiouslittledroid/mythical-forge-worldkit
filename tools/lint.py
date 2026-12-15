@@ -93,6 +93,7 @@ EXCLUDE_DIRS = {".git", ".obsidian", "node_modules", ".trash", "tools", "meta/te
                 # flattened file by file). Still prose: no frontmatter, no id.
                 "meta/site-publishing.md", "meta/tag-vocabulary-guide.md", "meta/testimony-guide.md",
                 "meta/licensing.md", "meta/atlas.md", "meta/agent-protocol.md", "meta/tooling.md",
+                "meta/thread-pattern.md",
                 "site", "site-theme", ".pi",
                 # The kit's own source of the world template. It is a world (the skeleton an author
                 # forks), but it is not THIS vault: it is verified where it is exported, and its

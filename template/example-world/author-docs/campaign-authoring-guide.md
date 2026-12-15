@@ -20,7 +20,7 @@ tags: []
 
 | Thing | Where it is |
 |---|---|
-| The thread pattern the guide implements | `meta/conventions/thread-pattern.md` in the worldkit (the reference: the why) |
+| The thread pattern the guide implements | `meta/thread-pattern.md` in the worldkit (the reference: the why) |
 | The flag register | [[flags\|World Flags]] |
 | Which campaigns exist, and where their scenarios run | `campaigns/`; `world.config.yaml` key `vault.scenarios` |
 | The demo thread itself | [[the-ferrymans-debt]] |

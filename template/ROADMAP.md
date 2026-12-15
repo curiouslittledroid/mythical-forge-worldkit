@@ -8,7 +8,7 @@ worldkit's, because they hold for any world built this way. Everything about *th
 status, its notes, its open items — is yours to fill in as you go. Sections 1, 4 and 5 start empty
 on purpose.
 
-**The step numbers are stable.** The worldkit's documents cite them by number (`meta/conventions/thread-pattern.md`
+**The step numbers are stable.** The worldkit's documents cite them by number (`meta/thread-pattern.md`
 refers to "Step 12", `meta/site-publishing.md` to "Step 16"), so keep the numbering even if you rename a step.
 
 ---
@@ -472,7 +472,7 @@ its scenarios, its engine blocks) and it passes the same checks yours will.
 - **Goal:** make each thread **move without the player and survive what the player does**, in a world
   where play diverges. Not a calendar: a **state graph** per thread.
 - **Read first:** the kit's `meta/conventions/campaign-authoring-guide.md` (**the how-to; follow it**) and
-  `meta/conventions/thread-pattern.md` §6 (**the resolution classes**: Resolvable, Managed, Ratchet) and §10;
+  `meta/thread-pattern.md` §6 (**the resolution classes**: Resolvable, Managed, Ratchet) and §10;
   `author-docs/world-events-design.md`; Step 12a's pilot card and findings; `world/flags.md`.
 - **Context to carry:** three layers — the **World** owns pressure (threads, Wants), **Campaigns** own
   purpose (arming, stage, outcomes), **Modules** own choices (Quests apply the thread's contracts).
@@ -564,7 +564,7 @@ its scenarios, its engine blocks) and it passes the same checks yours will.
 
 - **Goal:** convert only the lore a campaign uses, and design that campaign's modules.
 - **Read first:** the kit's `meta/conventions/campaign-authoring-guide.md` (the how-to); `world/flags.md`;
-  `author-docs/mechanics-gap-register.md` (what the engine can express); the kit's `meta/conventions/thread-pattern.md` §8.
+  `author-docs/mechanics-gap-register.md` (what the engine can express); the kit's `meta/thread-pattern.md` §8.
 - **Context to carry:** campaigns are separate design sessions. Unconverted lore stays prose. A
   converted note's `status` moves to `engine-ready`.
 - **Tasks, per campaign:** arm the threads it uses; set the stage each begins at; write Modules whose

@@ -472,7 +472,7 @@ owner's call, not a world's.
 
 ### 9.8 Threads, flags, Campaigns and Modules
 
-The full pattern is in `meta/conventions/thread-pattern.md`. The rules the linter and tools enforce:
+The full pattern is in `meta/thread-pattern.md`. The rules the linter and tools enforce:
 
 - **A thread is a state graph.** Its note is a *thread card* (template `thread`): premise, actors and
   successors, the state graph, an **interface**, quest contracts, the idle run. The thread note's

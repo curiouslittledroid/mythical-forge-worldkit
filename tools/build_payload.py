@@ -59,6 +59,7 @@ PLACEMENT = (
     ("template/meta/atlas.md", "meta/atlas.md", "sync"),
     ("template/meta/agent-protocol.md", "meta/agent-protocol.md", "sync"),
     ("template/meta/tooling.md", "meta/tooling.md", "sync"),
+    ("template/meta/thread-pattern.md", "meta/thread-pattern.md", "sync"),
     ("template/meta/templates/", "meta/templates/", "sync"),
     ("template/.pi/prompts/", ".pi/prompts/", "sync"),
     ("site-theme/", "site/", "sync"),
@@ -91,6 +92,7 @@ REQUIRED = (
     "tools/LICENSE-CONTENT",
     "template/meta/conventions/conventions.md",
     "template/meta/tooling.md",
+    "template/meta/thread-pattern.md",
     "template/meta/site-publishing.md",
     "template/meta/tag-vocabulary-guide.md",
     "template/meta/testimony-guide.md",
@@ -158,6 +160,7 @@ A world that has no `tools/` yet cannot run that, and it is the one case where c
 | `template/meta/atlas.md` | `meta/atlas.md` | every sync |
 | `template/meta/agent-protocol.md` | `meta/agent-protocol.md` | every sync |
 | `template/meta/tooling.md` | `meta/tooling.md` | every sync |
+| `template/meta/thread-pattern.md` | `meta/thread-pattern.md` | every sync |
 | `template/meta/templates/` | `meta/templates/` | every sync |
 | `template/.pi/prompts/` | `.pi/prompts/` | every sync |
 | `site-theme/` | `site/` (the theme; a world keeps its pages, art and public/) | every sync |

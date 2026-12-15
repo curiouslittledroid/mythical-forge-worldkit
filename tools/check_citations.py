@@ -84,7 +84,7 @@ ALIASES = {
     "engine-capability-register": "meta/platform-requests/engine-capability-register.md",
     "capability register": "meta/platform-requests/engine-capability-register.md",
     "campaign-authoring-guide": "meta/conventions/campaign-authoring-guide.md",
-    "thread-pattern": "meta/conventions/thread-pattern.md",
+    "thread-pattern": "meta/thread-pattern.md",
     "tag-vocabulary-guide": "meta/tag-vocabulary-guide.md",
     "agent-protocol": "meta/agent-protocol.md",
     "licensing": "meta/licensing.md",
@@ -210,7 +210,8 @@ FLAT_DOCS = (("template/meta/site-publishing.md", "meta/site-publishing.md"),
              ("template/meta/licensing.md", "meta/licensing.md"),
              ("template/meta/atlas.md", "meta/atlas.md"),
              ("template/meta/agent-protocol.md", "meta/agent-protocol.md"),
-             ("template/meta/tooling.md", "meta/tooling.md"))
+             ("template/meta/tooling.md", "meta/tooling.md"),
+             ("template/meta/thread-pattern.md", "meta/thread-pattern.md"))
 # The same documents as a world holds them, for classifying a citation.
 FLAT_TOKENS = frozenset(world for _kit, world in FLAT_DOCS)
 
