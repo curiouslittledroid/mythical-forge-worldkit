@@ -82,7 +82,7 @@ Two further rules are worth keeping, and most worlds built this way do:
 - **Names are placeholders** unless marked final.
 - Use **plain English** for what commoners name (places, titles, slang) and **invented words** for
   ancient things.
-- Name things **as you go**; the placeholder table is generated in `meta/names.md`.
+- Name things **as you go**; the placeholder table is generated in `author-docs/names.md`.
 
 **Spelling and units** are settings, not preferences: `vault.spelling` in `world.config.yaml` accepts
 `british`, `american` or `off`, and the linter holds the world to it. **Units are always metric**

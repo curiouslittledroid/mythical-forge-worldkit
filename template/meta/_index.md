@@ -18,8 +18,7 @@ the public site. The registers the kit seeds for you to fill in are in `author-d
 - [[tag-vocabulary]] — which tags earn an index page
 - [[world-conventions]] — the world's decisions on top of the kit's rules
 - [[canon-digest]] — the one-page summary a fresh session reads first
-- [[open-questions]], [[mechanics-gap-register]] — the registers you fill in, in `author-docs/`
-- [[names]] — the generated placeholder table
+- [[open-questions]], [[mechanics-gap-register]], [[names]] — the registers you keep, in `author-docs/`
 - [[campaign-authoring-guide]], [[testimony-guide]], [[world-events-design]] — pointers to the
   kit's documents
 
