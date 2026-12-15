@@ -17,6 +17,7 @@ is extracted by the transformer or published to the site.
 - [[open-questions]] — everything the world has raised and not settled, with the owner and the state.
 - [[mechanics-gap-register]] — the mechanics the engine cannot express yet, and the workaround in use.
 - [[names]] — the placeholder table, generated from every note's `name_status`.
+- [[site-decisions]] — what may be published, and the world's site vocabularies.
 
 ## Links
 

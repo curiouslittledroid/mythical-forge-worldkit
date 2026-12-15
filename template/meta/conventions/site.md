@@ -91,7 +91,7 @@ fixed, and a build that publishes new lore should show them moving.
 
 `keyword_hits` scans published text for the world's **sealed keystones**: the `keystones:` list in
 the `site-vocabulary` block (conventions §7.4 says what a keystone is; the block is in the note
-`vault.notes.site_vocabulary` names, which the template ships as `meta/site-decisions.md`). **The
+`vault.notes.site_vocabulary` names, which the template ships as `author-docs/site-decisions.md`). **The
 list is the world's, not the kit's, and a new world starts with `keystones: []` — an empty list
 switches the scan off, so `keyword_hits: 0` proves nothing until you fill it in.** A hit is not
 automatically a leak: it is a line a human reads before deploying. **A build may be deployed only
@@ -139,7 +139,7 @@ A note's `tags:` are a hand-written index trail, not a taxonomy: a working vault
 of them, many used once, plus spelling variants. Published raw they would make a tag meaningless. So
 **the exporter decides which tags publish**, the same deny-by-default way it decides which sections
 do. Both answers are the world's and live in the `site-vocabulary` block, in the note
-`vault.notes.site_vocabulary` names (the template ships it as `meta/site-decisions.md`):
+`vault.notes.site_vocabulary` names (the template ships it as `author-docs/site-decisions.md`):
 
 | Key | What it is |
 |---|---|

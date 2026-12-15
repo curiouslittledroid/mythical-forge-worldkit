@@ -77,7 +77,7 @@ def write_config(root, *, published_tags=None, keystones=None, plot_web_surfaces
     if plot_web_surfaces is not None:
         vocab["plot_web_surfaces"] = list(plot_web_surfaces)
 
-    path = root / "meta" / "site-decisions.md"
+    path = root / "author-docs" / "site-decisions.md"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(SITE_NOTE.format(
         published_tags=_flow(vocab["published_tags"]),
