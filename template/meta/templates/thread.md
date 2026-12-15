@@ -56,7 +56,7 @@ Flags are history; edges are current state. Every source guards itself with `not
 - [[world-events-design]]
 
 ## Engine
-*(Rename `engine-example` to `engine` and set `engine: true` when the blocks are real. A thread's World Events live here; a Want lives in its NPC's note; a Quest lives in its Module's note. See `meta/world-events-design.md`.)*
+*(Rename `engine-example` to `engine` and set `engine: true` when the blocks are real. A thread's World Events live here; a Want lives in its NPC's note; a Quest lives in its Module's note. See `author-docs/world-events-design.md`.)*
 
 ```engine-example
 kind: WORLD_EVENT

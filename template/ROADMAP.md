@@ -473,7 +473,7 @@ its scenarios, its engine blocks) and it passes the same checks yours will.
   where play diverges. Not a calendar: a **state graph** per thread.
 - **Read first:** the kit's `meta/conventions/campaign-authoring-guide.md` (**the how-to; follow it**) and
   `meta/conventions/thread-pattern.md` §6 (**the resolution classes**: Resolvable, Managed, Ratchet) and §10;
-  `meta/world-events-design.md`; Step 12a's pilot card and findings; `world/flags.md`.
+  `author-docs/world-events-design.md`; Step 12a's pilot card and findings; `world/flags.md`.
 - **Context to carry:** three layers — the **World** owns pressure (threads, Wants), **Campaigns** own
   purpose (arming, stage, outcomes), **Modules** own choices (Quests apply the thread's contracts).
   **Flags are the API between them.** No shared calendar: a thread is armed by a Campaign's start

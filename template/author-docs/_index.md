@@ -20,6 +20,7 @@ is extracted by the transformer or published to the site.
 - [[site]] — what this world's site is, and the `site-vocabulary` block the exporter reads.
 - [[tag-vocabulary]] — the tags this world's notes may carry, and which of them earn an index page.
 - [[testimony]] — this world's testimony device: its book, its cast and its worked example.
+- [[world-events-design]] — how this world's plot web is built: which threads exist, and how they interlock.
 
 ## Links
 
