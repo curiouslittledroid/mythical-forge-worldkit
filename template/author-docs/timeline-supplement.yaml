@@ -1,0 +1,42 @@
+# This world's authored timeline metadata -- the ONLY home for what the timeline
+# tool cannot read from the notes. The dates live in the notes (the eras note the
+# config names) and are parsed by `tools/make_timeline.py`; never restate a date
+# here that a note already carries.
+#
+# Fill each part in. The tool warns about every part you have not:
+#   * `lanes:`               the lanes the chart draws, each an id, a label and a colour.
+#   * `eras:`                the era bands, in the eras-block order, with display bounds.
+#   * `events:`              one entry per parsed event id you want to override (its lane, its
+#                            disclosure, `player_text`, a `date_source`, or `exclude: true`).
+#                            `python3 tools/make_timeline.py --list` prints the parsed ids.
+#   * `extras:`              events in no note: authored here, each with a `date:`.
+#   * `author_only_lanes:`   lanes that default to `earned` (author view only).
+#   * `present_t0_offset:`   the calendar's present year plus this offset = T0.
+#
+# Read by the kit's strict YAML reader (`tools/yaml_subset.py`): no flow mappings,
+# and any value containing ": " must be quoted.
+#
+# `lanes:` is a list of mappings, one per lane:
+#   - id: war
+#     label: "Wars & conflicts"
+#     color: "#a8411f"
+
+schema: 1
+
+# The lanes the chart draws, in order.
+lanes: []
+
+# A lane that is author-only by default.
+author_only_lanes: []
+
+# The calendar's present year plus this offset = T0. 0 is a valid answer.
+present_t0_offset: 0
+
+# The era bands, in the eras-block order of the note `vault.notes.eras` names.
+eras: []
+
+# Per-event overrides, by the id `tools/make_timeline.py --list` prints.
+events: []
+
+# Events with no note of their own.
+extras: []

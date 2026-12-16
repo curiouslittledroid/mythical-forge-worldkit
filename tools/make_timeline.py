@@ -9,7 +9,7 @@
 The authority chain:
 
     the eras note the config names  ->  this parser
-    + meta/timeline-supplement.yaml (authored metadata only)
+    + author-docs/timeline-supplement.yaml (authored metadata only; the kit ships a skeleton)
     ->  timeline-open.json (player) and timeline-full.json (author)
 
 Dates are parsed from the notes, never restated in the supplement. The supplement carries the
@@ -46,7 +46,9 @@ import kit_config                               # noqa: E402
 import lint                                     # noqa: E402
 import yaml_subset                              # noqa: E402
 
-SUPPLEMENT = ROOT / "meta" / "timeline-supplement.yaml"   # this world's authored metadata
+SUPPLEMENT = ROOT / "author-docs" / "timeline-supplement.yaml"   # this world's authored metadata
+SKELETON = {"schema": 1, "lanes": [], "eras": [], "events": [], "extras": [],
+            "author_only_lanes": [], "present_t0_offset": 0}
 OUT_DIR = ROOT / "build" / "timeline"
 
 LANES: list = []                # the supplement's `lanes:` -- a world names its own
@@ -308,12 +310,25 @@ def date_key(ev: dict, precision: bool = True):
 
 # --- Supplement -----------------------------------------------------------------------
 
-def load_supplement(problems: list) -> dict:
+def load_supplement(problems: list, warnings: list) -> dict:
+    """The world's authored metadata. A missing or thin file is a WARNING, never a failure:
+    the kit ships a skeleton, and a world that has not filled it in still builds."""
+    rel = SUPPLEMENT.relative_to(ROOT).as_posix()
     if not SUPPLEMENT.exists():
-        return {"eras": [], "events": [], "extras": []}
+        warnings.append(f"no {rel}: the timeline carries no lanes, era bands, extras or epoch -- "
+                        f"copy the kit's skeleton from `author-docs/timeline-supplement.yaml` "
+                        f"in the template and fill it in")
+        return dict(SKELETON)
     data = yaml_subset.load(str(SUPPLEMENT))
     if data.get("schema") != 1:
-        problems.append("timeline-supplement.yaml: schema must be 1")
+        problems.append(f"{rel}: schema must be 1")
+    for key, why in (("lanes", "the chart's lane ids, labels and colours"),
+                     ("eras", "the era bands and their display bounds")):
+        if not data.get(key):
+            warnings.append(f"{rel}: `{key}:` is empty -- fill in {why}")
+    if "present_t0_offset" not in data:
+        warnings.append(f"{rel}: `present_t0_offset:` is unset (the calendar's present year plus "
+                        f"this offset is T0); 0 is a valid answer")
     return data
 
 
@@ -327,13 +342,14 @@ def era_for(year: int, eras: list) -> str | None:
 
 # --- Build ----------------------------------------------------------------------------
 
-def build(problems: list):
+def build(problems: list, warnings: list | None = None):
+    warnings = [] if warnings is None else warnings
     cfg = kit_config.load_optional(str(ROOT / "world.config.yaml"))
     if cfg is None:
         problems.append("no world.config.yaml: the timeline builder needs the world's config")
         return {}, {}
     global LANES, AUTHOR_ONLY_LANES, CONCORD_T0
-    supp = load_supplement(problems)
+    supp = load_supplement(problems, warnings)
     LANES, LANE_META = [], {}
     for lane in supp.get("lanes") or []:
         if isinstance(lane, str):
@@ -361,7 +377,7 @@ def build(problems: list):
         events[eid] = {"id": eid, "title": x["title"], "date": d,
                        "text": x.get("text", ""), "links": [],
                        "disclosure": x.get("disclosure", "open"),
-                       "sources": [{"note": "meta/timeline-supplement.yaml",
+                       "sources": [{"note": "author-docs/timeline-supplement.yaml",
                                     "section": "extras", "line": 0}]}
 
     # Era order is the timeline note's eras block; bounds are the supplement's (cited).
@@ -543,15 +559,18 @@ def main(argv=None) -> int:
     args = ap.parse_args(argv)
 
     problems: list[str] = []
-    full, opened = build(problems)
+    warnings: list[str] = []
+    full, opened = build(problems, warnings)
     for p in problems:
         print(f"PROBLEM: {p}")
+    for w in warnings:
+        print(f"WARN: {w}")
     if args.list:
         for ev in full["events"]:
             print(f"{ev['id']}\t{ev['date_label']}\t{ev['disclosure']}\t{ev['lane'] or '-'}\t{ev['title']}")
     if args.check:
         print(f"{len(full['events'])} events ({len(opened['events'])} open), "
-              f"{len(problems)} problem(s)")
+              f"{len(problems)} problem(s), {len(warnings)} warning(s)")
         return 1 if problems else 0
     if problems:
         print("refusing to write with problems; fix them or run --list to see the parse")
