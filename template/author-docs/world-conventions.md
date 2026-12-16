@@ -10,7 +10,7 @@ engine: false
 # World Conventions
 
 **Summary:** This world's decisions **on top of** the kit's rules. **The rules themselves are the
-kit's `world-conventions-guide.md`**, at `meta/world-conventions-guide.md`: the id grammar,
+kit's `world-conventions-guide.md`**, at `worldkit-docs/world-conventions-guide.md`: the id grammar,
 frontmatter, the note body, blocks, disclosure, ids and filenames. Cite it by section ("the kit's
 `world-conventions-guide.md` §9.6"); never by wikilink.
 
@@ -32,7 +32,7 @@ in the codex is authoritative for engine *shapes* — the platform's package is.
 
 ## 2. Layout: what is where in `world/`
 
-The kit fixes the top-level contracts (`world/`, `campaigns/`, `meta/`, …) and leaves the inside of
+The kit fixes the top-level contracts (`world/`, `campaigns/`, `worldkit-docs/`, …) and leaves the inside of
 `world/` to the world. This world's shape:
 
 | Folder | Holds |
@@ -89,13 +89,13 @@ The rules are the kit's; these are this world's decisions on top of them.
 | Fenced blocks, engine blocks, block homes, group knowledge | the kit's §8, §9 |
 | The note body, and what counts as lore | the kit's §10; §3 above for this world's headings |
 | The thread pattern, guards and resolution classes | [[world-events-design]] |
-| Authoring a thread, a Campaign, its Modules and Quests | the kit's `meta/campaign-authoring-guide.md` |
+| Authoring a thread, a Campaign, its Modules and Quests | the kit's `worldkit-docs/campaign-authoring-guide.md` |
 | Writing a testimony | [[testimony]] |
 | What the engine cannot express yet | [[mechanics-gap-register]] |
 | The lint codes and their meaning | the kit's `world-conventions-guide.md` §16 |
 
 ## Links
 
-- The kit's rules: `meta/world-conventions-guide.md`
+- The kit's rules: `worldkit-docs/world-conventions-guide.md`
 - [[canon-digest]], [[open-questions]], [[names]], [[mechanics-gap-register]], [[tag-vocabulary]],
   [[site]], [[testimony]], [[world-events-design]]

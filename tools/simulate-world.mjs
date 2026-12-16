@@ -9,7 +9,7 @@
  * robust to unscripted actions, and idle-stable BEFORE any engine exists.
  *
  * It is a model, not the engine. Every place where the specs are silent is a named
- * ASSUMPTION below and is recorded in meta/pilot-thread-findings.md.
+ * ASSUMPTION below and is recorded in author-docs/pilot-thread-findings.md.
  *
  * Usage:  node tools/simulate-world.mjs [scenario.yaml ...] [--repo <game-ready-repo>] [--quiet] [--coverage]
  *          [--md] [--state <day>] [--expect] [--check-gates]

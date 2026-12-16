@@ -11,8 +11,8 @@ engine: false
 
 **Summary:** This world's own testimony device: the book an account is quoted from, the cast of
 tellers and their voice sheets, and the worked example. **The how-to is the kit's
-`meta/testimony-guide.md`** — what a testimony is for, the specification and the procedure. Cite it as
-"the kit's `meta/testimony-guide.md` §N"; never by wikilink. This note holds only what is this world's.
+`worldkit-docs/testimony-guide.md`** — what a testimony is for, the specification and the procedure. Cite it as
+"the kit's `worldkit-docs/testimony-guide.md` §N"; never by wikilink. This note holds only what is this world's.
 
 **A world that publishes no testimony** deletes the `testimony` feature from `world.config.yaml`, and
 this note with it.
@@ -27,7 +27,7 @@ this note with it.
 
 `REPLACE` — or nothing. Each teller is a **hand**: the years they can speak for, the places they have
 been, what they are wrong about, and the words they would never use. The six-part sheet is the kit's
-`meta/testimony-guide.md` §4.
+`worldkit-docs/testimony-guide.md` §4.
 
 - **A hand can only speak inside their years and their range.** Date every account to a year the hand
   was alive, and place them somewhere they have been.
@@ -46,5 +46,5 @@ that year, and what she is deliberately wrong about.
 
 ## Links
 
-- the kit's `meta/testimony-guide.md` — the rationale, the specification and the procedure
+- the kit's `worldkit-docs/testimony-guide.md` — the rationale, the specification and the procedure
 - [[the-book]] — this world's testimony book, once it exists

@@ -143,7 +143,7 @@ Everything not listed as writing is read-only, and safe to run to look.
 | `site_export.py` | `site/src/content/generated/`, `site/src/data/generated/` (both git-ignored), and the committed `site/audit/latest.json` + `history.json` |
 | `atlas_tables.py` | `maps/atlas-features.md`. Commit it with the YAML it came from; `--check` writes nothing |
 | `atlas_previews.sh` | the PNG previews in `maps/svg/preview/` |
-| `sync-tooling.sh` | `tools/` (except `tools/local/`), `meta/`, `worldkit-templates/`, the kit's prompts in `.pi/prompts/` (copied by name; a world's own prompts there stay), the theme under `site/`, three workflows, and `TOOLING_VERSION`. `--dry-run` writes nothing. It fetches the kit's **release payload** — an archive, so no token and no repository access — and `--archive <file>` does it with no network at all |
+| `sync-tooling.sh` | `tools/` (except `tools/local/`), `worldkit-docs/`, `worldkit-templates/`, the kit's prompts in `.pi/prompts/` (copied by name; a world's own prompts there stay), the theme under `site/`, three workflows, and `TOOLING_VERSION`. `--dry-run` writes nothing. It fetches the kit's **release payload** — an archive, so no token and no repository access — and `--archive <file>` does it with no network at all |
 | `sync-agent-protocol.py` | the marked protocol region of `AGENTS.md`. `--check` writes nothing and exits 1 on drift |
 | `lore_export.py` | nothing, unless `--json PATH` names a file |
 | `init-world.sh` | the identity values, the licence and (with `--init-git`) the history. Template only, once |
@@ -190,9 +190,9 @@ A fork of the kit points the sync at itself with `WORLDKIT_REPO`, which wins ove
 | the kit's conventions §16 | every linter code, and what lint deliberately does not check |
 | the kit's conventions §7 | disclosure classes, and how a section's class is decided |
 | the kit's conventions §16.1 | how to cite a document by section |
-| `meta/site-publishing.md` | what may be published, redaction, and the audit |
-| `meta/atlas.md` | the map pipeline's four commands and its data |
-| `meta/campaign-authoring-guide.md` | how to author a thread, a Campaign, its Modules and Quests |
-| `meta/testimony-guide.md` | voice sheets, and why an account goes stale |
+| `worldkit-docs/site-publishing.md` | what may be published, redaction, and the audit |
+| `worldkit-docs/atlas.md` | the map pipeline's four commands and its data |
+| `worldkit-docs/campaign-authoring-guide.md` | how to author a thread, a Campaign, its Modules and Quests |
+| `worldkit-docs/testimony-guide.md` | voice sheets, and why an account goes stale |
 | `tools/README.md` | each script in detail: what it reads, what it writes, its flags |
 | `ROADMAP.md` | which step you are on, and its **Done when** — the step says which of these prove it |

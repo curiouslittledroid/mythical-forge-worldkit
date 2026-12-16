@@ -2,7 +2,7 @@
 """Write the worldkit's agent protocol into this repo's AGENTS.md, between the marked region.
 
 A world's AGENTS.md is two documents: the world's own brief, and the shared agent protocol. The
-protocol is the worldkit's (`meta/agent-protocol.md`), and an agent cannot follow a link out of the
+protocol is the worldkit's (`worldkit-docs/agent-protocol.md`), and an agent cannot follow a link out of the
 repository, so the text has to be *in* the file. It is therefore duplicated, and this tool is what
 keeps the copy honest — `--check` is what CI runs.
 
@@ -32,15 +32,15 @@ def find_root() -> Path:
 
 def find_source(root: Path) -> Path:
     """The protocol source, in the kit repo or while the kit is staged inside a world."""
-    for rel in ("meta/agent-protocol.md",
-                "template/meta/agent-protocol.md",
+    for rel in ("worldkit-docs/agent-protocol.md",
+                "template/worldkit-docs/agent-protocol.md",
                 "tools/docs/agent-protocol.md"):
         p = root / rel
         if p.is_file():
             return p
     sys.exit("sync-agent-protocol: cannot find agent-protocol.md. It is the kit's world-facing "
-             "document: a world holds it at meta/agent-protocol.md, and the kit at "
-             "template/meta/agent-protocol.md.")
+             "document: a world holds it at worldkit-docs/agent-protocol.md, and the kit at "
+             "template/worldkit-docs/agent-protocol.md.")
 
 
 def region_of(text: str, *, start: str, stop: str, what: str) -> str:
@@ -70,9 +70,9 @@ def main() -> int:
     # The kit owns the protocol, so there is nothing to sync into the KIT's own AGENTS.md: a
     # self-sync would copy a file onto itself and say nothing (D36). The test is the source's path
     # RELATIVE to the vault root, not the names of its parent directories: the kit's own template/
-    # holds a copy at exactly the world's path (`meta/`), and that copy must be synced.
+    # holds a copy at exactly the world's path (`worldkit-docs/`), and that copy must be synced.
     rel = source.relative_to(root).as_posix()
-    if rel == "template/meta/agent-protocol.md":
+    if rel == "template/worldkit-docs/agent-protocol.md":
         print("sync-agent-protocol: this is the worldkit, which owns the protocol; nothing to sync")
         return 0
     agents = root / "AGENTS.md"

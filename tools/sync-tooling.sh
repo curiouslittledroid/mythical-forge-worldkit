@@ -34,15 +34,12 @@
 #
 # What it replaces (all of it the kit's):
 #   tools/            except tools/local/ — world-owned; the kit never writes it
-#   meta/conventions/ RETIRED: the folder is gone from the kit, and a world's stale copy of it is
-#                     removed. Nothing is written there.
-#   meta/world-conventions-guide.md, meta/site-publishing.md, meta/tag-vocabulary-guide.md,
-#   meta/testimony-guide.md, meta/licensing.md, meta/atlas.md, meta/agent-protocol.md,
-#   meta/tooling.md, meta/thread-pattern.md, meta/campaign-authoring-guide.md
-#                     the kit's world-facing documents, all directly in meta/ now, copied by name.
-#                     They live IN the vault, so the rule a world follows is one file away: "the
-#                     kit's world-conventions-guide.md §7" is meta/world-conventions-guide.md.
-#                     Wholly the kit's, so a document deleted upstream goes away.
+#   worldkit-docs/    the kit's world-facing documents, copied by name. They live IN the vault, so
+#                     the rule a world follows is one file away: "the kit's
+#                     world-conventions-guide.md §7" is worldkit-docs/world-conventions-guide.md.
+#                     Wholly the kit's, so a document deleted upstream goes away. A world's stale
+#                     copy of them under the old `meta/` -- and the retired `meta/conventions/` --
+#                     is removed on the way past; the world's own notes in `meta/` are left alone.
 #   worldkit-templates/   the canonical note templates (mirrored: this directory is wholly the kit's,
 #                     so a template deleted upstream goes away. A world's own examples live in its
 #                     own folder, never here.)
@@ -115,11 +112,7 @@ cpfile() {
 # own art are the world's, so a world is expected to have them dirty.
 if [ "$DRY" = 0 ] && [ "$FORCE" = 0 ] && [ -z "${SYNC_REEXEC:-}" ] && [ -d "$WORLD_ROOT/.git" ]; then
   dirty="$(git -C "$WORLD_ROOT" status --porcelain -- \
-             tools worldkit-templates meta/conventions \
-             meta/site-publishing.md meta/tag-vocabulary-guide.md meta/testimony-guide.md \
-             meta/licensing.md meta/atlas.md meta/agent-protocol.md meta/tooling.md \
-             meta/thread-pattern.md meta/campaign-authoring-guide.md \
-             meta/world-conventions-guide.md site/src \
+             tools worldkit-templates worldkit-docs meta/conventions site/src \
              site/image-prompts/README.md site/image-prompts/_style.md \
              .pi/prompts/atlas-refresh.md .pi/prompts/image-accept.md \
              .pi/prompts/image-iterate.md .pi/prompts/image-prompt.md \
@@ -341,36 +334,25 @@ if [ "$DRY" = 0 ] && [ -z "${SYNC_REEXEC:-}" ] && ! cmp -s "$TMP/running.sh" "$W
   [ "$TAG_GIVEN" = 0 ] && reexec_args+=("$TAG")
   SYNC_REEXEC=1 exec bash "$WORLD_ROOT/tools/sync-tooling.sh" "${reexec_args[@]}"
 fi
-# `meta/conventions/` is retired: the kit has no such folder, so a world's copy of it is stale and
-# goes. If a future release ever puts a folder there again, the rsync branch takes over.
-if [ -d "$TMP/kit/template/meta/conventions" ]; then
-  mkplace "$WORLD_ROOT/meta/conventions"
-  $RS --delete "$TMP/kit/template/meta/conventions/" "$WORLD_ROOT/meta/conventions/"
-elif [ -d "$WORLD_ROOT/meta/conventions" ]; then
+# The kit's documents live in `worldkit-docs/` now. A world that took an older release holds them in
+# `meta/`: those copies are stale and go. A world's own notes in `meta/` are left alone, and
+# `meta/conventions/` (retired a release earlier) goes with them.
+mkplace "$WORLD_ROOT/worldkit-docs"
+for doc in world-conventions-guide site-publishing tag-vocabulary-guide testimony-guide \
+           thread-pattern campaign-authoring-guide atlas agent-protocol tooling licensing; do
+  [ -f "$TMP/kit/template/worldkit-docs/$doc.md" ] && \
+    cpfile "$TMP/kit/template/worldkit-docs/$doc.md" "$WORLD_ROOT/worldkit-docs/$doc.md"
+  if [ "$DRY" = 1 ]; then
+    [ -f "$WORLD_ROOT/meta/$doc.md" ] && echo "would remove $WORLD_ROOT/meta/$doc.md"
+  else
+    rm -f "$WORLD_ROOT/meta/$doc.md"
+  fi
+done
+[ -f "$TMP/kit/template/worldkit-docs/_index.md" ] && \
+  cpfile "$TMP/kit/template/worldkit-docs/_index.md" "$WORLD_ROOT/worldkit-docs/_index.md"
+if [ -d "$WORLD_ROOT/meta/conventions" ]; then
   if [ "$DRY" = 1 ]; then echo "would remove $WORLD_ROOT/meta/conventions/"; else rm -rf "$WORLD_ROOT/meta/conventions"; fi
 fi
-# The kit's documents, all directly in meta/ now, by name.
-mkplace "$WORLD_ROOT/meta"
-[ -f "$TMP/kit/template/meta/world-conventions-guide.md" ] && \
-  cpfile "$TMP/kit/template/meta/world-conventions-guide.md" "$WORLD_ROOT/meta/world-conventions-guide.md"
-[ -f "$TMP/kit/template/meta/site-publishing.md" ] && \
-  cpfile "$TMP/kit/template/meta/site-publishing.md" "$WORLD_ROOT/meta/site-publishing.md"
-[ -f "$TMP/kit/template/meta/tag-vocabulary-guide.md" ] && \
-  cpfile "$TMP/kit/template/meta/tag-vocabulary-guide.md" "$WORLD_ROOT/meta/tag-vocabulary-guide.md"
-[ -f "$TMP/kit/template/meta/testimony-guide.md" ] && \
-  cpfile "$TMP/kit/template/meta/testimony-guide.md" "$WORLD_ROOT/meta/testimony-guide.md"
-[ -f "$TMP/kit/template/meta/licensing.md" ] && \
-  cpfile "$TMP/kit/template/meta/licensing.md" "$WORLD_ROOT/meta/licensing.md"
-[ -f "$TMP/kit/template/meta/atlas.md" ] && \
-  cpfile "$TMP/kit/template/meta/atlas.md" "$WORLD_ROOT/meta/atlas.md"
-[ -f "$TMP/kit/template/meta/agent-protocol.md" ] && \
-  cpfile "$TMP/kit/template/meta/agent-protocol.md" "$WORLD_ROOT/meta/agent-protocol.md"
-[ -f "$TMP/kit/template/meta/tooling.md" ] && \
-  cpfile "$TMP/kit/template/meta/tooling.md" "$WORLD_ROOT/meta/tooling.md"
-[ -f "$TMP/kit/template/meta/thread-pattern.md" ] && \
-  cpfile "$TMP/kit/template/meta/thread-pattern.md" "$WORLD_ROOT/meta/thread-pattern.md"
-[ -f "$TMP/kit/template/meta/campaign-authoring-guide.md" ] && \
-  cpfile "$TMP/kit/template/meta/campaign-authoring-guide.md" "$WORLD_ROOT/meta/campaign-authoring-guide.md"
 mkplace "$WORLD_ROOT/worldkit-templates"
 [ -d "$TMP/kit/template/worldkit-templates" ] && $RS --delete "$TMP/kit/template/worldkit-templates/" "$WORLD_ROOT/worldkit-templates/"
 # The templates were `meta/templates/` before `worldkit-templates/`: a world's old copy is stale.

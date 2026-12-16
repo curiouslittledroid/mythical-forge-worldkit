@@ -75,7 +75,7 @@ jobs:
       # them on every commit. Running them in a world added no check the steps below do not make: the
       # three that read a real vault were `lint.py`, `disclosure.py --check` and `check_config.py` in
       # other clothes. What it did add was a red run an author could do nothing about, which is the
-      # failure mode this kit keeps naming. They still ship, and `meta/tooling.md` says
+      # failure mode this kit keeps naming. They still ship, and `worldkit-docs/tooling.md` says
       # when to run one by hand; and a vendored copy's integrity is `tooling-drift.yml`'s question,
       # answered by comparing files with the pinned tag rather than by executing them.
 
@@ -95,7 +95,7 @@ jobs:
       - name: Every section citation resolves
         run: python3 tools/check_citations.py
 
-      # The kit's own documents teach with the demo world. A world holds them at meta/
+      # The kit's own documents teach with the demo world. A world holds them at worldkit-docs/
       # and keeps example-world/, so the same check runs here; without a demo world it says so and
       # passes rather than inventing a verdict.
       - name: The kit's documents teach with the demo world's examples

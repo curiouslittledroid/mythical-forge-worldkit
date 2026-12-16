@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Tests for tools/site_export.py. Run: python3 tools/test_site_export.py
 
-Every redaction rule in meta/site-publishing.md section 2.2 has a test here. The rule that matters most:
+Every redaction rule in worldkit-docs/site-publishing.md section 2.2 has a test here. The rule that matters most:
 **nothing that is not `open` may reach the output.**
 """
 from __future__ import annotations
@@ -408,7 +408,7 @@ class TestLinks(SiteCase):
 
 
 class TestTags(SiteCase):
-    """Only the curated public vocabulary publishes (the kit's `meta/site-publishing.md` §3.3)."""
+    """Only the curated public vocabulary publishes (the kit's `worldkit-docs/site-publishing.md` §3.3)."""
 
     def test_only_published_tags_reach_the_page(self):
         self.write("world/places/a.md", note(
@@ -634,7 +634,7 @@ class TestProseShape(SiteCase):
 
 
 class TestTestimony(SiteCase):
-    """A `## Testimony` section is lifted into frontmatter (meta/testimony-guide.md §1.1)."""
+    """A `## Testimony` section is lifted into frontmatter (worldkit-docs/testimony-guide.md §1.1)."""
 
     ACCOUNT = (
         "## Testimony\n**Disclosure:** open\n"

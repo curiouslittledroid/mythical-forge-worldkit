@@ -44,7 +44,7 @@ The source side of the contract is already fixed. It is the only part of the pip
 
 | Item | Rule |
 |---|---|
-| **Scope** | Only notes in `world/` and `campaigns/` with frontmatter `engine: true` and a fenced `engine` block. `meta/`, `principles/`, `maps/`, `site/` are never extracted (the kit's `meta/world-conventions-guide.md` §3) |
+| **Scope** | Only notes in `world/` and `campaigns/` with frontmatter `engine: true` and a fenced `engine` block. `worldkit-docs/`, `principles/`, `maps/`, `site/` are never extracted (the kit's `worldkit-docs/world-conventions-guide.md` §3) |
 | **One file per entity** | `<kind>/<id>.yaml`. The engine **dispatches on `kind`, not on path**, so the folder is cosmetic: `world/facts/` and `world/relationships/` are ours, and Design 23 §4.1's list is indicative. Do not "fix" this later |
 | **Manifest** | `manifest.yaml` at the root: `schema_version`, `world_id`, optional `title`, `calendar`, and the `flags` block copied from [[flags]] |
 | **Ids are frozen** | An id is the entity's identity in every published version. Renaming one is a delete plus an add, not an edit (§7) |
@@ -52,7 +52,7 @@ The source side of the contract is already fixed. It is the only part of the pip
 | **Never authored** | Derived values: `hp`, `ac`, `bab`, `cr`, and any compiled hash |
 | **Units** | The codex is metric; the transformer converts `distance_km` → whole `distance_miles` |
 | **Tooling sidecar** | `codex-threads.yaml` at the repository root (thread membership and interfaces) is **not** an entity: it sits outside `world/` and `campaigns/`, and the platform ignores it |
-| **Lore corpus** | 1,555 **Lore chunks** built by `tools/lore_export.py` (the kit's `docs/lore-corpus.md` and `meta/world-conventions-guide.md` §7.5). Not yet written into the repository: `LORE` is not an entity kind yet (§9) |
+| **Lore corpus** | 1,555 **Lore chunks** built by `tools/lore_export.py` (the kit's `docs/lore-corpus.md` and `worldkit-docs/world-conventions-guide.md` §7.5). Not yet written into the repository: `LORE` is not an entity kind yet (§9) |
 
 The output is a **World Repository**, which the codex calls the Game Ready Repository (`<world>-gameready`). One repository holds one World and its Campaigns.
 
@@ -117,7 +117,7 @@ hydrate(sandbox, entity_id):
 - **A Fact only reaches the NPCs in `known_by`.** It has no other route into an NPC's head, and prose lore has **no route at all** until the Lore corpus export lands (PR-14, Phase 5 A4).
 - **Deleting is real and one-way.** Dropping an entity from the repository means the next World version does not contain it: new sandboxes never see it, and sandboxes pinned to an older version keep it forever. There is no delete API, and `REVOKED` is a manifest-level status, not a deletion. So remove engine blocks with the same care as changing a canon fact.
 - **Renaming an id is a delete plus an add.** Sandboxes hydrated on the old id do not follow.
-- **The Game Ready Repository is generated.** Never hand-edit it: fix the note and re-run the transformer (the kit's `meta/world-conventions-guide.md` §4).
+- **The Game Ready Repository is generated.** Never hand-edit it: fix the note and re-run the transformer (the kit's `worldkit-docs/world-conventions-guide.md` §4).
 - **Conversion is per campaign** (Step 15). Unconverted lore stays prose and costs nothing.
 
 ## 8. Current state (2026-11-14)
@@ -158,7 +158,7 @@ That is the correct way to dry-run a publish: the checker is the engine's own Zo
 
 ### 9.1 Zones: what defines one
 
-A **zone** is the engine's **lazy-hydration unit** (Design 04.1 §3) and, since ADR-0009, an authored entity kind carrying an optional magic/leyline descriptor (`well`, `knot`, `eddy`, `sink`, `normal`). In the codex it is **three things in three homes**, and the rule is the kit's `meta/world-conventions-guide.md` §5.3:
+A **zone** is the engine's **lazy-hydration unit** (Design 04.1 §3) and, since ADR-0009, an authored entity kind carrying an optional magic/leyline descriptor (`well`, `knot`, `eddy`, `sink`, `normal`). In the codex it is **three things in three homes**, and the rule is the kit's `worldkit-docs/world-conventions-guide.md` §5.3:
 
 | Home | Holds | Example |
 |---|---|---|
@@ -187,4 +187,4 @@ The remaining gap is the pipeline's, not the data's: `ZONE` is still not an enti
 - **[OPEN]** Where the Step 14 pipeline lives (TypeScript vs the current `tools/*.mjs`) is still open in [[ROADMAP]] Step 14, and decides whether the codex can link `packages/authored-content` as a workspace dependency.
 - **[OPEN]** Zones: the Severed West defines a fourth sub-region, **the Margin** (the coasts, where its 250,000 people actually live), which has no note and is not drawn. Give it a zone note, or fold it into the Provinces? ([[game-ready-pipeline]] §9.1)
 
-See also: the kit's `meta/world-conventions-guide.md` §9 (engine blocks), [[pilot-findings]], [[mechanics-gap-register|the Mechanics Gap Register]], [[world-events-design]], [[open-questions]].
+See also: the kit's `worldkit-docs/world-conventions-guide.md` §9 (engine blocks), [[pilot-findings]], [[mechanics-gap-register|the Mechanics Gap Register]], [[world-events-design]], [[open-questions]].

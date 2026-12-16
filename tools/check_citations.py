@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check every section citation against the document it names.
 
-A vault cites its rules by number — "the kit's `meta/world-conventions-guide.md` §9.6", "the register's
+A vault cites its rules by number — "the kit's `worldkit-docs/world-conventions-guide.md` §9.6", "the register's
 corrections table (§14)" — and nothing else in the toolchain notices when one of those numbers
 stops being true. A document that renumbers silently breaks every citation of it, in both
 repositories, and the broken ones read exactly like the correct ones.
@@ -15,10 +15,10 @@ What this checks:
    error even if §4 would have been plausible.
 3. **The number exists** as a heading, or as a numbered table row (`| 14.32 |`), or the cited
    number is a prefix of one (§9 is satisfied by §9.1).
-4. **The path exists.** `meta/atlas.md` that no longer exists is an error, not a silent pass.
+4. **The path exists.** `worldkit-docs/atlas.md` that no longer exists is an error, not a silent pass.
 
 Deliberately not checked: citations of the platform's specs (`Design 23 §1.1`), paths outside the
-repository, and **historical** citations — "formerly `meta/site-publishing.md` §3.4" describes where something
+repository, and **historical** citations — "formerly `worldkit-docs/site-publishing.md` §3.4" describes where something
 used to be, so the rule is to write it with a word that says so. A line containing the words
 A reference to a document this repository does not have (a kit prompt citing a world's atlas
 register, say) is reported as a NOTE: checked where it lives, and visible here, because silence is
@@ -28,10 +28,10 @@ how a stale citation in a template stayed invisible until a world ran the check.
 first five lines of a file, for a test whose fixtures cite documents that exist only inside it.
 
 **The kit's own check cannot see what a world checks.** This repository keeps its documents
-directly in `template/meta/` and its demo world under `template/example-world/`, and both are
+directly in `template/worldkit-docs/` and its demo world under `template/example-world/`, and both are
 skipped here -- a template's skeleton notes are another world's, and indexing them would let one
 world's note resolve a citation meant for the kit's. But a WORLD holds those same documents at
-`meta/` with the demo world's `world/` beside them, and the binding rules then have more
+`worldkit-docs/` with the demo world's `world/` beside them, and the binding rules then have more
 documents to choose from. A guide sentence that read "`the-ferrymans-debt.md` is Resolvable, so
 section 8.2 sketches one" passed here (no such file) and failed in every world (a file with no
 numbered sections). `--as-world` checks the documents in the layout a world reads them in, which is
@@ -76,19 +76,19 @@ def skipped(rel: str) -> bool:
     return rel in SKIP_FILES or any(rel == d or rel.startswith(d + "/") for d in SKIP_PATHS)
 SCAN_SUFFIXES = {".md", ".py", ".sh", ".mjs", ".yaml", ".yml"}
 
-# The kit's world-facing documents, as prose names them. They live directly in `meta/`, in both a
-# world and the kit, so the alias is written as the SUFFIX both layouts share -- `candidate_docs`
-# matches it against whatever the repository actually has.
+# The kit's world-facing documents, as prose names them. They live directly in `worldkit-docs/`, in
+# both a world and the kit, so the alias is written as the SUFFIX both layouts share --
+# `candidate_docs` matches it against whatever the repository actually has.
 ALIASES = {
-    "conventions": "meta/world-conventions-guide.md",
-    "world-conventions-guide": "meta/world-conventions-guide.md",
+    "conventions": "worldkit-docs/world-conventions-guide.md",
+    "world-conventions-guide": "worldkit-docs/world-conventions-guide.md",
     "engine-capability-register": "meta/platform-requests/engine-capability-register.md",
     "capability register": "meta/platform-requests/engine-capability-register.md",
-    "campaign-authoring-guide": "meta/campaign-authoring-guide.md",
-    "thread-pattern": "meta/thread-pattern.md",
-    "tag-vocabulary-guide": "meta/tag-vocabulary-guide.md",
-    "agent-protocol": "meta/agent-protocol.md",
-    "licensing": "meta/licensing.md",
+    "campaign-authoring-guide": "worldkit-docs/campaign-authoring-guide.md",
+    "thread-pattern": "worldkit-docs/thread-pattern.md",
+    "tag-vocabulary-guide": "worldkit-docs/tag-vocabulary-guide.md",
+    "agent-protocol": "worldkit-docs/agent-protocol.md",
+    "licensing": "worldkit-docs/licensing.md",
 }
 
 # A line can opt out: fixture text in a test, or an example of a BAD citation in documentation.
@@ -153,7 +153,7 @@ def scan_docs(root: Path) -> dict[str, Doc]:
         for path in sorted(conventions.rglob("*.md")):
             rel = path.relative_to(root).as_posix()
             docs[rel] = Doc(path, rel)
-    # The documents that have moved out of the folder to `template/meta/` (it is being flattened
+    # The documents that have moved out of the folder to `template/worldkit-docs/` (it is being flattened
     # file by file). They are the kit's, so they are indexed here too.
     for kit_rel, _world_rel in FLAT_DOCS:
         path = root / kit_rel
@@ -174,7 +174,7 @@ def candidate_docs(token: str, docs: dict[str, Doc]) -> list[Doc]:
                 found.append(doc)
     if not found and "/" not in token:
         # A bare basename may match anywhere (there is nothing else to go on), but a token that names
-        # a directory must not: `author-docs/site.md` is not the kit's `meta/site-publishing.md`.
+        # a directory must not: `author-docs/site.md` is not the kit's `worldkit-docs/site-publishing.md`.
         base = token.split("/")[-1]
         found = [doc for rel, doc in docs.items() if rel.split("/")[-1] == base]
     if not found:
@@ -203,34 +203,34 @@ def context(text: str, pos: int) -> str:
 
 VAULT_DIRS = ("world/", "campaigns/", "principles/", "maps/", "meta/", "author-docs/")
 
-# The kit's world-facing documents, as (kit path, world path). They are all directly in `meta/`
-# now: `meta/conventions/` is retired.
-FLAT_DOCS = (("template/meta/site-publishing.md", "meta/site-publishing.md"),
-             ("template/meta/tag-vocabulary-guide.md", "meta/tag-vocabulary-guide.md"),
-             ("template/meta/testimony-guide.md", "meta/testimony-guide.md"),
-             ("template/meta/licensing.md", "meta/licensing.md"),
-             ("template/meta/atlas.md", "meta/atlas.md"),
-             ("template/meta/agent-protocol.md", "meta/agent-protocol.md"),
-             ("template/meta/tooling.md", "meta/tooling.md"),
-             ("template/meta/thread-pattern.md", "meta/thread-pattern.md"),
-             ("template/meta/campaign-authoring-guide.md", "meta/campaign-authoring-guide.md"),
-             ("template/meta/world-conventions-guide.md", "meta/world-conventions-guide.md"))
+# The kit's world-facing documents, as (kit path, world path). They all live in
+# `worldkit-docs/` now.
+FLAT_DOCS = (("template/worldkit-docs/site-publishing.md", "worldkit-docs/site-publishing.md"),
+             ("template/worldkit-docs/tag-vocabulary-guide.md", "worldkit-docs/tag-vocabulary-guide.md"),
+             ("template/worldkit-docs/testimony-guide.md", "worldkit-docs/testimony-guide.md"),
+             ("template/worldkit-docs/licensing.md", "worldkit-docs/licensing.md"),
+             ("template/worldkit-docs/atlas.md", "worldkit-docs/atlas.md"),
+             ("template/worldkit-docs/agent-protocol.md", "worldkit-docs/agent-protocol.md"),
+             ("template/worldkit-docs/tooling.md", "worldkit-docs/tooling.md"),
+             ("template/worldkit-docs/thread-pattern.md", "worldkit-docs/thread-pattern.md"),
+             ("template/worldkit-docs/campaign-authoring-guide.md", "worldkit-docs/campaign-authoring-guide.md"),
+             ("template/worldkit-docs/world-conventions-guide.md", "worldkit-docs/world-conventions-guide.md"))
 # The same documents as a world holds them, for classifying a citation.
 FLAT_TOKENS = frozenset(world for _kit, world in FLAT_DOCS)
 
 
 def kit_doc(token: str) -> bool:
     """A kit document: prose the kit owns, held in the vault but not a note. All of them are
-    directly in `meta/` now."""
+    directly in `worldkit-docs/` now."""
     return token in FLAT_TOKENS
 
 
 def vaultish(token: str) -> bool:
     """A reference to something that looks like one of a world's own documents.
 
-    The kit's own documents live directly in `meta/`, which is inside the vault but is not a note:
-    it is prose the kit owns, held there so a rule is one file away. Those are documents, and a
-    citation of one that does not resolve is an ERROR, not a note.
+    The kit's own documents live directly in `worldkit-docs/`, which is inside the vault but is not
+    a note: it is prose the kit owns, held there so a rule is one file away. Those are documents,
+    and a citation of one that does not resolve is an ERROR, not a note.
     """
     if kit_doc(token):
         return False
@@ -240,7 +240,7 @@ def vaultish(token: str) -> bool:
 def references(ctx: str, docs: dict[str, Doc]) -> list[tuple[int, list[Doc], str]]:
     """(offset, documents, as-written) for every document reference in the context.
 
-    Two forms: a path-like token (`meta/site-publishing.md`) and a PROSE name for a
+    Two forms: a path-like token (`worldkit-docs/site-publishing.md`) and a PROSE name for a
     kit document ("conventions", "the guide"). A reference to a note in this vault -- `world/places/a.md`
     -- is not a reference to a document, and is ignored so it cannot shadow one.
     """
@@ -265,7 +265,7 @@ def references(ctx: str, docs: dict[str, Doc]) -> list[tuple[int, list[Doc], str
         found.append((m.end(), candidates, f"[[{token}]]"))
     for name in ALIASES:
         # The alias is a PROSE name ("the conventions"), so it must be a whole word AND not a
-        # path segment: `meta/site-publishing.md` is one document, not a reference to the
+        # path segment: `worldkit-docs/site-publishing.md` is one document, not a reference to the
         # conventions document plus a stray `site-publishing.md`.
         for m in re.finditer(rf"(?<![\w\-/]){re.escape(name)}(?![\w\-/])", ctx):
             found.append((m.end(), candidate_docs(name, docs), name))
@@ -376,7 +376,7 @@ def as_world(root: Path) -> tuple[tempfile.TemporaryDirectory, Path]:
     """A throwaway copy of this kit's world-facing material, in the layout a WORLD holds it in.
 
     The flat documents and `template/worldkit-templates/` -> `worldkit-templates/`, and the demo
-    world's `world/`, `campaigns/` and `meta/` at the root -- so the documents are read with the same
+    world's `world/`, `campaigns/` and `author-docs/` at the root -- so the documents are read with the same
     neighbours a world gives them. Returns the copy, and the directory to hand to the scanner.
     """
     import tempfile as _t

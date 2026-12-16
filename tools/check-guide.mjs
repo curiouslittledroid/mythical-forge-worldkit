@@ -7,8 +7,8 @@
  * Usage:  node tools/check-guide.mjs [guide.md ...]     (default: the authoring guide, see below)
  *
  * The guide is the kit's world-facing document: a world holds it at
- * `meta/campaign-authoring-guide.md`, and the kit at
- * `template/meta/campaign-authoring-guide.md`. Both layouts are resolved.
+ * `worldkit-docs/campaign-authoring-guide.md`, and the kit at
+ * `template/worldkit-docs/campaign-authoring-guide.md`. Both layouts are resolved.
  */
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';

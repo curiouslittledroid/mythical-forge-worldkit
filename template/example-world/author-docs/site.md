@@ -12,7 +12,7 @@ tags: []
 
 **Summary:** The demo world's site: what it is for, and the `site-vocabulary` block the exporter
 reads — which tags earn an index page, which words must never appear on a public page, and which
-thread names are ordinary vocabulary. The mechanism is the kit's `meta/site-publishing.md` §3.3.
+thread names are ordinary vocabulary. The mechanism is the kit's `worldkit-docs/site-publishing.md` §3.3.
 
 ## 1. Purpose and audience
 

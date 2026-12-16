@@ -15,9 +15,9 @@ no id check could see it.
     python3 tools/check_doc_examples.py                  # the world-facing documents
     python3 tools/check_doc_examples.py --all            # the documents and the whole machinery
     python3 tools/check_doc_examples.py --verbose        # say what was read
-    python3 tools/check_doc_examples.py meta/site-publishing.md
+    python3 tools/check_doc_examples.py worldkit-docs/site-publishing.md
 
-Checked: the kit's flat documents, `worldkit-templates/*.md`, `.pi/prompts/*.md` and `tools/README.md` — the documents a world
+Checked: the kit's documents in `worldkit-docs/`, `worldkit-templates/*.md`, `.pi/prompts/*.md` and `tools/README.md` — the documents a world
 receives as the kit's rules and note shapes. In the kit those live under `template/`; in a world they
 are at the root. A world's own `README.md`, `AGENTS.md` and `ROADMAP.md` are the world's, so they are
 not checked: their ids are genuinely that world's.
@@ -54,19 +54,19 @@ ID_RE = re.compile(
 # Where the documents live, in the kit first, then in a world.
 DOC_DIRS = ("template/worldkit-templates", "worldkit-templates",
             "template/.pi/prompts", ".pi/prompts")
-# Single files, kit layout then world layout. `site-publishing.md` has left `meta/`
-# for `meta/` (the folder is being flattened file by file), so it is named here rather than in a dir.
+# Single files, kit layout then world layout. The kit's documents live in `worldkit-docs/`, which
+# is a mix of prose and one index, so each is named here rather than taken from a dir.
 DOC_FILES = ("tools/README.md",
-             "template/meta/site-publishing.md", "meta/site-publishing.md",
-             "template/meta/tag-vocabulary-guide.md", "meta/tag-vocabulary-guide.md",
-             "template/meta/testimony-guide.md", "meta/testimony-guide.md",
-             "template/meta/licensing.md", "meta/licensing.md",
-             "template/meta/atlas.md", "meta/atlas.md",
-             "template/meta/agent-protocol.md", "meta/agent-protocol.md",
-             "template/meta/tooling.md", "meta/tooling.md",
-             "template/meta/thread-pattern.md", "meta/thread-pattern.md",
-             "template/meta/campaign-authoring-guide.md", "meta/campaign-authoring-guide.md",
-             "template/meta/world-conventions-guide.md", "meta/world-conventions-guide.md")
+             "template/worldkit-docs/site-publishing.md", "worldkit-docs/site-publishing.md",
+             "template/worldkit-docs/tag-vocabulary-guide.md", "worldkit-docs/tag-vocabulary-guide.md",
+             "template/worldkit-docs/testimony-guide.md", "worldkit-docs/testimony-guide.md",
+             "template/worldkit-docs/licensing.md", "worldkit-docs/licensing.md",
+             "template/worldkit-docs/atlas.md", "worldkit-docs/atlas.md",
+             "template/worldkit-docs/agent-protocol.md", "worldkit-docs/agent-protocol.md",
+             "template/worldkit-docs/tooling.md", "worldkit-docs/tooling.md",
+             "template/worldkit-docs/thread-pattern.md", "worldkit-docs/thread-pattern.md",
+             "template/worldkit-docs/campaign-authoring-guide.md", "worldkit-docs/campaign-authoring-guide.md",
+             "template/worldkit-docs/world-conventions-guide.md", "worldkit-docs/world-conventions-guide.md")
 # The demo world, in the kit's layout or beside a world's tools/.
 DEMO_DIRS = ("template/example-world", "example-world")
 

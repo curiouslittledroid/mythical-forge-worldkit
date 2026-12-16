@@ -11,7 +11,7 @@ engine: false
 
 **Summary:** **A pointer note** to the thread pattern: the three layers, the flag vocabulary, the
 resolution classes, the guards, the quest contracts. That is the kit's `thread-pattern.md`, at
-`meta/thread-pattern.md`. Cite it as "the kit's `thread-pattern.md` §6".
+`worldkit-docs/thread-pattern.md`. Cite it as "the kit's `thread-pattern.md` §6".
 
 ## The world's threads
 
@@ -20,4 +20,4 @@ where the world records which of them are in play, and how they interlock.
 
 ## Links
 
-- [[plot-web/_index|Plot Web]], [[flags]], `meta/thread-pattern.md`
+- [[plot-web/_index|Plot Web]], [[flags]], `worldkit-docs/thread-pattern.md`

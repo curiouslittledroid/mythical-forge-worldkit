@@ -123,7 +123,7 @@ for licence in LICENSE LICENSE-CONTENT; do
 done
 chmod +x "$OUT/tools/"*.sh 2>/dev/null || true
 
-# The world-facing documents (meta/) and the note templates (worldkit-templates/) arrive
+# The world-facing documents (worldkit-docs/) and the note templates (worldkit-templates/) arrive
 # with template/ above, so nothing to do here.
 
 

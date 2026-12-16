@@ -11,7 +11,7 @@ disclosure: open
 
 # Testimony
 
-**Summary:** The demo world's testimony device. **The how-to is the kit's `meta/testimony-guide.md`**;
+**Summary:** The demo world's testimony device. **The how-to is the kit's `worldkit-docs/testimony-guide.md`**;
 this note holds only what is the demo's — its book, its cast and its worked example.
 
 ## The book
@@ -37,4 +37,4 @@ None. A `## Testimony` section is a site feature a world opts into, and the demo
 
 ## Links
 
-- [[the-book]], [[site]], the kit's `meta/testimony-guide.md`
+- [[the-book]], [[site]], the kit's `worldkit-docs/testimony-guide.md`

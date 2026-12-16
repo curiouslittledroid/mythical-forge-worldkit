@@ -49,18 +49,19 @@ FIXED_MTIME = 315532800
 # staging below reads, so the two cannot drift apart.
 PLACEMENT = (
     ("tools/", "tools/", "sync"),
-    # The kit documents travel by name now: `meta/` is empty and retired, and the
-    # sync removes a world's stale copy of it. They travel like the prompts.
-    ("template/meta/world-conventions-guide.md", "meta/world-conventions-guide.md", "sync"),
-    ("template/meta/site-publishing.md", "meta/site-publishing.md", "sync"),
-    ("template/meta/tag-vocabulary-guide.md", "meta/tag-vocabulary-guide.md", "sync"),
-    ("template/meta/testimony-guide.md", "meta/testimony-guide.md", "sync"),
-    ("template/meta/licensing.md", "meta/licensing.md", "sync"),
-    ("template/meta/atlas.md", "meta/atlas.md", "sync"),
-    ("template/meta/agent-protocol.md", "meta/agent-protocol.md", "sync"),
-    ("template/meta/tooling.md", "meta/tooling.md", "sync"),
-    ("template/meta/thread-pattern.md", "meta/thread-pattern.md", "sync"),
-    ("template/meta/campaign-authoring-guide.md", "meta/campaign-authoring-guide.md", "sync"),
+    # The kit documents live in `worldkit-docs/` and travel by name, like the prompts. The sync
+    # also removes a world's stale copy of them under the old `meta/`.
+    ("template/worldkit-docs/_index.md", "worldkit-docs/_index.md", "sync"),
+    ("template/worldkit-docs/world-conventions-guide.md", "worldkit-docs/world-conventions-guide.md", "sync"),
+    ("template/worldkit-docs/site-publishing.md", "worldkit-docs/site-publishing.md", "sync"),
+    ("template/worldkit-docs/tag-vocabulary-guide.md", "worldkit-docs/tag-vocabulary-guide.md", "sync"),
+    ("template/worldkit-docs/testimony-guide.md", "worldkit-docs/testimony-guide.md", "sync"),
+    ("template/worldkit-docs/licensing.md", "worldkit-docs/licensing.md", "sync"),
+    ("template/worldkit-docs/atlas.md", "worldkit-docs/atlas.md", "sync"),
+    ("template/worldkit-docs/agent-protocol.md", "worldkit-docs/agent-protocol.md", "sync"),
+    ("template/worldkit-docs/tooling.md", "worldkit-docs/tooling.md", "sync"),
+    ("template/worldkit-docs/thread-pattern.md", "worldkit-docs/thread-pattern.md", "sync"),
+    ("template/worldkit-docs/campaign-authoring-guide.md", "worldkit-docs/campaign-authoring-guide.md", "sync"),
     ("template/worldkit-templates/", "worldkit-templates/", "sync"),
     ("template/.pi/prompts/", ".pi/prompts/", "sync"),
     ("site-theme/", "site/", "sync"),
@@ -91,15 +92,16 @@ REQUIRED = (
     "tools/lint.py",
     "tools/LICENSE",
     "tools/LICENSE-CONTENT",
-    "template/meta/world-conventions-guide.md",
-    "template/meta/tooling.md",
-    "template/meta/thread-pattern.md",
-    "template/meta/campaign-authoring-guide.md",
-    "template/meta/site-publishing.md",
-    "template/meta/tag-vocabulary-guide.md",
-    "template/meta/testimony-guide.md",
-    "template/meta/licensing.md",
-    "template/meta/agent-protocol.md",
+    "template/worldkit-docs/_index.md",
+    "template/worldkit-docs/world-conventions-guide.md",
+    "template/worldkit-docs/tooling.md",
+    "template/worldkit-docs/thread-pattern.md",
+    "template/worldkit-docs/campaign-authoring-guide.md",
+    "template/worldkit-docs/site-publishing.md",
+    "template/worldkit-docs/tag-vocabulary-guide.md",
+    "template/worldkit-docs/testimony-guide.md",
+    "template/worldkit-docs/licensing.md",
+    "template/worldkit-docs/agent-protocol.md",
     "template/worldkit-templates/",
     "template/.pi/prompts/",
     "template/example-world/world.config.yaml",
@@ -154,16 +156,7 @@ A world that has no `tools/` yet cannot run that, and it is the one case where c
 | in this archive | a world holds it at | written by |
 |---|---|---|
 | `tools/` | `tools/` (never `tools/local/`) | every sync |
-| `template/meta/world-conventions-guide.md` | `meta/world-conventions-guide.md` | every sync |
-| `template/meta/site-publishing.md` | `meta/site-publishing.md` | every sync |
-| `template/meta/tag-vocabulary-guide.md` | `meta/tag-vocabulary-guide.md` | every sync |
-| `template/meta/testimony-guide.md` | `meta/testimony-guide.md` | every sync |
-| `template/meta/licensing.md` | `meta/licensing.md` | every sync |
-| `template/meta/atlas.md` | `meta/atlas.md` | every sync |
-| `template/meta/agent-protocol.md` | `meta/agent-protocol.md` | every sync |
-| `template/meta/tooling.md` | `meta/tooling.md` | every sync |
-| `template/meta/thread-pattern.md` | `meta/thread-pattern.md` | every sync |
-| `template/meta/campaign-authoring-guide.md` | `meta/campaign-authoring-guide.md` | every sync |
+| `template/worldkit-docs/` (the kit's documents) | `worldkit-docs/` | every sync |
 | `template/worldkit-templates/` | `worldkit-templates/` | every sync |
 | `template/.pi/prompts/` | `.pi/prompts/` | every sync |
 | `site-theme/` | `site/` (the theme; a world keeps its pages, art and public/) | every sync |
@@ -227,7 +220,7 @@ def stage(root: Path, tag: str, dest: Path) -> None:
     for rel in ("template/worldkit-templates",
                 "template/.pi/prompts", "template/example-world"):
         _copy(root / rel, dest / rel, set())
-    # The kit documents that have left `meta/` for `meta/`, copied by name.
+    # The kit's documents in `worldkit-docs/`, copied by name.
     for rel, _world_rel, _when in PLACEMENT:
         source = root / rel
         if source.is_file():

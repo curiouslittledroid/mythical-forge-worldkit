@@ -12,7 +12,7 @@ tags: []
 
 # The Ferryman's Debt (teaching Campaign)
 
-**Summary:** The teaching Campaign for the kit's `meta/campaign-authoring-guide.md`. It arms one thread and has two Modules.
+**Summary:** The teaching Campaign for the kit's `worldkit-docs/campaign-authoring-guide.md`. It arms one thread and has two Modules.
 
 ## Details
 - **Arms:** `ferry_armed`, in the overlay's genesis event.

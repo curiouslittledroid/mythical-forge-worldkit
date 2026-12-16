@@ -14,7 +14,7 @@ interface: { class: resolvable, arms: [ferry_armed], reads: [], sets: [ferry_sol
 
 # The Ferryman's Debt
 
-**Summary:** A small **Resolvable** teaching thread: a ferryman's water-debt, a clerk with a deadline, and three ways it ends. It is the worked example of the kit's `meta/campaign-authoring-guide.md`. It is **not canon**.
+**Summary:** A small **Resolvable** teaching thread: a ferryman's water-debt, a clerk with a deadline, and three ways it ends. It is the worked example of the kit's `worldkit-docs/campaign-authoring-guide.md`. It is **not canon**.
 
 ## Premise
 Tomas Reed, a Dustport ferryman, is three months behind on his water-chits. The creditors' clerk, Odo Marsh, has 25 days to collect or take the man. Left alone, Reed is seized on the quay, carried to the pans at Saltmarch and sold on. **Class: Resolvable.** The idle terminal is **sold on**; the other terminals are **debt paid** and **fled**.

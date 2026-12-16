@@ -1,7 +1,7 @@
 # Vault Conventions (v2.0)
 
 **Status:** the rules every world codex follows. World-specific choices are **not** here: they live in
-that world's own `meta/world-conventions.md`, in `world.config.yaml`, and in its fenced vault blocks.
+that world's own `worldkit-docs/world-conventions.md`, in `world.config.yaml`, and in its fenced vault blocks.
 **Authority:** where this file lists an engine vocabulary, the platform package
 `@curiouslittledroid/authored-content` is the authority, not this file.
 
@@ -49,14 +49,16 @@ The **top-level contracts** are fixed, because the tooling depends on them:
 ├── world/              THE LORE. The transformer scans this.
 ├── campaigns/<id>/     campaigns, modules, sites, quests. The transformer scans this.
 ├── maps/               coordinate data, the atlas and images
-├── meta/               the world's own decisions, templates and reference documents. Never extracted.
-├── author-docs/        the kit's skeletons the author fills in. Never extracted, never overwritten.
+├── worldkit-docs/      the kit's documents: the rules and the guides. Never extracted.
+├── worldkit-templates/ one template per note type, mirrored from the kit. Never extracted.
+├── author-docs/        this world's own notes: the digest, the registers, the site, the design.
+│                       Seeded by the kit, then the author's; a sync never overwrites one.
 ├── site/               the public player-facing site, if the world publishes one. Never extracted.
 └── tools/              the kit's scripts, plus tools/local/ for the world's own
 ```
 
-- The transformer scans **`world/` and `campaigns/` only**. `meta/` (including templates and
-  examples) and `author-docs/` are never extracted.
+- The transformer scans **`world/` and `campaigns/` only**. `worldkit-docs/`, `worldkit-templates/`
+  and `author-docs/` are never extracted.
 - **How `world/` is organised inside is the world's business.** The tooling needs the directory and
   nothing else: the folder names in a world describe that world's shape, and a world with no gods
   has no `gods/`.
@@ -139,7 +141,7 @@ A **zone** is the engine's lazy-hydration unit (Design 04.1 §3) and an authored
 Rules:
 
 - **The region notes define the zones.** The atlas draws them; nothing else invents one.
-  `python3 tools/atlas_yaml.py maps/atlas-features.yaml` plus the atlas check (`meta/atlas.md`)
+  `python3 tools/atlas_yaml.py maps/atlas-features.yaml` plus the atlas check (`worldkit-docs/atlas.md`)
   keeps the two homes in step.
 - **Two scales, and a zone is never a site.** A continent is a zone, and each of its regions is too.
   A settlement, site or other place **is not a zone**: it carries `zone:` and its own `loc_` id. An
@@ -472,7 +474,7 @@ owner's call, not a world's.
 
 ### 9.8 Threads, flags, Campaigns and Modules
 
-The full pattern is in `meta/thread-pattern.md`. The rules the linter and tools enforce:
+The full pattern is in `worldkit-docs/thread-pattern.md`. The rules the linter and tools enforce:
 
 - **A thread is a state graph.** Its note is a *thread card* (template `thread`): premise, actors and
   successors, the state graph, an **interface**, quest contracts, the idle run. The thread note's
@@ -499,7 +501,7 @@ The full pattern is in `meta/thread-pattern.md`. The rules the linter and tools 
 - **A Campaign** arms threads with a genesis World Event in its overlay (`day_reached: 0`, guarded by
   `not <thread>_armed`). It never edits a thread's events.
 - The step-by-step tutorial for writing a thread, Campaign, Modules and Quests, and every block, is
-  `meta/campaign-authoring-guide.md`.
+  `worldkit-docs/campaign-authoring-guide.md`.
 
 ## 10. Note body
 
@@ -575,7 +577,7 @@ conventions note. Rooms, encounters and quests get templates with the campaign p
 
 Every list below is closed, and none of them is authoritative: the **schema package can be asked**,
 and its answer is what `transform` and `validate` enforce. Once it is installed
-(`meta/tooling.md` has the two lines), this prints the live lists at the version this
+(`worldkit-docs/tooling.md` has the two lines), this prints the live lists at the version this
 world pins:
 
 ```bash
@@ -690,7 +692,7 @@ that a config fault is named once, in the terms of the key that is wrong.
 
 When a note cites a rule by number, name the document in the same sentence:
 
-- In the kit's own voice: `meta/world-conventions-guide.md` §9.6. A world holds the same document
+- In the kit's own voice: `worldkit-docs/world-conventions-guide.md` §9.6. A world holds the same document
   at the same path and cites it as "the kit's `world-conventions-guide.md` §9.6".
 - **Never a wikilink** into the kit (the kit's documents are prose, not notes: no frontmatter, no id,
   and the linter does not read them as part of the vault) and **never a bare basename**: a basename

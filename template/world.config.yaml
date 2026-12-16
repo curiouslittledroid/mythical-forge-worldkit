@@ -35,7 +35,7 @@ vault:
   # Notes that are process documents, not entities: no frontmatter, no id.
   # Notes that are process documents, not entities: no frontmatter, no id. The linter already
   # exempts the repository's own prose (README, ROADMAP, AGENTS, CHANGELOG, CONTRIBUTING, and
-  # meta/world-conventions.md) in every repository, so listing those here adds nothing. This list
+  # worldkit-docs/world-conventions.md) in every repository, so listing those here adds nothing. This list
   # is for a world's OWN process documents -- a plan, a digest, a style sheet.
   process_docs:
     - README.md

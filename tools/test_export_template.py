@@ -38,7 +38,7 @@ class ExportReplaceCase(unittest.TestCase):
     def setUpClass(cls):
         # The export reads `template/`, which only a kit has. The suite ships in `tools/`, so a
         # world runs it too, and the honest answer there is to say so.
-        if not (ROOT / "template" / "meta").is_dir():
+        if not (ROOT / "template" / "worldkit-docs").is_dir():
             raise unittest.SkipTest("not a kit checkout: an export needs template/, which only the kit has")
         if shutil.which("rsync") is None:
             raise unittest.SkipTest("rsync is not installed")

@@ -17,4 +17,4 @@ disclosure: open
 ## Details
 
 - The demo world publishes no testimony, so this note carries no evidence and no voice sheets. The
-  mechanism is the kit's `meta/testimony-guide.md` §1.1.
+  mechanism is the kit's `worldkit-docs/testimony-guide.md` §1.1.

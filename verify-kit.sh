@@ -19,7 +19,7 @@ trap '[ "${1:-}" = "--keep" ] || rm -rf "$TMP"' EXIT
 echo "== docs"; python3 "$ROOT/tools/check_doc_examples.py" --all --verbose
 
 # ...and the same documents cited where a WORLD holds them. In the kit they sit at
-# `template/meta/`; a world holds them at `meta/`, with the demo world's
+# `template/worldkit-docs/`; a world holds them at `worldkit-docs/`, with the demo world's
 # `world/` beside them, and a section citation binds to the nearest document named before it -- so
 # the two layouts are NOT the same check. A guide sentence passed here and failed in every world
 # (its nearest prior document name resolved only once the demo world's notes were there), which is
@@ -77,27 +77,27 @@ else:
 EOF
 
 # Assemble the demo world the way a world holds it: the kit's example-world/, plus the vendored
-# tools/ and the kit's world-facing documents at meta/. The proof then runs exactly as
+# tools/ and the kit's world-facing documents at worldkit-docs/. The proof then runs exactly as
 # an author's tools/verify-world.sh would, against a copy of the fixture rather than the kit root
 # (which is not a world).
 rsync -a --exclude .git --exclude node_modules --exclude __pycache__ \
       "$ROOT/template/example-world/" "$TMP/world/"
 rsync -a --exclude .git --exclude node_modules --exclude __pycache__ \
       "$ROOT/tools/" "$TMP/world/tools/"
-# The kit's world-facing documents: all directly in meta/ now (`meta/` is retired).
-mkdir -p "$TMP/world/meta"
-[ -f "$ROOT/template/meta/world-conventions-guide.md" ] && \
-  cp "$ROOT/template/meta/world-conventions-guide.md" "$TMP/world/meta/world-conventions-guide.md"
-[ -f "$ROOT/template/meta/site-publishing.md" ] && \
-  cp "$ROOT/template/meta/site-publishing.md" "$TMP/world/meta/site-publishing.md"
-[ -f "$ROOT/template/meta/tag-vocabulary-guide.md" ] && \
-  cp "$ROOT/template/meta/tag-vocabulary-guide.md" "$TMP/world/meta/tag-vocabulary-guide.md"
-[ -f "$ROOT/template/meta/testimony-guide.md" ] && \
-  cp "$ROOT/template/meta/testimony-guide.md" "$TMP/world/meta/testimony-guide.md"
-[ -f "$ROOT/template/meta/licensing.md" ] && \
-  cp "$ROOT/template/meta/licensing.md" "$TMP/world/meta/licensing.md"
-for f in atlas.md agent-protocol.md tooling.md thread-pattern.md campaign-authoring-guide.md; do
-  [ -f "$ROOT/template/meta/$f" ] && cp "$ROOT/template/meta/$f" "$TMP/world/meta/$f"
+# The kit's world-facing documents, in `worldkit-docs/`.
+mkdir -p "$TMP/world/worldkit-docs"
+[ -f "$ROOT/template/worldkit-docs/world-conventions-guide.md" ] && \
+  cp "$ROOT/template/worldkit-docs/world-conventions-guide.md" "$TMP/world/worldkit-docs/world-conventions-guide.md"
+[ -f "$ROOT/template/worldkit-docs/site-publishing.md" ] && \
+  cp "$ROOT/template/worldkit-docs/site-publishing.md" "$TMP/world/worldkit-docs/site-publishing.md"
+[ -f "$ROOT/template/worldkit-docs/tag-vocabulary-guide.md" ] && \
+  cp "$ROOT/template/worldkit-docs/tag-vocabulary-guide.md" "$TMP/world/worldkit-docs/tag-vocabulary-guide.md"
+[ -f "$ROOT/template/worldkit-docs/testimony-guide.md" ] && \
+  cp "$ROOT/template/worldkit-docs/testimony-guide.md" "$TMP/world/worldkit-docs/testimony-guide.md"
+[ -f "$ROOT/template/worldkit-docs/licensing.md" ] && \
+  cp "$ROOT/template/worldkit-docs/licensing.md" "$TMP/world/worldkit-docs/licensing.md"
+for f in atlas.md agent-protocol.md tooling.md thread-pattern.md campaign-authoring-guide.md _index.md; do
+  [ -f "$ROOT/template/worldkit-docs/$f" ] && cp "$ROOT/template/worldkit-docs/$f" "$TMP/world/worldkit-docs/$f"
 done
 mkdir -p "$TMP/world/worldkit-templates"
 rsync -a "$ROOT/template/worldkit-templates/" "$TMP/world/worldkit-templates/"

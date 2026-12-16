@@ -37,16 +37,17 @@ def make_kit(root: Path, pin: str = "v9.9.9-test") -> Path:
         "tools/local/mine.py": "# world-owned: must never travel\n",
         "tools/docs/old.md": "# retired\n",
         "tools/__pycache__/x.pyc": "not text\n",
-        "template/meta/world-conventions-guide.md": "# conventions\n",
-        "template/meta/tooling.md": "# tooling\n",
-        "template/meta/agent-protocol.md": "# protocol\n",
-        "template/meta/atlas.md": "# atlas\n",
-        "template/meta/thread-pattern.md": "# thread-pattern\n",
-        "template/meta/campaign-authoring-guide.md": "# campaign-authoring-guide\n",
-        "template/meta/site-publishing.md": "# site-publishing\n",
-        "template/meta/tag-vocabulary-guide.md": "# tag-vocabulary-guide\n",
-        "template/meta/testimony-guide.md": "# testimony-guide\n",
-        "template/meta/licensing.md": "# licensing\n",
+        "template/worldkit-docs/_index.md": "# the kit's documents\n",
+        "template/worldkit-docs/world-conventions-guide.md": "# conventions\n",
+        "template/worldkit-docs/tooling.md": "# tooling\n",
+        "template/worldkit-docs/agent-protocol.md": "# protocol\n",
+        "template/worldkit-docs/atlas.md": "# atlas\n",
+        "template/worldkit-docs/thread-pattern.md": "# thread-pattern\n",
+        "template/worldkit-docs/campaign-authoring-guide.md": "# campaign-authoring-guide\n",
+        "template/worldkit-docs/site-publishing.md": "# site-publishing\n",
+        "template/worldkit-docs/tag-vocabulary-guide.md": "# tag-vocabulary-guide\n",
+        "template/worldkit-docs/testimony-guide.md": "# testimony-guide\n",
+        "template/worldkit-docs/licensing.md": "# licensing\n",
         "template/worldkit-templates/topic.md": "# a template\n",
         "template/.pi/prompts/new-creature.md": "# a prompt\n",
         "template/example-world/world.config.yaml": "world:\n  id: world_fixture\n",
@@ -125,11 +126,12 @@ class WhatTravelsCase(unittest.TestCase):
 
     def test_the_world_facing_material_is_all_there(self):
         for rel in ("tools/lint.py", "tools/sync-tooling.sh", "tools/LICENSE", "tools/LICENSE-CONTENT",
-                    "template/meta/world-conventions-guide.md", "template/meta/site-publishing.md",
-                    "template/meta/tag-vocabulary-guide.md", "template/meta/testimony-guide.md",
-                    "template/meta/licensing.md", "template/meta/atlas.md",
-                    "template/meta/agent-protocol.md", "template/meta/tooling.md",
-                    "template/meta/thread-pattern.md", "template/meta/campaign-authoring-guide.md",
+                    "template/worldkit-docs/_index.md", "template/worldkit-docs/world-conventions-guide.md",
+                    "template/worldkit-docs/site-publishing.md",
+                    "template/worldkit-docs/tag-vocabulary-guide.md", "template/worldkit-docs/testimony-guide.md",
+                    "template/worldkit-docs/licensing.md", "template/worldkit-docs/atlas.md",
+                    "template/worldkit-docs/agent-protocol.md", "template/worldkit-docs/tooling.md",
+                    "template/worldkit-docs/thread-pattern.md", "template/worldkit-docs/campaign-authoring-guide.md",
                     "template/worldkit-templates/topic.md",
                     "template/.pi/prompts/new-creature.md", "template/example-world/world.config.yaml",
                     "site-theme/package.json", "site-theme/src/pages/index.astro",
@@ -287,7 +289,7 @@ class TheRealKitCase(unittest.TestCase):
     def setUpClass(cls):
         # The payload is built from the KIT: it reads `template/`, which a world does not have. The
         # suite ships in `tools/`, so a world runs it too, and the honest answer there is to say so.
-        if not (REAL_ROOT / "template" / "meta").is_dir():
+        if not (REAL_ROOT / "template" / "worldkit-docs").is_dir():
             raise unittest.SkipTest(
                 "not a kit checkout: a payload is built from template/, which only the kit has"
             )
@@ -326,9 +328,9 @@ class TheRealKitCase(unittest.TestCase):
 
     def test_the_documents_it_carries_are_the_ones_a_world_reads(self):
         with tarfile.open(self.payload) as archive:
-            member = "worldkit-" + self.pin + "/template/meta/world-conventions-guide.md"
+            member = "worldkit-" + self.pin + "/template/worldkit-docs/world-conventions-guide.md"
             self.assertEqual(archive.extractfile(member).read(),
-                             (REAL_ROOT / "template/meta/world-conventions-guide.md").read_bytes())
+                             (REAL_ROOT / "template/worldkit-docs/world-conventions-guide.md").read_bytes())
 
     def test_it_carries_none_of_the_kits_own_maintenance(self):
         with tarfile.open(self.payload) as archive:

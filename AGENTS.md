@@ -16,7 +16,7 @@ only serious mistake available in this repository.
 |---|---|
 | `ROADMAP.md` | The kit's own work plan. **Start here for what to do next.** |
 | `docs/extraction.md` | **The kit's own document.** The record of the extraction from the first world; it names that world throughout, so it does **not** travel with a world. Nothing an author of a world reads. |
-| `template/meta/` | **Every world-facing document.** A world holds them at `meta/` at the pinned tag, so this is where an author reads the rules. |
+| `template/worldkit-docs/` | **Every world-facing document.** A world holds them at `worldkit-docs/` at the pinned tag, so this is where an author reads the rules. |
 | ↑ `world-conventions-guide.md` | **The rules** every world follows: layout contracts, ids, frontmatter, engine blocks, disclosure, status values, the linter's codes. The kit's most load-bearing document. |
 | ↑ `agent-protocol.md` | The protocol a world's `AGENTS.md` carries verbatim. This repo is its source. |
 | ↑ `campaign-authoring-guide.md` | The how-to for authoring threads, Campaigns, Modules and Quests. |
@@ -25,13 +25,13 @@ only serious mistake available in this repository.
 | ↑ `licensing.md` | Why MIT for the code and CC BY 4.0 for the prose, and **what a world may not relicence**. World-facing, because that is an author's obligation. |
 | `tools/` | The scripts, and the tests beside them. |
 | `site-theme/` | The Astro theme a world installs (vendored into a world as `site/`). |
-| `template/` | The generated world-template's source: the skeleton a new author forks, the world-facing documents (`template/meta/`), the note templates (`template/worldkit-templates/`), and the embedded `example-world/` demo. `export-template.sh` assembles the template repo from it. |
+| `template/` | The generated world-template's source: the skeleton a new author forks, the world-facing documents (`template/worldkit-docs/`), the note templates (`template/worldkit-templates/`), and the embedded `example-world/` demo. `export-template.sh` assembles the template repo from it. |
 | `meta/platform-requests/` | Written **for the platform**, and the kit owner's: draft specs, ADRs, and `engine-capability-register.md` — what the engine can express, the platform requests, and the dispositions, which is **where a platform release lands**. Not the kit's own backlog, and not a world's: a world receives none of it, so it never gets a say in what the platform supports. |
 
 ## How to work here
 
-1. **Read** `ROADMAP.md`, `template/meta/world-conventions-guide.md` (section 16 is the linter) and this file before changing anything.
-   **`docs/` is for kit maintenance only.** If you write something a world author must read, it goes in `template/meta/`, not `docs/` — that folder is exported into every world, and `docs/` is not.
+1. **Read** `ROADMAP.md`, `template/worldkit-docs/world-conventions-guide.md` (section 16 is the linter) and this file before changing anything.
+   **`docs/` is for kit maintenance only.** If you write something a world author must read, it goes in `template/worldkit-docs/`, not `docs/` — that folder is exported into every world, and `docs/` is not.
 2. **The tests are the contract.** A tool change lands with its test. `python3 -m unittest discover -s tools -p 'test_*.py'` runs the Python suites; the Node tools are exercised by `verify-kit.sh`.
 3. **Every tool must run against the Ferryman fixture with no world literals.** `verify-kit.sh` is the proof, and it is what CI runs. If your change makes it depend on a world, it is wrong.
 4. **Two readers, one contract.** Where a language needs the world config (Python and Node both do), the readers must agree and a parity test must say so. Never hand-edit the generated side.
@@ -44,10 +44,10 @@ only serious mistake available in this repository.
 
 - **What a world looks like.** The kit supplies the shape; the world fills it. If a decision is about one world's lore, it belongs in that world's repo, and the answer here is a documented seam (a config key), not a default.
 - **The engine's vocabulary.** Relationship kinds, flags, judgement tags, effects, tactics and content descriptors are fixed by the platform. Do not invent one here; add a request to `meta/platform-requests/engine-capability-register.md`.
-- **The protocol's wording.** `meta/agent-protocol.md` is read by every world's agent: it must stay true for a world that shares none of this repo's other choices.
+- **The protocol's wording.** `worldkit-docs/agent-protocol.md` is read by every world's agent: it must stay true for a world that shares none of this repo's other choices.
 
 ## The protocol itself
 
 This file is the **kit's** brief. The shared protocol — how an agent works on a world, the vault and
-engine rules, the writing conventions — is `meta/agent-protocol.md`, and it is *not* synced into this
+engine rules, the writing conventions — is `worldkit-docs/agent-protocol.md`, and it is *not* synced into this
 file: this repo is its source, and a self-sync would say nothing. Read it before changing it.

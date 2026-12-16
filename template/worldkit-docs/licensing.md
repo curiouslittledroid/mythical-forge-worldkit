@@ -69,7 +69,7 @@ first minute, when it has no idea what it will become.
 
 **The natural upgrade**, when a world wants others to reuse it, is **CC BY-NC-SA 4.0 for the `open`
 material only** — the material a world has already decided to publish. The codex already sorts every
-section along exactly that axis: `open`, `earned`, `sealed` (see the kit's `meta/world-conventions-guide.md`
+section along exactly that axis: `open`, `earned`, `sealed` (see the kit's `worldkit-docs/world-conventions-guide.md`
 §7). A world that takes this route is not inventing a boundary; it is drawing the licence along one
 it already maintains.
 
@@ -123,7 +123,7 @@ grant anyone else anything at all; and whether to publish a fan policy alongside
 Loosening later is always possible; tightening is not.
 
 **The world may not relicence:** `tools/` (except `tools/local/`, which is its own),
-`meta/`, `worldkit-templates/`, the kit's prompts within `.pi/prompts/` (a world's own
+`worldkit-docs/`, `worldkit-templates/`, the kit's prompts within `.pi/prompts/` (a world's own
 prompts there are the world's), or the theme under `site/`. Those are the
 kit's, and a world
 holding a copy of them does not hold the right to change their terms. A world that edits the licence

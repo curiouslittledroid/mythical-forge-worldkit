@@ -19,6 +19,6 @@ place and writes nothing else.
 - [[npcs/_index|People]] · [[relics/_index|Relics]] · [[creatures/_index|Creatures]]
 - [[items-materials/_index|Items and materials]] · [[plot-web/_index|Plot Web]]
 - [[maps/_index|Maps]] — which plates exist, and what they are for
-- [[meta/_index|World Notes]] — the vault's contents, and the world's working documents
+- [[worldkit-docs/_index|World Notes]] — the vault's contents, and the world's working documents
 - [[flags]] — the effect-only flags the engine reads
 - The world's rules are in [[world-conventions]]; the kit's are the kit's `world-conventions-guide.md`

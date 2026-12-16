@@ -1,7 +1,7 @@
 # One runtime or two: Python and Node in the worldkit's toolchain
 
 **Kit maintenance, and an open decision.** A world author never reads this file. What they need is
-`meta/tooling.md` (which command, when) and the setup paragraph of `README.md`, which
+`worldkit-docs/tooling.md` (which command, when) and the setup paragraph of `README.md`, which
 this decision will eventually settle.
 
 Evidence measured against `<world>-codex` at the `v3.4.2` pin, 2026-12-14. Line counts are that

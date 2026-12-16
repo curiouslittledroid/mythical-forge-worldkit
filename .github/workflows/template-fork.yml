@@ -80,14 +80,14 @@ jobs:
           git -C /tmp/over init -q -b main
           git -C /tmp/over -c user.email=ci@example.invalid -c user.name=ci \
             commit -q --allow-empty -m base
-          echo stray > /tmp/over/meta/left-behind.md
+          echo stray > /tmp/over/worldkit-docs/left-behind.md
           base="$(git -C /tmp/over rev-parse HEAD)"
           cd kit
           ./export-template.sh --worktree --force /tmp/over
           # .git survived, history with it
           [ "$base" = "$(git -C /tmp/over rev-parse HEAD)" ]
           # the tree was replaced, not merged into
-          [ ! -e /tmp/over/meta/left-behind.md ]
+          [ ! -e /tmp/over/worldkit-docs/left-behind.md ]
           # and the result is exactly a fresh export
           diff -rq --exclude=.git /tmp/template /tmp/over
 
@@ -98,12 +98,13 @@ jobs:
           for rel in \
               world.config.yaml init-world.sh AGENTS.md README.md ROADMAP.md LICENSE \
               principles/_index.md world/_index.md maps/_index.md campaigns/_index.md \
-              meta/_index.md worldkit-templates/npc.md meta/world-conventions-guide.md \
-              meta/agent-protocol.md meta/atlas.md meta/thread-pattern.md \
-              meta/campaign-authoring-guide.md \
-              meta/tooling.md \
-              meta/site-publishing.md meta/tag-vocabulary-guide.md meta/testimony-guide.md \
-              meta/licensing.md \
+              author-docs/_index.md worldkit-docs/_index.md worldkit-templates/npc.md \
+              worldkit-docs/world-conventions-guide.md \
+              worldkit-docs/agent-protocol.md worldkit-docs/atlas.md worldkit-docs/thread-pattern.md \
+              worldkit-docs/campaign-authoring-guide.md \
+              worldkit-docs/tooling.md \
+              worldkit-docs/site-publishing.md worldkit-docs/tag-vocabulary-guide.md worldkit-docs/testimony-guide.md \
+              worldkit-docs/licensing.md \
               .pi/prompts/new-creature.md \
               tools/lint.py tools/check_config.py tools/verify-world.sh tools/sync-tooling.sh \
               tools/LICENSE tools/LICENSE-CONTENT \
@@ -119,9 +120,9 @@ jobs:
               echo "::error::the exported template is missing $rel"; missing=1
             fi
           done
-          # The retired path must NOT come back: the documents live at meta/ now.
+          # The retired path must NOT come back: the documents live at worldkit-docs/ now.
           if [ -d /tmp/template/tools/docs ]; then
-            echo "::error::the export still carries tools/docs/ (retired: the kit's documents are meta/)"
+            echo "::error::the export still carries tools/docs/ (retired: the kit's documents are worldkit-docs/)"
             missing=1
           fi
           [ "$missing" -eq 0 ] && echo "the export is complete, and carries nothing it should not"

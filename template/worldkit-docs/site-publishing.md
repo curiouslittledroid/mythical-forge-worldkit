@@ -44,7 +44,7 @@ world's own decision, recorded in its site note.
 | `## Hooks`, `## Author Notes`, `## Open questions`, `## Links`, `## Engine`, fenced `engine`/`engine-example` blocks | drop |
 | `## Named members` rosters | drop (group-tier input, not lore) |
 | `\|` inside wikilinks (table escape) | unescape before resolution |
-| Links to `campaigns/`, `world/plot-web/`, `meta/`, `maps/`, `principles/`, and the flags note (`vault.notes.flags` names it) | **delete the link, keep the sentence**, log as `infrastructure`. With no label the target's title stands in and the entry is flagged `unlabelled` for review. |
+| Links to `campaigns/`, `world/plot-web/`, `worldkit-docs/`, `maps/`, `principles/`, and the flags note (`vault.notes.flags` names it) | **delete the link, keep the sentence**, log as `infrastructure`. With no label the target's title stands in and the entry is flagged `unlabelled` for review. |
 | A plot-web thread's **name written as plain text** in published prose | log as `plot_web_text_mentions`. No link is involved, so the sentence survives and the reader gets an orphaned proper noun with no page. **Fix at source: a thread reference belongs under `## Hooks`** (conventions section 7.3), which never publishes. Thread titles that are also ordinary in-world vocabulary are listed in `REVIEWED_PLOT_WEB_SURFACES` and not reported. |
 | Links to an `_index` map-of-content note | link to the **section landing page** (`[[gods/_index|the pantheon]]` → `/gods/`), log as `section-index` |
 | Links to a note with no open content | **delete the link, keep the label**, log as `no-open-content` |
@@ -163,10 +163,10 @@ do. Both answers are the world's and live in the `site-vocabulary` block, in the
 - **Tags are outside the changelog hash.** Refiling a note is not a lore revision. Tags are inside
   the keystone scan, though: a sealed term in a tag is a hit like any other.
 
-**Voice:** lore pages in third person, present tense; the landing and About pages in direct address ("you"). **The one exception is testimony** (`meta/testimony-guide.md` §1.1), which is first person by definition and always attributed to a named teller.
+**Voice:** lore pages in third person, present tense; the landing and About pages in direct address ("you"). **The one exception is testimony** (`worldkit-docs/testimony-guide.md` §1.1), which is first person by definition and always attributed to a named teller.
 
-**Testimony and voice sheets** (`meta/testimony-guide.md` §1.1 and §1.2) are the site's one
-first-person device and the two checks that guard it. They are in `meta/testimony-guide.md`, because
+**Testimony and voice sheets** (`worldkit-docs/testimony-guide.md` §1.1 and §1.2) are the site's one
+first-person device and the two checks that guard it. They are in `worldkit-docs/testimony-guide.md`, because
 they are about the *writing* rather than the page.
 
 ## 4. The landing page
@@ -266,5 +266,5 @@ gh workflow run site.yml -f publish=true
 ## Links
 
 - `world-conventions-guide.md` §7 — the disclosure classes the publish axis rests on
-- `meta/testimony-guide.md` — the accounts, the voice sheets and the two checks
+- `worldkit-docs/testimony-guide.md` — the accounts, the voice sheets and the two checks
 - a world's own site note — its audience, its landing copy, its visual direction and its launch state

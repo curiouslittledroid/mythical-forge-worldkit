@@ -8,7 +8,7 @@
  * converts km to whole miles, and writes the engine's Game Ready Repository layout.
  *
  * It is deliberately NOT the Step 14 pipeline: no campaigns, overlays, migrations, CI or
- * canonical hashing. It exists to find friction points. See `meta/pilot-findings.md`.
+ * canonical hashing. It exists to find friction points. See `author-docs/pilot-findings.md`.
  *
  * Usage:  node tools/transform.mjs [--out <game-ready-repo>]
  * Env:    MYTHICAL_FORGE_ROOT  optional: a platform checkout holding packages/authored-content;
@@ -352,4 +352,4 @@ console.log(`  ${Object.entries(byKind).map(([k, n]) => `${n} ${k}`).join(', ')}
 console.log(`  ${flags.length} flags, ${nodes.size} overland nodes, ${edges.size} edges`);
 for (const [slug, members] of [...threadMembers].sort()) console.log(`  thread ${slug}: ${members.length} entities${EMIT_THREAD_LABEL ? ' (label emitted)' : ''}`);
 for (const message of warnings) console.log(`  warning: ${message}`);
-if (warnings.length > 0) console.log(`  ${warnings.length} warning(s) — see meta/pilot-findings.md`);
+if (warnings.length > 0) console.log(`  ${warnings.length} warning(s) — see author-docs/pilot-findings.md`);

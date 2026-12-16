@@ -7,7 +7,7 @@ the rule that follows from it — **no world literals anywhere**.
 
 A tool is a script in `tools/` plus a test beside it. Keep both in the same commit. And say who
 it is for: a world author runs `tools/` on their own content and never edits it, so a tool whose
-output an author must act on belongs there (and in `meta/tooling.md`), while an
+output an author must act on belongs there (and in `worldkit-docs/tooling.md`), while an
 assertion about the toolchain belongs in a suite.
 
 1. **Name it for what it does**, not for where it is used: `voice_stale.py`, not `myworld-voices.py`.
@@ -33,16 +33,16 @@ assertion about the toolchain belongs in a suite.
 
 ## Change a rule
 
-The documents in `template/meta/` are the kit's interface: a world reads them (at
-`meta/`), and its content is shaped by them. **`docs/` holds only what it takes to
+The documents in `template/worldkit-docs/` are the kit's interface: a world reads them (at
+`worldkit-docs/`), and its content is shaped by them. **`docs/` holds only what it takes to
 maintain the kit** — today just the extraction record. If a world author must read it, it belongs in
-`template/meta/`. The licensing reasoning is there, not here, because a world has to
+`template/worldkit-docs/`. The licensing reasoning is there, not here, because a world has to
 know what it may not relicence.
 
 - **A rule change is a code change.** If you change what `tools/lint.py` accepts, change the
   conventions section, the template and the linter's test **in the same commit**. A rule that exists
   in the linter but not in the conventions is invisible to an author; the reverse is a lie.
-- **`meta/world-conventions-guide.md` keeps its section numbering.** Sections are cited by number from worlds and from
+- **`worldkit-docs/world-conventions-guide.md` keeps its section numbering.** Sections are cited by number from worlds and from
   other kit documents. Add to the end, or deprecate a number in place — never renumber.
 - **A closed vocabulary is closed.** Relationship kinds, judgement tags, effects, tactics and content
   descriptors belong to the engine. If the world needs something it cannot express, that is a
@@ -155,5 +155,5 @@ By contributing, you agree that your contribution is licensed under the kit's ow
 agreement — there is no CLA — which means you must have the right to contribute what you send: your
 own work, or work whose licence permits this use.
 
-The kit's `licensing.md` (vendored into a world at `meta/licensing.md`) explains the
+The kit's `licensing.md` (vendored into a world at `worldkit-docs/licensing.md`) explains the
 split, and why it is a split.

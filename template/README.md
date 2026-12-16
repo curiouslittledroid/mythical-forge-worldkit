@@ -2,7 +2,7 @@
 
 This repository is a **starting point for a new built world**: a vault-shaped repository with the
 rules, the tools and the note templates already in place, and every question still unanswered.
-**Which command to run, and when** is the kit's `meta/tooling.md`: the runbook for the
+**Which command to run, and when** is the kit's `worldkit-docs/tooling.md`: the runbook for the
 everyday loop, the pre-commit gate and publishing.
 
 It is **not a world**. It carries one small worked example — `example-world/`, the worldkit's demo
@@ -12,7 +12,7 @@ thread and a running campaign. The tools skip it — your lint, your site and yo
 leave it alone — so it costs a folder and answers a question you will ask again. If you delete it and
 change your mind, `./init-world.sh --fetch-example` puts it back at your pinned `TOOLING_VERSION`.
 
-The vault's shape is fixed by the toolchain (the kit's `meta/world-conventions-guide.md` §3). What goes in
+The vault's shape is fixed by the toolchain (the kit's `worldkit-docs/world-conventions-guide.md` §3). What goes in
 it is yours: a world bible for tabletop play, written to be run by a game master, with the lore
 readable in Obsidian, the engine's data extracted from it, and — if you want one — a public site
 generated from its open content.
@@ -55,10 +55,10 @@ you accepting or changing them. See the protocol in `AGENTS.md`.
 
 `init-world.sh` wrote `LICENSE` as **all rights reserved**, which is the right default for a world
 bible: you can loosen a licence later, but not tighten one, because everything already published
-keeps the licence it had. The worldkit's own material you are carrying — `tools/`, `meta/`,
+keeps the licence it had. The worldkit's own material you are carrying — `tools/`, `worldkit-docs/`,
 `worldkit-templates/`, the site theme, the prompts — is MIT and CC BY 4.0 (`tools/LICENSE`,
 `tools/LICENSE-CONTENT`) and is not yours to relicense. **Read
-`meta/licensing.md`** before you decide: it says what you inherit, what you decide, and
+`worldkit-docs/licensing.md`** before you decide: it says what you inherit, what you decide, and
 what you may not touch.
 
 ### 5. Keep the machinery current
@@ -72,7 +72,7 @@ The kit publishes a release per tag, and each carries the archive the sync downl
 [the releases](https://github.com/curiouslittledroid/mythical-forge-worldkit/releases), or
 `tools/sync-tooling.sh --dry-run` to see what the newest one would change before it changes it.
 
-The sync replaces `tools/`, `meta/` and `worldkit-templates/`, rewrites `TOOLING_VERSION`, and
+The sync replaces `tools/`, `worldkit-docs/` and `worldkit-templates/`, rewrites `TOOLING_VERSION`, and
 re-syncs the protocol region of `AGENTS.md`. It never touches `tools/local/` (your own scripts) or the
 three site pages you own. One command, one commit, and the diff *is* the upgrade.
 
@@ -91,7 +91,7 @@ three site pages you own. One command, one commit, and the diff *is* the upgrade
 | `maps/` | Coordinate data, the atlas register and the sheets. |
 | `author-docs/` | This world's own decisions: the canon digest, the name list, open questions, the mechanics gaps, the site notes. |
 | `tools/` | The worldkit's tools, **vendored** and pinned. `tools/local/` is yours; the rest is not. |
-| `meta/` | The kit's world-facing documents, at the pinned version. The kit's, not yours. |
+| `worldkit-docs/` | The kit's world-facing documents, at the pinned version. The kit's, not yours. |
 | `worldkit-templates/` | One template per note type, mirrored from the kit. **Never add a file here.** |
 | `site/` | The public, player-facing site, generated from `open` content only. |
 | `example-world/` | The demo world. Read it, and keep it: it is the worldkit's worked example, not this world's canon. `./init-world.sh --fetch-example` restores it if it was deleted. |
@@ -109,7 +109,7 @@ the world's decisions, and holds a **pinned copy** of the machinery:
 | Vendored here | Source | Updated by |
 |---|---|---|
 | `tools/` (except `tools/local/`) | the kit's `tools/` | `tools/sync-tooling.sh <tag>` |
-| the kit's documents in `meta/` (by name) | the kit's `template/meta/<name>.md` | the same |
+| the kit's documents in `worldkit-docs/` (by name) | the kit's `template/worldkit-docs/<name>.md` | the same |
 | `worldkit-templates/` | the kit's `worldkit-templates/` (mirrored) | the same |
 | most of `site/` | the kit's `site/` (theme, infra, workflow) | the same |
 | `.pi/prompts/` | the kit's `template/.pi/prompts/`, copied by name (a world's own prompts there stay) | the same |
@@ -118,9 +118,9 @@ the world's decisions, and holds a **pinned copy** of the machinery:
 **Rules that follow from this:**
 
 - **A kit document is cited by name and section, never by a wikilink.** It is the kit's, not this
-  vault's: the text is at `meta/<name>.md`, and that is where a reader should look.
+  vault's: the text is at `worldkit-docs/<name>.md`, and that is where a reader should look.
 - **Never edit a vendored file.** Your edit is silently reverted at the next sync. World-specific
-  scripts go in `tools/local/`; world-specific rules go in `meta/world-conventions.md`.
+  scripts go in `tools/local/`; world-specific rules go in `worldkit-docs/world-conventions.md`.
 - **The engine's Game Ready Repository is a separate, generated repository.** Never hand-edit it.
 
 `tools/check_citations.py` enforces the first rule (a `§N` must resolve in the document it names) and
@@ -133,13 +133,13 @@ will fail the build if a citation rots.
 | I want to… | Do this |
 |---|---|
 | Know what to do next | `ROADMAP.md` |
-| Know how to write a note | the kit's `meta/world-conventions-guide.md`, then `meta/world-conventions.md` for this world's own choices |
-| Write a thread, a Campaign or a Quest | the kit's `meta/campaign-authoring-guide.md` |
+| Know how to write a note | the kit's `worldkit-docs/world-conventions-guide.md`, then `worldkit-docs/world-conventions.md` for this world's own choices |
+| Write a thread, a Campaign or a Quest | the kit's `worldkit-docs/campaign-authoring-guide.md` |
 | See a finished example | `example-world/` |
-| Know which script to run, and when | the kit's `meta/tooling.md` |
+| Know which script to run, and when | the kit's `worldkit-docs/tooling.md` |
 | Check my work | `python3 tools/lint.py` |
 | Prove the whole pipeline | `tools/verify-world.sh` |
-| Publish the player-facing view | the kit's `meta/site-publishing.md`, plus this world's `author-docs/site.md` |
+| Publish the player-facing view | the kit's `worldkit-docs/site-publishing.md`, plus this world's `author-docs/site.md` |
 | Add a creature, an image or refresh the map | `.pi/prompts/` (the project prompts) |
 
 ---

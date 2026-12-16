@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Vault linter for a world codex.
 
-Checks the rules in the kit's meta/world-conventions-guide.md that can be checked mechanically, so any
+Checks the rules in the kit's worldkit-docs/world-conventions-guide.md that can be checked mechanically, so any
 model or human can verify a session's output. Standard library only.
 
 World-specific values come from `world.config.yaml` and the world's fenced blocks (T1); this
@@ -62,7 +62,7 @@ def era_vocabulary() -> set[str]:
     block = cfg.block("eras") if cfg else None
     return set(block.get("order", [])) if isinstance(block, dict) else set()
 
-# --- Vocabulary (the kit's meta/world-conventions-guide.md) -------------------------------------------------
+# --- Vocabulary (the kit's worldkit-docs/world-conventions-guide.md) -------------------------------------------------
 
 STATUS = {"working", "agreed", "engine-ready", "deprecated"}
 NAME_STATUS = {"working", "agreed"}
@@ -83,17 +83,13 @@ ID_REF_RE = re.compile(
 FORBIDDEN_ENGINE_KEYS = {"hp", "ac", "bab", "cr", "author_id"}
 # Condition predicate names that look like ids (npc_, fact_, quest_ prefixes) but are not references.
 PREDICATE_NAMES = {"npc_alive", "fact_revealed", "quest_state"}
-EXCLUDE_DIRS = {".git", ".obsidian", "node_modules", ".trash", "tools", "worldkit-templates",
+EXCLUDE_DIRS = {".git", ".obsidian", "node_modules", ".trash", "tools",
+                "worldkit-templates",
                 # The kit's world-facing documents. They are PROSE, not vault notes: no frontmatter,
                 # no id, and cited by name and section (never by wikilink -- the kit is not a
-                # vault). Excluded here so that a world holding them beside its own meta/ notes
+                # vault). Excluded here so that a world holding them beside its own notes
                 # neither trips FN002 on a shared basename nor demands frontmatter of a rule book.
-                "meta/world-conventions-guide.md",
-                # Kit documents that have moved out of the folder to `meta/` (the folder is being
-                # flattened file by file). Still prose: no frontmatter, no id.
-                "meta/site-publishing.md", "meta/tag-vocabulary-guide.md", "meta/testimony-guide.md",
-                "meta/licensing.md", "meta/atlas.md", "meta/agent-protocol.md", "meta/tooling.md",
-                "meta/thread-pattern.md", "meta/campaign-authoring-guide.md",
+                "worldkit-docs",
                 "site", "site-theme", ".pi",
                 # The kit's own source of the world template. It is a world (the skeleton an author
                 # forks), but it is not THIS vault: it is verified where it is exported, and its
