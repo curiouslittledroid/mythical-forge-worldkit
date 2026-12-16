@@ -245,6 +245,12 @@ def _check_declared_paths(cfg: kit_config.Config, root: Path, found: list[Findin
              f"where its scenario files are looked for.", rel)
 
 
+    if cfg.plot_web_dir is not None and not cfg.plot_web_dir.is_dir():
+        rel = _rel(root, cfg.plot_web_dir)
+        _add(found, "WARN", "world.config.yaml",
+             f"vault.plot_web is '{rel}', and there is no such directory. The plot-web tool "
+             f"will refuse until it exists or the key goes.", rel)
+
 def _check_vocabularies(cfg: kit_config.Config, notes: list, found: list[Finding]) -> None:
     """What the config publishes against what the vault actually has.
 
@@ -329,6 +335,7 @@ def parity(cfg: kit_config.Config, root: Path) -> list[Finding]:
         "notes": cfg.note_ids,
         "process_docs": sorted(cfg.process_docs),
         "scenarios_dir": str(cfg.scenarios_dir) if cfg.scenarios_dir else None,
+        "plot_web_dir": str(cfg.plot_web_dir) if cfg.plot_web_dir else None,
         "spelling": cfg.spelling,
     }
     # Two of these are lists whose ORDER the readers have no reason to agree on: the config writes

@@ -1,0 +1,21 @@
+# This world's plot-web clusters -- the groups the plot-web chart paints, and which
+# thread belongs to which. A world decision, not tooling: `tools/make_plotweb.py` reads
+# it, warns (PW008) about a thread with no cluster, and never fails.
+#
+# Add a cluster when a group of threads shares a subject; there is no fixed number.
+# `threads:` names a thread note by its engine id (`thread_<slug>`), the same id the
+# thread card carries.
+#
+# A worked example:
+#   clusters:
+#     - id: water-money
+#       label: "Water and money"
+#       blurb: "The shrinking river, the debts that buy it, and the guilds that price it."
+#       threads: [thread_water_wars, thread_quiet_trade]
+#
+# Read by the kit's strict YAML reader (`tools/yaml_subset.py`): no flow mappings, and
+# any value containing ": " must be quoted.
+
+schema: 1
+
+clusters: []

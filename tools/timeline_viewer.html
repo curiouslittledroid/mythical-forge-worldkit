@@ -1,0 +1,473 @@
+<style>
+  /* Dust Road tokens (meta/site.md §5): bleached sand, bone, ash, charcoal,
+     deep indigo and slate for shadow, one ember accent used sparingly.
+     Scoped under #tl-app so the fragment can embed in the site's BaseLayout. */
+  #tl-app {
+    --bone: #f2e8d5; --parchment: #e8dabb; --sand: #d9c8a6; --dune: #a8926f;
+    --ash: #3a332c; --ink: #191512; --slate: #59617a; --indigo: #151b29;
+    --ember: #a8411f; --ember-bright: #c2502a; --salt: #f7f2e6;
+    --rule: rgba(168,146,111,.45); --rule-soft: rgba(168,146,111,.25);
+    --font-body: 'IBM Plex Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-display: 'IBM Plex Sans Condensed', 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+  }
+  #tl-app, #tl-app * { box-sizing: border-box; }
+  #tl-app {
+    background: var(--bone); color: var(--ink); font-family: var(--font-body);
+    display: flex; flex-direction: column; height: auto;
+    border: 1px solid var(--rule);
+  }
+  #tl-app header {
+    display: flex; flex-wrap: wrap; gap: .6rem 1.2rem; align-items: center;
+    padding: .7rem 1.1rem; border-bottom: 1px solid var(--rule);
+    background: var(--parchment);
+  }
+  .wordmark {
+    font-family: var(--font-display); font-weight: 700; letter-spacing: .14em;
+    font-size: 1.05rem;
+  }
+  .wordmark span { color: var(--ember); font-weight: 600; }
+  .controls { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-left: auto; }
+  .group { display: flex; border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; }
+  .group button {
+    appearance: none; border: 0; background: var(--salt); color: var(--ash);
+    font: 600 .72rem/1 var(--font-body); letter-spacing: .04em;
+    padding: .42rem .6rem; cursor: pointer; border-right: 1px solid var(--rule-soft);
+  }
+  .group button:last-child { border-right: 0; }
+  .group button:hover { background: var(--sand); }
+  .group button[aria-pressed="true"] { background: var(--ash); color: var(--salt); }
+  #modeBadge {
+    font: 700 .68rem/1 var(--font-body); letter-spacing: .1em; color: var(--salt);
+    background: var(--ember); padding: .4rem .55rem; border-radius: 3px;
+  }
+  #authorControls { display: flex; gap: .7rem; align-items: center; font-size: .74rem; color: var(--ash); }
+  #authorControls label { display: flex; gap: .28rem; align-items: center; cursor: pointer; }
+  #tl-app main { flex: 1; display: flex; min-height: 0; position: relative; }
+  #chartWrap { flex: 1; overflow: hidden; position: relative; cursor: grab; }
+  #chartWrap.dragging { cursor: grabbing; }
+  svg { display: block; user-select: none; -webkit-user-select: none; }
+  svg text { font-family: var(--font-body); }
+  .ev { cursor: pointer; outline: none; }
+  .ev:hover .mark, .ev:focus-visible .mark { stroke: var(--ember-bright); stroke-width: 2; }
+  .ev:focus-visible .hit { stroke: var(--ember); stroke-dasharray: 3 2; }
+  #panel {
+    position: absolute; top: 12px; right: 12px; z-index: 5;
+    width: min(360px, calc(100% - 24px)); max-height: calc(100% - 24px);
+    border: 1px solid var(--rule); border-radius: 6px;
+    background: var(--salt); padding: 1rem 1.1rem; overflow-y: auto;
+    box-shadow: 0 8px 28px rgba(25,21,18,.28);
+  }
+  #panel[hidden] { display: none; }
+  #panel h2 { font-family: var(--font-display); font-size: 1.15rem; margin: 0 0 .3rem; line-height: 1.25; }
+  #panel .date { color: var(--ember); font-weight: 600; font-size: .85rem; margin-bottom: .5rem; }
+  #panel .chips { display: flex; flex-wrap: wrap; gap: .35rem; margin-bottom: .7rem; }
+  .chip {
+    font-size: .66rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+    border: 1px solid var(--rule); border-radius: 3px; padding: .22rem .4rem; color: var(--ash);
+    background: var(--bone);
+  }
+  .chip.sealed { background: var(--ember); color: var(--salt); border-color: var(--ember); }
+  .chip.earned { background: var(--indigo); color: var(--salt); border-color: var(--indigo); }
+  #panel p { font-size: .86rem; line-height: 1.5; margin: .4rem 0; }
+  #panel .gm { border-left: 3px solid var(--ember); padding-left: .6rem; color: var(--ash); }
+  #panel h3 { font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--dune); margin: .9rem 0 .3rem; }
+  #panel ul { margin: .2rem 0; padding-left: 1.1rem; font-size: .82rem; }
+  #panel li { margin: .18rem 0; }
+  #panel a { color: var(--ember); }
+  #panel code { font-size: .74rem; background: var(--bone); padding: .08rem .3rem; border-radius: 3px; }
+  #panel .close { float: right; border: 0; background: none; font-size: 1rem; cursor: pointer; color: var(--dune); }
+  #tl-app footer {
+    padding: .45rem 1.1rem; border-top: 1px solid var(--rule-soft);
+    font-size: .72rem; color: var(--ash); background: var(--parchment);
+    display: flex; gap: .4rem 1.2rem; flex-wrap: wrap;
+  }
+  .legend { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; align-items: center; }
+  .legend .key { display: inline-flex; align-items: center; gap: .32rem; }
+  .legend svg { display: inline-block; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+<div id="tl-app">
+<header>
+  <div class="wordmark">__WORLD__ <span>· TIMELINE</span></div>
+  <div class="controls">
+    <div class="group" id="presets" role="group" aria-label="Zoom presets"></div>
+    <div class="group" id="countMode" role="group" aria-label="Year count"></div>
+    <div id="authorControls" hidden></div>
+    <span id="modeBadge" hidden>AUTHOR VIEW</span>
+  </div>
+</header>
+<main>
+  <div id="chartWrap"><svg id="chart" role="img" aria-label="Timeline of __WORLD__'s history"></svg></div>
+  <aside id="panel" hidden aria-live="polite"></aside>
+</main>
+<footer>
+  <span>Drag to pan · scroll to zoom · click an event for detail.</span>
+  <span>Dates are approximate; the common count is Concord Years.</span>
+  <span id="footNote"></span>
+  <div id="legend" class="legend" aria-label="Mark legend"></div>
+</footer>
+</div>
+<script id="data" type="application/json">__DATA_JSON__</script>
+<script>
+'use strict';
+const DATA = JSON.parse(document.getElementById('data').textContent);
+const MODE = '__MODE__';                       // 'open' (player) | 'full' (author)
+const AUTHOR = MODE === 'full';
+const PRESENT = DATA.present.t0;
+const CONCORD = 250;                           // CY epoch: the Parley, T0 + 250 (calendar.md)
+const MINUS = '\u2212';
+
+// The lanes come from the world's timeline supplement, in the dataset's `lane_meta`:
+// an id, a label and a colour each. Nothing here is the kit's, and a lane whose
+// metadata is missing still renders (label = id, a neutral grey).
+const LANE_META = DATA.lane_meta || {};
+const laneMeta = (l) => LANE_META[l] || { label: l, color: '#6b6b6b' };
+const LANES = DATA.lanes;
+
+// --- state ----------------------------------------------------------------------------
+const events = DATA.events;
+const minYear = Math.min(...events.map(e => e.date.start.year));
+const FULL = [minYear - 120, PRESENT + 40];
+let domain = [...FULL];
+let countMode = 't0';
+const filters = { open: true, earned: true, sealed: true };
+let selected = null;
+
+// --- layout: fixed subrows per lane (interval stacking), zoom only changes x ------------
+const PAD_L = 150, PAD_R = 24, ERA_H = 36, AXIS_H = 34, ROW_H = 24, LANE_PAD = 9, MARK_H = 12;
+const stackSpan = (FULL[1] - FULL[0]) / 1400;   // min width for stacking, in years
+const laneRows = {};
+for (const lane of LANES) {
+  const evs = events.filter(e => e.lane === lane)
+    .sort((a, b) => a.date.start.year - b.date.start.year || a.title.localeCompare(b.title));
+  const rows = [];
+  for (const e of evs) {
+    const s = e.date.start.year + (e.date.start.day || 0) / 365;
+    const en = e.date.kind === 'onward' ? PRESENT + 60
+      : (e.date.end ? e.date.end.year + (e.date.end.day || 0) / 365 : s);
+    const width = Math.max(en - s, stackSpan);
+    let r = rows.findIndex(last => last <= s);
+    if (r === -1) { r = rows.length; rows.push(0); }
+    rows[r] = s + width;
+    e._row = r; e._s = s; e._e = Math.max(en, s + width);
+  }
+  laneRows[lane] = Math.max(1, rows.length);
+}
+const laneTop = {};
+let yCursor = ERA_H;
+for (const lane of LANES) { laneTop[lane] = yCursor; yCursor += laneRows[lane] * ROW_H + LANE_PAD * 2; }
+const CHART_H = yCursor + AXIS_H;
+// Lanes are fixed for the whole session: they never collapse when a zoom or pan
+// leaves one empty. The player version's lane list is filtered at build time
+// (no choir lane), so stability here cannot hint at withheld material.
+
+// --- helpers --------------------------------------------------------------------------
+const esc = s => String(s).replace(/[&<>"']/g, c =>
+  ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const fmtNum = n => Math.abs(Math.round(n)).toLocaleString('en-GB');
+function fmtYear(t) {
+  const r = Math.round(t);
+  if (countMode === 'ago') {
+    const ago = Math.round(PRESENT - t);
+    return ago <= 0 ? 'present' : fmtNum(ago) + ' years ago';
+  }
+  if (countMode === 'cy') {
+    const cy = Math.round(t + CONCORD);
+    if (cy >= 0) return 'CY ' + fmtNum(cy);     // no Concord count before the Parley
+  }
+  if (r === 0) return 'T0';
+  return 'T0 ' + (r < 0 ? MINUS : '+') + ' ' + fmtNum(r);
+}
+function fmtDate(d) {
+  const pre = d.precision === 'circa' ? '~' : '';
+  const at = a => fmtYear(a.year) + (a.day != null ? ', day ' + a.day : '');
+  if (d.kind === 'point') return pre + at(d.start);
+  if (d.kind === 'onward') return pre + at(d.start) + ' onward';
+  return pre + at(d.start) + ' \u2013 ' + at(d.end);
+}
+const visible = e => (AUTHOR ? filters[e.disclosure] : true)
+  && e._e >= domain[0] && e._s <= domain[1];
+
+// --- render ---------------------------------------------------------------------------
+const svg = document.getElementById('chart');
+const wrap = document.getElementById('chartWrap');
+function render() {
+  const W = Math.max(wrap.clientWidth, 480);
+  const plotW = W - PAD_L - PAD_R;
+  const [d0, d1] = domain;
+  const x = t => PAD_L + (t - d0) / (d1 - d0) * plotW;
+  const parts = [];
+  const shown = events.filter(visible);
+  svg.setAttribute('width', W); svg.setAttribute('height', CHART_H);
+  svg.setAttribute('viewBox', `0 0 ${W} ${CHART_H}`);
+  wrap.style.height = CHART_H + 'px';
+
+  // defs: per-lane fade gradients for circa edges and onward spans
+  parts.push('<defs>');
+  for (const lane of LANES) {
+    const c = laneMeta(lane).color;
+    parts.push(`<linearGradient id="fadeR-${lane}" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="${c}" stop-opacity=".85"/>
+      <stop offset="1" stop-color="${c}" stop-opacity="0"/></linearGradient>`);
+    parts.push(`<linearGradient id="fadeL-${lane}" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="${c}" stop-opacity="0"/>
+      <stop offset="1" stop-color="${c}" stop-opacity=".85"/></linearGradient>`);
+  }
+  parts.push('</defs>');
+
+  // era bands
+  DATA.eras.forEach((band, i) => {
+    const a = Math.max(band.start, d0), b = Math.min(band.end ?? PRESENT + 60, d1);
+    if (b <= a) return;
+    const xa = x(a), xb = x(b);
+    const fill = i % 2 ? 'rgba(168,146,111,.16)' : 'rgba(168,146,111,.30)';
+    parts.push(`<rect x="${xa}" y="0" width="${xb - xa}" height="${ERA_H}" fill="${fill}"/>`);
+    if (xb - xa > 60) {
+      parts.push(`<text x="${(xa + xb) / 2}" y="${ERA_H / 2 + 4}" text-anchor="middle"
+        font-size="11" font-weight="700" letter-spacing=".08em" fill="#3a332c">${esc(band.label.toUpperCase())}</text>`);
+    }
+    parts.push(`<line x1="${xa}" y1="0" x2="${xa}" y2="${CHART_H - AXIS_H}" stroke="rgba(168,146,111,.35)"/>`);
+  });
+
+  // ticks
+  const raw = (d1 - d0) / 8;
+  const pow = Math.pow(10, Math.floor(Math.log10(raw)));
+  const step = [1, 2, 5, 10].map(m => m * pow).find(s => s >= raw) || pow * 10;
+  const axisY = CHART_H - AXIS_H;
+  parts.push(`<line x1="${PAD_L}" y1="${axisY}" x2="${W - PAD_R}" y2="${axisY}" stroke="rgba(168,146,111,.6)"/>`);
+  for (let t = Math.ceil(d0 / step) * step; t <= d1; t += step) {
+    const xt = x(t);
+    parts.push(`<line x1="${xt}" y1="${ERA_H}" x2="${xt}" y2="${axisY}" stroke="rgba(168,146,111,.18)"/>`);
+    parts.push(`<line x1="${xt}" y1="${axisY}" x2="${xt}" y2="${axisY + 5}" stroke="rgba(58,51,44,.6)"/>`);
+    const label = step >= 1 ? fmtYear(t) : fmtYear(t) + (countMode === 't0' ? '' : '');
+    parts.push(`<text x="${xt}" y="${axisY + 18}" text-anchor="middle" font-size="10.5" fill="#3a332c">${esc(label)}</text>`);
+  }
+
+  // lanes
+  for (const lane of LANES) {
+    const top = laneTop[lane], h = laneRows[lane] * ROW_H + LANE_PAD * 2;
+    const meta = laneMeta(lane);
+    parts.push(`<rect x="0" y="${top}" width="${W}" height="${h}" fill="rgba(247,242,230,.5)"/>`);
+    parts.push(`<line x1="0" y1="${top + h}" x2="${W}" y2="${top + h}" stroke="rgba(168,146,111,.25)"/>`);
+    parts.push(`<circle cx="14" cy="${top + h / 2}" r="4.5" fill="${meta.color}"/>`);
+    parts.push(`<text x="26" y="${top + h / 2 + 4}" font-size="11.5" font-weight="600" fill="#3a332c">${esc(meta.label)}</text>`);
+  }
+
+  // events
+  for (const lane of LANES) {
+    const laneEvs = shown.filter(e => e.lane === lane)
+      .sort((a, b) => a._s - b._s);
+    for (let i = 0; i < laneEvs.length; i++) {
+      const e = laneEvs[i];
+      const meta = laneMeta(lane);
+      const y = laneTop[lane] + LANE_PAD + e._row * ROW_H + (ROW_H - MARK_H) / 2;
+      const cy = y + MARK_H / 2;
+      const xs = x(e._s);
+      const circa = e.date.precision === 'circa';
+      const sealed = e.disclosure === 'sealed';
+      const stroke = sealed ? 'stroke="#a8411f" stroke-width="1.6" stroke-dasharray="4 2"' : '';
+      let mark = '', labelX = xs + 10;
+      if (e.date.kind === 'point') {
+        if (circa) {
+          mark = `<path class="mark" d="M ${xs} ${cy - 6.5} L ${xs + 6.5} ${cy} L ${xs} ${cy + 6.5} L ${xs - 6.5} ${cy} Z"
+            fill="${meta.color}" fill-opacity=".85" ${stroke}/>`;
+        } else {
+          mark = `<circle class="mark" cx="${xs}" cy="${cy}" r="5.5" fill="${meta.color}" ${stroke}/>`;
+        }
+      } else {
+        const xe = e.date.kind === 'onward' ? W - PAD_R : x(e._e);
+        const w = Math.max(xe - xs, 3);
+        let fill = meta.color, op = '.8';
+        if (e.date.kind === 'onward') { fill = `url(#fadeR-${lane})`; op = '1'; }
+        mark = `<rect class="mark" x="${xs}" y="${y}" width="${w}" height="${MARK_H}" rx="3"
+          fill="${fill}" fill-opacity="${op}" ${stroke}/>`;
+        if (circa && e.date.kind === 'span') {
+          const fw = Math.min(14, w / 3);
+          mark += `<rect x="${xs}" y="${y}" width="${fw}" height="${MARK_H}" rx="3" fill="url(#fadeL-${lane})"/>
+                   <rect x="${xe - fw}" y="${y}" width="${fw}" height="${MARK_H}" rx="3" fill="url(#fadeR-${lane})"/>`;
+        }
+        labelX = Math.min(xe, W - PAD_R) + 7;
+      }
+      if (e.date.unresolved) {
+        mark += `<text x="${labelX}" y="${cy + 4}" font-size="10" fill="#a8411f" font-weight="700">?</text>`;
+        labelX += 10;
+      }
+      // label when there is room before the next mark in this subrow
+      const next = laneEvs.slice(i + 1).find(o => o._row === e._row);
+      const room = (next ? x(next._s) : W - PAD_R) - labelX;
+      const est = e.title.length * 6.1;
+      let label = '';
+      if (room > est + 8 && labelX < W - PAD_R - 20) {
+        label = `<text x="${labelX}" y="${cy + 4}" font-size="11" fill="#191512">${esc(e.title)}</text>`;
+      }
+      const hit = `<rect class="hit" x="${xs - 8}" y="${y - 5}" width="${Math.max((e.date.kind === 'point' ? 16 : x(e._e) - xs + 16), 16)}" height="${MARK_H + 10}" fill="transparent" stroke="none"/>`;
+      parts.push(`<g class="ev" data-id="${esc(e.id)}" tabindex="0" role="button"
+        aria-label="${esc(e.title)}, ${esc(fmtDate(e.date))}">${hit}${mark}${label}</g>`);
+    }
+  }
+  svg.innerHTML = parts.join('');
+}
+
+// --- detail panel ---------------------------------------------------------------------
+const panel = document.getElementById('panel');
+function openPanel(id) {
+  const e = events.find(v => v.id === id);
+  if (!e) return;
+  selected = id;
+  const era = DATA.eras.find(b => b.id === e.era);
+  const chips = [era ? era.label : e.era, LANE_META[e.lane]?.label || e.lane];
+  if (AUTHOR) chips.push(e.disclosure);
+  const links = (e.links || []).map(l => AUTHOR
+    ? `<li><code>${esc(l.path)}</code></li>`
+    : `<li><a href="${esc(l.href)}">${esc(l.title)}</a></li>`).join('');
+  const sources = AUTHOR ? (e.sources || []).map(s =>
+    `<li><code>${esc(s.note)}:${s.line}</code> — ${esc(s.section)}</li>`).join('') : '';
+  panel.innerHTML = `
+    <button class="close" aria-label="Close detail">\u2715</button>
+    <h2>${esc(e.title)}</h2>
+    <div class="date">${esc(fmtDate(e.date))}${e.date.unresolved ? ' · unresolved' : ''}</div>
+    <div class="chips">${chips.map(c =>
+      `<span class="chip ${c === 'sealed' || c === 'earned' ? c : ''}">${esc(c || '')}</span>`).join('')}</div>
+    ${e.text ? `<p>${esc(e.text)}</p>` : ''}
+    ${AUTHOR && e.gm_text ? `<p class="gm">${esc(e.gm_text)}</p>` : ''}
+    ${e.date.precision === 'circa' ? '<p><em>Circa: the date is approximate in the codex.</em></p>' : ''}
+    ${links ? `<h3>${AUTHOR ? 'Vault notes' : 'In the codex'}</h3><ul>${links}</ul>` : ''}
+    ${sources ? `<h3>Sources</h3><ul>${sources}</ul>` : ''}`;
+  panel.hidden = false;
+  panel.querySelector('.close').addEventListener('click', closePanel);
+}
+function closePanel() { panel.hidden = true; selected = null; }
+
+// --- interaction ----------------------------------------------------------------------
+function clampDomain() {
+  const span = Math.min(Math.max(domain[1] - domain[0], 0.05), FULL[1] - FULL[0]);
+  let mid = (domain[0] + domain[1]) / 2;
+  mid = Math.min(Math.max(mid, FULL[0] + span / 2), FULL[1] - span / 2);
+  domain = [mid - span / 2, mid + span / 2];
+}
+function zoomAt(factor, anchorT) {
+  const [d0, d1] = domain;
+  domain = [anchorT - (anchorT - d0) * factor, anchorT + (d1 - anchorT) * factor];
+  clampDomain(); render();
+}
+const tAt = px => domain[0] + (px - PAD_L) / (wrap.clientWidth - PAD_L - PAD_R) * (domain[1] - domain[0]);
+
+wrap.addEventListener('wheel', ev => {
+  ev.preventDefault();
+  zoomAt(Math.exp(ev.deltaY * 0.0016), tAt(ev.offsetX));
+}, { passive: false });
+
+let drag = null;
+wrap.addEventListener('pointerdown', ev => {
+  drag = { x: ev.clientX, d: [...domain], moved: false };
+  wrap.classList.add('dragging');
+  try { wrap.setPointerCapture(ev.pointerId); } catch (e) { /* synthetic pointers */ }
+});
+wrap.addEventListener('pointermove', ev => {
+  if (!drag) return;
+  const dx = ev.clientX - drag.x;
+  if (Math.abs(dx) > 4) drag.moved = true;
+  const dt = dx / (wrap.clientWidth - PAD_L - PAD_R) * (drag.d[1] - drag.d[0]);
+  domain = [drag.d[0] - dt, drag.d[1] - dt];
+  clampDomain(); render();
+});
+wrap.addEventListener('pointerup', ev => {
+  wrap.classList.remove('dragging');
+  const wasDrag = drag && drag.moved;
+  drag = null;
+  if (wasDrag) return;
+  // Pointer capture retargets pointerup to the wrapper, so ev.target is useless
+  // here: resolve the mark under the cursor instead.
+  const el = document.elementFromPoint(ev.clientX, ev.clientY);
+  const g = el && el.closest && el.closest('.ev');
+  if (g) openPanel(g.dataset.id);
+});
+svg.addEventListener('keydown', ev => {
+  const g = ev.target.closest && ev.target.closest('.ev');
+  if (g && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); openPanel(g.dataset.id); }
+});
+window.addEventListener('keydown', ev => {
+  if (ev.target.tagName === 'INPUT') return;
+  const mid = (domain[0] + domain[1]) / 2, span = domain[1] - domain[0];
+  if (ev.key === 'Escape') closePanel();
+  else if (ev.key === '+' || ev.key === '=') zoomAt(0.7, mid);
+  else if (ev.key === '-') zoomAt(1.4, mid);
+  else if (ev.key === 'ArrowLeft') { domain = [domain[0] - span * .15, domain[1] - span * .15]; clampDomain(); render(); }
+  else if (ev.key === 'ArrowRight') { domain = [domain[0] + span * .15, domain[1] + span * .15]; clampDomain(); render(); }
+});
+window.addEventListener('resize', render);
+
+// --- controls -------------------------------------------------------------------------
+const PRESETS = [
+  ['Full history', FULL],
+  ['Deep history', [minYear - 120, -700]],
+  ['The Fall', [-160, 60]],
+  ['Aftermath', [-10, PRESENT + 40]],
+  ['The present', [680, PRESENT + 40]],
+];
+const presetsEl = document.getElementById('presets');
+PRESETS.forEach(([label, range], i) => {
+  const b = document.createElement('button');
+  b.textContent = label;
+  b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
+  b.addEventListener('click', () => {
+    domain = [...range]; clampDomain(); render();
+    presetsEl.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', 'false'));
+    b.setAttribute('aria-pressed', 'true');
+  });
+  presetsEl.appendChild(b);
+});
+const COUNTS = [['t0', 'T0'], ['cy', 'CY'], ['ago', 'Years ago']];
+const countEl = document.getElementById('countMode');
+COUNTS.forEach(([key, label], i) => {
+  const b = document.createElement('button');
+  b.textContent = label;
+  b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
+  b.addEventListener('click', () => {
+    countMode = key; render();
+    if (selected) openPanel(selected);
+    countEl.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', 'false'));
+    b.setAttribute('aria-pressed', 'true');
+  });
+  countEl.appendChild(b);
+});
+if (AUTHOR) {
+  document.getElementById('modeBadge').hidden = false;
+  const ac = document.getElementById('authorControls');
+  ac.hidden = false;
+  for (const cls of ['open', 'earned', 'sealed']) {
+    const lab = document.createElement('label');
+    const cb = document.createElement('input');
+    cb.type = 'checkbox'; cb.checked = true;
+    cb.addEventListener('change', () => { filters[cls] = cb.checked; render(); });
+    lab.appendChild(cb);
+    lab.appendChild(document.createTextNode(cls));
+    ac.appendChild(lab);
+  }
+  document.getElementById('footNote').textContent =
+    'Author view: sealed and earned material is shown. Never publish this file.';
+} else {
+  document.getElementById('footNote').innerHTML =
+    '<a href="/history/timeline/" style="color:var(--ember)">The dated timeline in the codex</a>';
+}
+// --- mark legend -----------------------------------------------------------------------
+// Shape is precision, colour is lane: the legend explains shape in neutral ash.
+(function legend() {
+  const C = '#3a332c';
+  const svg = (w, inner) => `<svg width="${w}" height="12" viewBox="0 0 ${w} 12" aria-hidden="true">${inner}</svg>`;
+  const keys = [
+    [svg(12, `<circle cx="6" cy="6" r="4.5" fill="${C}"/>`), 'exact point'],
+    [svg(14, `<path d="M 7 0.5 L 13 6 L 7 11.5 L 1 6 Z" fill="${C}" fill-opacity=".85"/>`), 'circa point'],
+    [svg(24, `<rect x="1" y="2.5" width="22" height="7" rx="2" fill="${C}" fill-opacity=".8"/>`), 'span'],
+    [svg(28, `<defs><linearGradient id="lg-l" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${C}" stop-opacity="0"/><stop offset="1" stop-color="${C}" stop-opacity=".8"/></linearGradient><linearGradient id="lg-r" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${C}" stop-opacity=".8"/><stop offset="1" stop-color="${C}" stop-opacity="0"/></linearGradient></defs><rect x="1" y="2.5" width="8" height="7" fill="url(#lg-l)"/><rect x="9" y="2.5" width="10" height="7" fill="${C}" fill-opacity=".8"/><rect x="19" y="2.5" width="8" height="7" fill="url(#lg-r)"/>`), 'circa span'],
+    [svg(30, `<defs><linearGradient id="lg-o" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${C}" stop-opacity=".8"/><stop offset="1" stop-color="${C}" stop-opacity="0"/></linearGradient></defs><rect x="1" y="2.5" width="22" height="7" fill="url(#lg-o)"/><text x="24" y="9.5" font-size="9" font-weight="700" fill="#a8411f">?</text>`), 'ongoing / unresolved'],
+  ];
+  if (AUTHOR) keys.push([svg(24, `<rect x="1.5" y="3" width="21" height="6" rx="2" fill="${C}" fill-opacity=".5" stroke="#a8411f" stroke-width="1.4" stroke-dasharray="4 2"/>`), 'sealed']);
+  document.getElementById('legend').innerHTML =
+    keys.map(([s, l]) => `<span class="key">${s}<span>${l}</span></span>`).join('');
+})();
+render();
+// Deep link: ?event=<id> opens that event's card on load (shareable, and testable).
+const wanted = new URLSearchParams(location.search).get('event');
+if (wanted && events.some(e => e.id === wanted)) openPanel(wanted);
+</script>

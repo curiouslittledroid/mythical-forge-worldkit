@@ -193,6 +193,9 @@ A fork of the kit points the sync at itself with `WORLDKIT_REPO`, which wins ove
 | `worldkit-docs/site-publishing.md` | what may be published, redaction, and the audit |
 | `worldkit-docs/atlas.md` | the map pipeline's four commands and its data |
 | `worldkit-docs/campaign-authoring-guide.md` | how to author a thread, a Campaign, its Modules and Quests |
+| `worldkit-docs/timeline.md` | the timeline: the supplement, the parser, the two datasets, the viewer |
+| `worldkit-docs/plot-web.md` | the plot web: clusters, couplings, the canvases, the interaction grid |
+| `worldkit-docs/campaign-workbench.md` | a campaign's dataset, its ladder, and every gap code |
 | `worldkit-docs/testimony-guide.md` | voice sheets, and why an account goes stale |
 | `tools/README.md` | each script in detail: what it reads, what it writes, its flags |
 | `ROADMAP.md` | which step you are on, and its **Done when** — the step says which of these prove it |

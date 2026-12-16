@@ -37,6 +37,7 @@ vault:
   # Scenarios are world content and belong with their campaign. Optional: omit it and the
   # simulator needs explicit scenario files. A quest-gates sidecar is looked for beside them.
   scenarios: campaigns/ferryman-demo/scenarios
+  plot_web: world/plot-web
   # Spelling the linter accepts (SP001): british (the default) | american | off. Units are NOT a
   # choice: the codex is metric because the transformer does one km -> miles conversion.
   spelling: british

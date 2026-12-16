@@ -29,6 +29,8 @@ vault:
     site_vocabulary: topic_site
   # Scenarios belong with their campaign. Omit this and the simulator wants explicit files.
   scenarios: campaigns/REPLACE_ME/scenarios
+  # The thread cards, and the generated interaction grid. Defaults to `world/plot-web`.
+  plot_web: world/plot-web
   # Spelling the linter accepts (SP001): british (the default) | american | off. Units are not a
   # choice: the codex is metric, because the transformer does one km -> miles conversion.
   spelling: british
