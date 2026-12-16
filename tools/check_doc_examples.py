@@ -75,7 +75,8 @@ DOC_FILES = ("tools/README.md",
 DEMO_DIRS = ("template/example-world", "example-world")
 
 # Predicates and structural field names that take an id-shaped spelling but are not ids.
-NOT_IDS = {"npc_alive", "fact_revealed", "quest_state", "faction_rep_gte"}
+NOT_IDS = {"npc_alive", "fact_revealed", "quest_state", "faction_rep_gte",
+           "zone_labels"}   # a style-file key, not a feature id
 
 # The world the kit was extracted from. These are its identity, its sealed keystones and its thread
 # vocabulary: phrases, so no id check can see them. Case-sensitive on purpose — "lineage" is an

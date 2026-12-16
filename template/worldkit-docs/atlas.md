@@ -40,11 +40,11 @@ tools/atlas_previews.sh                                # optional: PNG previews 
 
 | Tool | What it does | Flags / exit codes |
 |---|---|---|
-| `tools/atlas_yaml.py` | Reads and validates the YAML. Prints `ok: <n> sections, <n> entries`, or `INVALID …` with the first problem. | exit 1 on any schema error |
+| `tools/atlas_yaml.py` | Reads and validates the YAML. Prints `ok: <n> sections, <n> entries`, or `INVALID …` with the first problem. Takes a path, default `maps/atlas-features.yaml`. | exit 1 on any schema error, or a missing file |
 | `tools/atlas_tables.py` | Writes `maps/atlas-features.md` from the YAML. | `--check` writes nothing and exits 1 if the file is stale |
-| **`tools/make_atlas.py`** | Writes `maps/svg/*.svg` from the data and `author-docs/atlas-style.yaml` — the world's presentation: label placement, the style maps, the palette, the legend, any decorations. The kit ships a **skeleton** style file; the tool **warns** (never fails) when it is missing or thin. | `--check` validates only; `--out DIR` writes elsewhere |
-| `tools/atlas_diff.py` | Compares the YAML with a baseline and prints added, removed, moved and changed features. | `--check` exits 1 if anything changed; `--section cities` narrows; a path argument sets the baseline |
-| `tools/atlas_previews.sh` | Renders `maps/svg/preview/*.png`. | needs Chrome at the standard macOS path |
+| **`tools/make_atlas.py`** | Writes `maps/svg/*.svg` — one per plate in the data — from the data and `author-docs/atlas-style.yaml`, the world's presentation (see **The style file**). The kit ships a **skeleton** style file; the tool **warns** (never fails) when it is missing or thin: the sheets still draw, in default ink and unlabelled. | `--check` validates and writes nothing, printing the counts and the warnings; `--out DIR` writes elsewhere than `maps/svg/`; exit 1 when the data is missing or does not validate, or the style file does not parse or is not `schema: 1` |
+| `tools/atlas_diff.py` | Compares the YAML with a baseline and prints added, removed, moved and changed features. Only the authored fields are compared (see below); derived values cannot appear. | `--check` exits 1 if anything changed; `--section <name>` narrows to one section; a path argument sets the baseline; exit 2 when there is no baseline at all |
+| `tools/atlas_previews.sh` | Renders `maps/svg/preview/*.png`, one per `maps/svg/*.svg`, sized from the SVG's own `width`/`height` in mm. | needs Chrome at the standard macOS path |
 | `tools/lint.py` | The vault linter. Run it after any edit to notes. | must be 0 errors |
 
 A healthy run:
@@ -83,9 +83,13 @@ it; the atlas it describes is the world's, so **the file declares its own shape*
 
 ```yaml
 schema: 1
-default_frame: <frame-name>
+default_frame: <frame-name>                  # optional: else `world`, else the first declared
 title: <the generated note's title>          # optional; the presentation keys are a world's
 summary: <one line for the generated note>   # optional
+notes: [<a "how to read" line>, …]           # optional: the note's reading notes
+links: [<a link>, …]                         # optional: the note's closing links
+disclosure: earned                           # optional: the generated note's disclosure class
+era: present                                 # optional: the generated note's era
 labels: { <section>: <heading> }             # optional: a better heading per section
 gm_sections: [<section>]                     # optional: the sections the GM sheets carry
 travel: { <terrain>: [days-fast, days-slow] }  # optional: overrides for the route-leg table
@@ -96,7 +100,20 @@ frames:
     name: <how it reads>                     # optional
     prefix: FR                               # optional: a local grid prefix
     grid_km: 100                             # optional: the grid step
-plates: [...]                                # optional: the world's sheets
+    latitude: [min, max]                     # optional: the latitude ruler's range
+    lat0: 30                                 # optional: the latitude at y = 0
+plates:                                      # optional: the world's sheets
+  - id: A                                    # the plate's key
+    file: plate-a.svg                        # written under maps/svg/
+    title: <the sheet's name>                # printed beneath the plate's letter
+    paper: [841, 594]                        # mm
+    scale: 6000000                           # 1:<scale>
+    frame: <frame-name>                      # the frame it draws, or:
+    window: [x0, x1, y0, y1]                 # optional: a crop of that frame instead
+    grid: 250                                # the km grid: step and labels
+    bar_km: 500                              # optional: the scale bar's length (default 500)
+    fine_refs: true                          # optional: 100 km grid refs in the margins
+    gm: true                                 # optional: this is the frame's GM overlay
 towns: [...]                                 # any list-valued key is a section
 ```
 
@@ -111,13 +128,119 @@ towns: [...]                                 # any list-valued key is a section
 | geometry | `x` and `y` together, `bounds: [x0, y0, x1, y1]`, or `points: "x,y x,y …"` — km, in the entry's frame |
 | `source` | the vault path that owns the fact. The kit does not require it; a world's register does |
 
-Keep ids stable across a move — a moved feature keeps its id and changes its coordinates, so
-`atlas_diff.py` reports a **move** rather than a removal and an addition, and the note keeps
-pointing at one feature.
+**Fields the tools read.** Beyond the schema above, an entry's own keys are the world's — but these
+change what a tool draws or prints:
 
-**The presentation is data too.** `tools/atlas_tables.py` writes the generated note from the data:
-`title`, `summary`, `notes` (the "how to read" lines), `labels`, `gm_sections`, `links` and `travel`.
-A world that sets none of them still gets a readable register with a generic preamble.
+| Field | Read by | What it does |
+|---|---|---|
+| `type` | the renderer, the diff | the feature's kind: `make_atlas.py` picks its style from it (see **The style file**); `atlas_diff.py` reports a change to it |
+| `status: retired` | the renderer, the diff | left off the sheets; the register keeps it as `retired` |
+| `status: proposed` | the renderer | drawn in a lighter ink; the register marks it `P` |
+| `map: false` | the renderer | a zone kept in the register only — left off the sheets |
+| `gm: true` | the renderer | a zone drawn on the frame's GM overlay, not the player plate |
+| `y_band: [lo, hi]` | the renderer | a `range` zone's band edges (default: the line's own extent) |
+| `origin` | the renderer | for a glyph style `by_origin`, selects the glyph through `origins:` |
+| `note` | the renderer, the register | the register's notes column; on a GM overprint point, appended to its label |
+| `also_known_as`, `draw`, `population`, `population_each` + `count`, `length_km`, `area_million_km2`, `latitude`, `climate`, `magic_class`, `god`, `holder` | the register | the notes column |
+| `km`, `terrain` | the register | a route leg's length and pace; the leg table converts to days |
+| `global_x: [min, max]`, `global_y: [min, max]` | the renderer | the section named by the style's `world_boxes` — boxes on the world plate |
+
+**The register (`atlas_tables.py`) is derived, never authored.** It renders one table per section:
+plates as a sheet table, a section of `from`/`to` entries as a leg table (with bearing and days
+from `travel:` or the built-in paces), anything else as a generic table of feature, extent, grid
+reference, status and notes. `status` prints as C / P / retired; the grid reference is computed
+from the frame's own rules (`prefix` = a prefixed local grid, `grid_km` = a master grid of that
+step, the default frame = 250 km, any other frame = 100 km, `world` = no reference). `gm_sections` wrap a section in an
+`**Disclosure:** earned` mark; `labels` rename a heading; `title`, `summary`, `notes`, `links`,
+`era` and `disclosure` become the generated note's own. A world that sets none of them still gets
+a readable register with a generic preamble.
+
+**The diff (`atlas_diff.py`) compares only authored fields** — `name`, `type`, `frame`, `x`, `y`,
+`bounds`, `points`, `status`, `source`, `note`, `draw`, `population`, `origin`, `magic_class`, `god`,
+`holder` — so a computed value (a grid reference, a bearing, travel days) never appears as a change.
+An entry that moved keeps its id: it is reported as a **move** with its distance, not a removal and
+an addition.
+
+## The style file
+
+`tools/make_atlas.py` draws the sheets from the data and `author-docs/atlas-style.yaml`. The kit
+ships a **skeleton** in `template/author-docs/atlas-style.yaml`. A missing or thin file is a
+**warning**, never a failure — the sheets still draw, with the default ink and no labels:
+
+```yaml
+schema: 1
+master_plate: A                # the plate that carries the lettered master grid (columns A..R)
+world_plate: D                 # the plate that draws the world's boxes, equator, sea lane and notes
+palette:                        # the ink; any key left out keeps the kit's default
+  ink: "#2a2521"
+  mid: "#6d6152"
+  faint: "#a89c8b"
+  grid: "#cfc6b6"
+  water: "#3b5a68"
+  secret: "#8b1a1a"
+zones:                          # section -> type -> zone style (`_` = an entry with no type)
+  <section>:
+    <type>: <zone style>
+lines:                          # section -> type -> line style
+routes:                         # route type -> line style
+symbols:                        # section -> type -> glyph
+origins:                        # a ruin's origin -> glyph; `_` is the fallback for none
+  _: ruin1
+gm:                             # the GM overlay: the section it reads, and its own glyphs
+  section: <section>
+  symbols:
+    <type>: <glyph>
+world_boxes: <section>          # the section whose global_x/global_y the world plate boxes come from
+labels:                         # id -> [dx_mm, dy_mm, anchor, rotation]; null = no label
+  <id>: [3.0, 1.0, start, 0]    # an id not listed gets [3.0, 1.0, start, 0]
+  <id>: null
+zone_labels:                    # id -> [x_km, y_km, rotation]; null = no label
+line_labels:                    # id -> [x_km, y_km, rotation]
+frame_notes:                    # a frame -> the italic line printed under its plates
+  <frame>: "the coast is for the hand"
+legend:                         # the key: one entry per glyph
+  - glyph: <glyph>
+    text: "<what it means>"
+gm_legend:                      # the GM overlay's own key
+  - glyph: <glyph>
+    text: "<what it means>"
+decorations:                    # this world's own marks, which the data does not describe
+  ridge_ticks:                  # slanting ticks along a ridge line, on one frame's plates
+    frame: <frame-name>
+    points: "x,y x,y …"
+  cliff_ticks: <frame-name>     # ticks down the west neatline of that frame's player plates
+sea_lane:                       # a dashed lane across the world plate, with its label
+  points: "x,y x,y …"
+  label: "<the lane's name>"
+  label_at: [x, y]
+world_labels:                   # free text on the world plate, at km coordinates
+  - at: [x, y]
+    text: "<text>"
+    size: 2.0
+    anchor: start               # start | middle | end
+    fill: mid                   # a palette key
+    italic: true                # optional
+    rot: 0                      # optional: rotation in degrees
+world_notes:                    # the lines printed beneath the world plate
+  - "<a note>"
+```
+
+The style file is read by the kit's strict reader (`tools/yaml_subset.py`): no flow mappings, and
+anything containing `": "` must be quoted. A thin file — one with `labels:`, `zones:`, `symbols:` or
+`legend:` empty — gets one warning per key, and draws anyway.
+
+**The drawing vocabulary is the kit's; the choice of what draws as what is the world's.**
+
+| What | The names the kit knows |
+|---|---|
+| zone styles (`zones:`) | `forest` `fae` `storm` `coastband` `warm` `lee` `plateau` `ice` `saltflat` `drygulf` `ash` `salt` `range` `badlands` `breach` `seam` `steppe` `wound` `eddyring` `basinring` `tundra` `jungle` `canopy` `scrub` `sea` `label` |
+| line styles (`lines:`, `routes:`) | `river` `road` `track` `ley` `leyfare` `deatroad` `deeproad` `lane` `coast` `crest` |
+| glyphs (`symbols:`, `gm.symbols:`, `origins:`, `legend:`) | `city` `citysealed` `town` `village` `hold` `ruin1` `ruin2` `ruin3` `sentinel` `well` `knot` `holy` `pass` `gate` `pool` `wrecks` `monument` `hushed` `hearth` `seed` `stronghold` `trade` `wyrm` `cantor` `silentcity` `nine` `continent` |
+
+The special names: the zone style `range` draws a band (`y_band`); `wound`, `eddyring` and
+`basinring` draw as a circle about the bounds; the glyph `by_origin` takes its glyph from `origins:`
+by the entry's `origin` field. A style whose section a world's data does not have simply never fires,
+and an entry with no style mapping is not drawn.
 
 ## What a world supplies
 
