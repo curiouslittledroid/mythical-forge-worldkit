@@ -7,7 +7,7 @@ places INSIDE a world's `tools/` from a different place in the kit is found by t
 the world and not in the kit, so it is deleted and then recreated -- on every run. Every finished
 sync looked correct. A sync that stopped in between (a refusal, a Ctrl-C) left a world with the file
 missing. The kit's documents were that file once (`docs/` -> `tools/docs/`); today they live at
-`meta/conventions/`, outside `tools/`, and the two licences are what the sync places inside
+`meta/`, outside `tools/`, and the two licences are what the sync places inside
 `tools/` from the kit's root.
 
 An end-state assertion cannot see that, which is why this one uses a probe: a file inside `tools/`
@@ -49,19 +49,19 @@ class ReexecCase(unittest.TestCase):
     def _kit(self, marker: str) -> None:
         """A stand-in worldkit: a version, a tools/ sync script that prints a marker, one template."""
         (self.kit / "tools").mkdir(parents=True)
-        (self.kit / "template/meta/conventions").mkdir(parents=True)
-        (self.kit / "template/meta/templates").mkdir(parents=True)
+        (self.kit / "template/worldkit-docs").mkdir(parents=True)
+        (self.kit / "template/worldkit-templates").mkdir(parents=True)
         # A theme, or the site step does not run at all -- and then the test cannot see what the
         # site step does to a world's generated directories. (It could not: the first version of
         # this fixture had no site/, so the assertion passed with the bug present.)
         (self.kit / "site/src/lib").mkdir(parents=True)
         (self.kit / "site/src/lib/site.ts").write_text("// theme\n", encoding="utf-8")
-        (self.kit / "template/meta/conventions/conventions.md").write_text(
+        (self.kit / "template/worldkit-docs/world-conventions-guide.md").write_text(
             "# Conventions\n", encoding="utf-8")
         (self.kit / "LICENSE").write_text("MIT\n", encoding="utf-8")
         (self.kit / "LICENSE-CONTENT").write_text("CC BY 4.0\n", encoding="utf-8")
         (self.kit / "TOOLING_VERSION").write_text("v9.9.9\n", encoding="utf-8")
-        (self.kit / "template/meta/templates/npc.md").write_text("# npc\n", encoding="utf-8")
+        (self.kit / "template/worldkit-templates/npc.md").write_text("# npc\n", encoding="utf-8")
         script = SYNC.read_text(encoding="utf-8").replace(
             'echo "sync-tooling: $OLD -> $TAG"',
             'echo "sync-tooling: $OLD -> $TAG"\necho "MARKER: ' + marker + '"')
@@ -107,7 +107,7 @@ class ReexecCase(unittest.TestCase):
         The kit root holds the licences, and the sync places them inside a world's `tools/`. So the
         `tools/` rsync used to find them in the world and not in the kit, delete them, and let the
         next line recreate them -- on every run. Every *finished* sync looked correct, which is why
-        it survived two releases. The conventions travel the same way from `template/meta/`.
+        it survived two releases. The conventions travel the same way from `template/worldkit-docs/`.
 
         One sync puts both where a world keeps them, so the second sync is the case that used to plan
         deletions and, once the rails existed, refuse. It must find nothing to do.
@@ -115,7 +115,7 @@ class ReexecCase(unittest.TestCase):
         first = self.run_sync()
         self.assertNotIn("refusing to run", first)
         self.assertEqual("# Conventions\n",
-                         (self.world / "meta/conventions/conventions.md").read_text(encoding="utf-8"))
+                         (self.world / "worldkit-docs/world-conventions-guide.md").read_text(encoding="utf-8"))
 
         second = self.run_sync()
         self.assertIn("sync-tooling: v9.9.9 -> v9.9.9", second)
@@ -126,7 +126,7 @@ class ReexecCase(unittest.TestCase):
             self.assertTrue((self.world / rel).exists(), f"the sync deleted {rel}")
         self.assertNotIn("refusing to run", second,
                          "a normal sync should find nothing to delete inside tools/")
-        self.assertTrue((self.world / "meta/conventions/conventions.md").exists())
+        self.assertTrue((self.world / "worldkit-docs/world-conventions-guide.md").exists())
 
     def test_an_unchanged_script_is_not_re_run(self):
         self._world(script=self.kit / "tools/sync-tooling.sh")   # already the new one

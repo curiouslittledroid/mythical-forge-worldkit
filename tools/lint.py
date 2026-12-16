@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Vault linter for a world codex.
 
-Checks the rules in the kit's meta/conventions/conventions.md that can be checked mechanically, so any
+Checks the rules in the kit's worldkit-docs/world-conventions-guide.md that can be checked mechanically, so any
 model or human can verify a session's output. Standard library only.
 
 World-specific values come from `world.config.yaml` and the world's fenced blocks (T1); this
@@ -39,7 +39,7 @@ ROOT = Path(__file__).resolve().parent.parent
 #: repository, the kit's included; without them a CI lint of the kit's own root reported FM001 on
 #: two files that are not notes.
 KIT_DOC_FILES = {"README.md", "ROADMAP.md", "AGENTS.md", "CHANGELOG.md", "CONTRIBUTING.md",
-                 "meta/world-conventions.md"}
+                 "author-docs/world-conventions.md"}
 
 def world_config() -> "kit_config.Config | None":
     """The world's config, or None when there is none. Cached per resolved root by kit_config."""
@@ -62,7 +62,7 @@ def era_vocabulary() -> set[str]:
     block = cfg.block("eras") if cfg else None
     return set(block.get("order", [])) if isinstance(block, dict) else set()
 
-# --- Vocabulary (the kit's meta/conventions/conventions.md) -------------------------------------------------
+# --- Vocabulary (the kit's worldkit-docs/world-conventions-guide.md) -------------------------------------------------
 
 STATUS = {"working", "agreed", "engine-ready", "deprecated"}
 NAME_STATUS = {"working", "agreed"}
@@ -83,12 +83,13 @@ ID_REF_RE = re.compile(
 FORBIDDEN_ENGINE_KEYS = {"hp", "ac", "bab", "cr", "author_id"}
 # Condition predicate names that look like ids (npc_, fact_, quest_ prefixes) but are not references.
 PREDICATE_NAMES = {"npc_alive", "fact_revealed", "quest_state"}
-EXCLUDE_DIRS = {".git", ".obsidian", "node_modules", ".trash", "tools", "meta/templates",
+EXCLUDE_DIRS = {".git", ".obsidian", "node_modules", ".trash", "tools",
+                "worldkit-templates",
                 # The kit's world-facing documents. They are PROSE, not vault notes: no frontmatter,
                 # no id, and cited by name and section (never by wikilink -- the kit is not a
-                # vault). Excluded here so that a world holding them beside its own meta/ notes
+                # vault). Excluded here so that a world holding them beside its own notes
                 # neither trips FN002 on a shared basename nor demands frontmatter of a rule book.
-                "meta/conventions",
+                "worldkit-docs",
                 "site", "site-theme", ".pi",
                 # The kit's own source of the world template. It is a world (the skeleton an author
                 # forks), but it is not THIS vault: it is verified where it is exported, and its
@@ -102,7 +103,7 @@ EXCLUDE_DIRS = {".git", ".obsidian", "node_modules", ".trash", "tools", "meta/te
                 # specs written for the platform repository. Neither is a vault note: the kit is
                 # not a world, and only its `verify-kit.sh` fixture vault is linted.
                 "docs", "meta/platform-requests"}
-SCOPE_DIRS = {"principles", "world", "campaigns", "maps", "meta"}
+SCOPE_DIRS = {"principles", "world", "campaigns", "maps", "meta", "author-docs"}
 
 AMERICAN = {  # American spelling -> British (AGENTS.md writing conventions)
     "color": "colour", "colors": "colours", "favor": "favour", "favors": "favours",
@@ -193,7 +194,7 @@ TAG_NAMING_FAMILIES = ("peoples", "powers", "places")
 
 
 def parse_tag_vocabulary(text: str) -> dict:
-    """Parse the `tags-vocabulary` block in meta/tag-vocabulary.md.
+    """Parse the `tags-vocabulary` block in the world's `author-docs/tag-vocabulary.md`.
 
     Families are `family: [a, b, c]` on one line; `homes:` opens a short-name map, one
     `tag: note` per line. The vocabulary is the single home for what a tag may be, so the
@@ -309,7 +310,7 @@ class Linter:
         for tag in tags:
             if tag not in self.tag_vocab["tags"]:
                 self.add("ERROR", n, 1, "TG001",
-                         f"tag '{tag}' is not in the vocabulary (meta/tag-vocabulary.md)")
+                         f"tag '{tag}' is not in the vocabulary (author-docs/tag-vocabulary.md)")
                 continue
             if tag not in self.tag_vocab["naming"]:
                 continue
@@ -569,7 +570,7 @@ class Linter:
 
     def check_orphans(self):
         for n in self.notes:
-            if n.is_doc or n.rel in ("meta/canon-digest.md",):
+            if n.is_doc or n.rel in ("author-docs/canon-digest.md",):
                 continue
             if self.inbound.get(n.rel, 0) == 0:
                 self.add("WARN", n, 1, "OR001", "orphan: no note links to this one")

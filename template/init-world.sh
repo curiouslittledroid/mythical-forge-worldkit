@@ -231,7 +231,7 @@ the lore, the notes, the prose, the maps and the art of {title} -- is the author
 granted to copy, adapt or redistribute it. Run games in it, talk about it, and enjoy it; do not
 republish the codex.
 
-THE MACHINERY IS NOT OURS. `tools/` (except `tools/local/`), `meta/conventions/`, `meta/templates/`, the
+THE MACHINERY IS NOT OURS. `tools/` (except `tools/local/`), `worldkit-docs/`, `worldkit-templates/`, the
 site theme under `site/` and the agent prompts in `.pi/prompts/` are the worldkit's, vendored at the
 tag in `TOOLING_VERSION`. They travel with their own licences, which is the point of having one: MIT
 for the tools (`tools/LICENSE`) and CC BY 4.0 for the prose (`tools/LICENSE-CONTENT`).
@@ -284,15 +284,15 @@ else
 fi
 rm -f /tmp/init-world-lint.$$
 
-todo="$(grep -rl 'REPLACE' principles/ meta/canon-digest.md 2>/dev/null | wc -l | tr -d ' ')"
+todo="$(grep -rl 'REPLACE' principles/ author-docs/ world/society/calendar.md 2>/dev/null | wc -l | tr -d ' ')"
 say ""
 say "$TITLE now has an identity. What is left is the world itself:"
 say ""
 say "  1. Read AGENTS.md, then principles/ — four notes written as questions."
 say "  2. Open ROADMAP.md and start at Step 0b. Work by interview; the answers are the world."
 say "  3. Write your own site/public/favicon.svg (a placeholder ships) and the hero art."
-say "  4. Fill anything still marked REPLACE — $todo file(s) carry prompts in principles/ and"
-say "     meta/canon-digest.md, and lint will warn about each one until you do."
+say "  4. Fill anything still marked REPLACE — $todo file(s), in principles/, author-docs/"
+say "     and world/society/calendar.md. Lint will warn about each one until you do."
 say "  5. Read LICENSE — all rights reserved, which is the right default. Change it if you want"
 say "     others to reuse the world: a licence you grant cannot be taken back."
 say "  6. Check world.config.yaml: spelling (british?), features, content_descriptors, and the"

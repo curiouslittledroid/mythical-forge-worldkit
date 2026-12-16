@@ -1,6 +1,6 @@
 # The release payload: how a world gets the kit without cloning it
 
-**Kit maintenance.** A world author never reads this file; what they need is `meta/conventions/
+**Kit maintenance.** A world author never reads this file; what they need is `worldkit-docs/
 tooling.md` (which command, when) and `ARCHIVE.md`, which travels inside the archive itself.
 
 ## The problem it solves
@@ -12,7 +12,7 @@ git clone --branch "$TAG" --depth 1 "$KIT_REPO" "$TMP/kit"
 git describe --tags          # only to learn the tag, because a clone arrives with no memory of one
 ```
 
-Everything downstream reads **a tree**: `$TMP/kit/tools/`, `$TMP/kit/template/meta/conventions/`,
+Everything downstream reads **a tree**: `$TMP/kit/tools/`, `$TMP/kit/template/worldkit-docs/`,
 `$TMP/kit/site-theme/`. A world never needed the kit's history, and cloning it cost three things:
 a `git` on the machine, a network round trip to a forge, and a payload nobody could inspect — the
 domain of what a world receives was defined by which branches of the sync's shell happened to run.
@@ -29,8 +29,8 @@ untouched, and the archive is interchangeable with a checkout by construction.
 | in the payload | a world holds it at | written by |
 |---|---|---|
 | `tools/` (minus `local/`, `docs/`) | `tools/` | every sync |
-| `template/meta/conventions/` | `meta/conventions/` | every sync |
-| `template/meta/templates/` | `meta/templates/` | every sync |
+| the kit's documents in `template/worldkit-docs/` (by name) | `worldkit-docs/` | every sync |
+| `template/worldkit-templates/` | `worldkit-templates/` | every sync |
 | `template/.pi/prompts/` | `.pi/prompts/` | every sync |
 | `site-theme/` (minus `public/`, generated output, deploy state) | `site/` | every sync |
 | `.github/workflows/{checks,site,tooling-drift}.yml` | `.github/workflows/` | every sync |
@@ -146,7 +146,7 @@ the first new option to outgrow it silently truncated.
 Extracting the payload over a world *appears* to work. Measured: tools updated, `TOOLING_VERSION`
 bumped, the world's own landing page untouched. What actually happened:
 
-- the documents landed at `template/meta/conventions/`, where a world does not read them, so the
+- the documents landed at `template/worldkit-docs/`, where a world does not read them, so the
   world pinned `v9.9.9` while its rules were the previous version's;
 - `site-theme/` and `template/` appeared beside the world's own files, which no sync will ever remove
   (they are not in the kit's tree at that path, so `--delete` cannot see them);

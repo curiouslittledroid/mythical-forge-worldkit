@@ -49,8 +49,20 @@ FIXED_MTIME = 315532800
 # staging below reads, so the two cannot drift apart.
 PLACEMENT = (
     ("tools/", "tools/", "sync"),
-    ("template/meta/conventions/", "meta/conventions/", "sync"),
-    ("template/meta/templates/", "meta/templates/", "sync"),
+    # The kit documents live in `worldkit-docs/` and travel by name, like the prompts. The sync
+    # also removes a world's stale copy of them under the old `meta/`.
+    ("template/worldkit-docs/_index.md", "worldkit-docs/_index.md", "sync"),
+    ("template/worldkit-docs/world-conventions-guide.md", "worldkit-docs/world-conventions-guide.md", "sync"),
+    ("template/worldkit-docs/site-publishing.md", "worldkit-docs/site-publishing.md", "sync"),
+    ("template/worldkit-docs/tag-vocabulary-guide.md", "worldkit-docs/tag-vocabulary-guide.md", "sync"),
+    ("template/worldkit-docs/testimony-guide.md", "worldkit-docs/testimony-guide.md", "sync"),
+    ("template/worldkit-docs/licensing.md", "worldkit-docs/licensing.md", "sync"),
+    ("template/worldkit-docs/atlas.md", "worldkit-docs/atlas.md", "sync"),
+    ("template/worldkit-docs/agent-protocol.md", "worldkit-docs/agent-protocol.md", "sync"),
+    ("template/worldkit-docs/tooling.md", "worldkit-docs/tooling.md", "sync"),
+    ("template/worldkit-docs/thread-pattern.md", "worldkit-docs/thread-pattern.md", "sync"),
+    ("template/worldkit-docs/campaign-authoring-guide.md", "worldkit-docs/campaign-authoring-guide.md", "sync"),
+    ("template/worldkit-templates/", "worldkit-templates/", "sync"),
     ("template/.pi/prompts/", ".pi/prompts/", "sync"),
     ("site-theme/", "site/", "sync"),
     (".github/workflows/", ".github/workflows/", "sync"),
@@ -80,10 +92,17 @@ REQUIRED = (
     "tools/lint.py",
     "tools/LICENSE",
     "tools/LICENSE-CONTENT",
-    "template/meta/conventions/conventions.md",
-    "template/meta/conventions/tooling.md",
-    "template/meta/conventions/agent-protocol.md",
-    "template/meta/templates/",
+    "template/worldkit-docs/_index.md",
+    "template/worldkit-docs/world-conventions-guide.md",
+    "template/worldkit-docs/tooling.md",
+    "template/worldkit-docs/thread-pattern.md",
+    "template/worldkit-docs/campaign-authoring-guide.md",
+    "template/worldkit-docs/site-publishing.md",
+    "template/worldkit-docs/tag-vocabulary-guide.md",
+    "template/worldkit-docs/testimony-guide.md",
+    "template/worldkit-docs/licensing.md",
+    "template/worldkit-docs/agent-protocol.md",
+    "template/worldkit-templates/",
     "template/.pi/prompts/",
     "template/example-world/world.config.yaml",
     "site-theme/package.json",
@@ -137,8 +156,8 @@ A world that has no `tools/` yet cannot run that, and it is the one case where c
 | in this archive | a world holds it at | written by |
 |---|---|---|
 | `tools/` | `tools/` (never `tools/local/`) | every sync |
-| `template/meta/conventions/` | `meta/conventions/` | every sync |
-| `template/meta/templates/` | `meta/templates/` | every sync |
+| `template/worldkit-docs/` (the kit's documents) | `worldkit-docs/` | every sync |
+| `template/worldkit-templates/` | `worldkit-templates/` | every sync |
 | `template/.pi/prompts/` | `.pi/prompts/` | every sync |
 | `site-theme/` | `site/` (the theme; a world keeps its pages, art and public/) | every sync |
 | `.github/workflows/checks.yml`, `site.yml`, `tooling-drift.yml` | `.github/workflows/` | every sync |
@@ -150,7 +169,7 @@ and CC BY 4.0 covers the documents, the templates and the demo world.
 
 ## What a world owns, and this archive will not touch
 
-`tools/local/`, `meta/world-conventions.md`, `world.config.yaml`, `AGENTS.md` (outside the marked
+`tools/local/`, `author-docs/world-conventions.md`, `world.config.yaml`, `AGENTS.md` (outside the marked
 protocol region), the three site pages (`index`, `about`, `follow`), `site/public/`, the world's art
 and prompt notes, `site/infra/state.json`, and every note in the vault.
 """
@@ -198,9 +217,16 @@ def stage(root: Path, tag: str, dest: Path) -> None:
             raise PayloadError(f"{root} has no {licence}: a copy of the tools may not travel without it")
         shutil.copy2(root / licence, dest / "tools" / licence)
 
-    for rel in ("template/meta/conventions", "template/meta/templates",
+    for rel in ("template/worldkit-templates",
                 "template/.pi/prompts", "template/example-world"):
         _copy(root / rel, dest / rel, set())
+    # The kit's documents in `worldkit-docs/`, copied by name.
+    for rel, _world_rel, _when in PLACEMENT:
+        source = root / rel
+        if source.is_file():
+            target = dest / rel
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(source, target)
     _copy(root / "site-theme", dest / "site-theme", EXCLUDE_SITE, EXCLUDE_SITE_RELATIVE)
 
     workflows = dest / ".github/workflows"

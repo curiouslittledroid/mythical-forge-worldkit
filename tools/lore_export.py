@@ -9,7 +9,7 @@ numbers the platform's Phase 5 A4 needs to set a top-k and a token cap.
     python3 tools/lore_export.py --json out.json # also write every chunk record
     python3 tools/lore_export.py --limit 3       # cap the ranked lists in the report
 
-Rules (meta/lore-corpus.md, conventions §7.5):
+Rules (docs/lore-corpus.md, conventions §7.5):
 
 * **One chunk per paragraph.** A paragraph over 300 words splits at sentence boundaries.
   Nothing is truncated and nothing is rejected.

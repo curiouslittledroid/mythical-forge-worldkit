@@ -1,10 +1,10 @@
 # One runtime or two: Python and Node in the worldkit's toolchain
 
 **Kit maintenance, and an open decision.** A world author never reads this file. What they need is
-`meta/conventions/tooling.md` (which command, when) and the setup paragraph of `README.md`, which
+`worldkit-docs/tooling.md` (which command, when) and the setup paragraph of `README.md`, which
 this decision will eventually settle.
 
-Evidence measured against `hollowfall-codex` at the `v3.4.2` pin, 2026-12-14. Line counts are that
+Evidence measured against `<world>-codex` at the `v3.4.2` pin, 2026-12-14. Line counts are that
 world's vendored `tools/`, which is a faithful copy of the kit's at the pin.
 
 ## The question, stated honestly
@@ -95,7 +95,7 @@ Two footnotes that matter to the decision:
 5. **The linter stops being patchable.** A 632-line dependency-free `lint.py` is a rule a writer can
    read and fix; the same thing importing the engine's schema package is not.
 6. **Migration surface beyond code.** ~27 documents, `tooling.md` (18 Python commands),
-   `conventions.md`, `site.md`, `atlas.md`, `testimony.md`, three workflows, the prompt files, and
+   `world-conventions-guide.md`, `site.md`, `atlas.md`, `testimony.md`, three workflows, the prompt files, and
    every world's `AGENTS.md`, `README.md` and `ROADMAP.md` — each a chance for documentation to lie
    about a command. Plus a `TOOLING_VERSION` bump and a release.
 7. **CI savings are trivial.** Both runtimes are already installed in `checks.yml` and `site.yml`;

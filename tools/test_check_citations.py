@@ -23,7 +23,7 @@ class VaultCase(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.root = Path(self.tmp.name)
         check_citations.ROOT = self.root
-        self.docs = {"meta/conventions/conventions.md": "# Conventions\n## 7. Audience\n### 7.4 Secrets\n## 9. Ids\n"}
+        self.docs = {"worldkit-docs/world-conventions-guide.md": "# Conventions\n## 7. Audience\n### 7.4 Secrets\n## 9. Ids\n"}
         for rel, text in self.docs.items():
             (self.root / rel).parent.mkdir(parents=True, exist_ok=True)
             (self.root / rel).write_text(text, encoding="utf-8")
@@ -43,7 +43,7 @@ class VaultCase(unittest.TestCase):
 
 class TestResolves(VaultCase):
     def test_the_number_it_names(self):
-        self.write("note.md", "See the kit's `meta/conventions/conventions.md` §7.4 for the rule.\n")
+        self.write("note.md", "See the kit's `worldkit-docs/world-conventions-guide.md` §7.4 for the rule.\n")
         self.assertEqual([], self.issues())
 
     def test_a_prose_name_for_a_kit_document(self):
@@ -51,7 +51,7 @@ class TestResolves(VaultCase):
         self.assertEqual([], self.issues())
 
     def test_a_parent_number_satisfied_by_its_children(self):
-        self.write("note.md", "The whole of `meta/conventions/conventions.md` §7 applies.\n")
+        self.write("note.md", "The whole of `worldkit-docs/world-conventions-guide.md` §7 applies.\n")
         self.assertEqual([], self.issues())
 
     def test_a_numbered_table_row(self):
@@ -65,27 +65,27 @@ class TestResolves(VaultCase):
         self.assertEqual([], self.issues("ROADMAP.md"))
 
     def test_a_document_named_in_the_sentence_introducing_a_list(self):
-        self.write("note.md", "`meta/conventions/conventions.md` numbers these:\n\n- §7.4 secrets\n- §9 ids\n")
+        self.write("note.md", "`worldkit-docs/world-conventions-guide.md` numbers these:\n\n- §7.4 secrets\n- §9 ids\n")
         self.assertEqual([], self.issues())
 
 
 class TestFails(VaultCase):
     def test_a_number_the_document_does_not_have(self):
-        self.write("note.md", "See `meta/conventions/conventions.md` §7.9.\n")
+        self.write("note.md", "See `worldkit-docs/world-conventions-guide.md` §7.9.\n")
         (line, level, message), = self.issues()
         self.assertEqual("error", level)
         self.assertIn("§7.9", message)
-        self.assertIn("meta/conventions/conventions.md", message)
+        self.assertIn("worldkit-docs/world-conventions-guide.md", message)
 
     def test_a_document_that_numbers_nothing(self):
-        self.write("meta/conventions/atlas.md", "# Atlas\n## What it is\n")
-        self.write("note.md", "See `meta/conventions/atlas.md` §4.\n")
+        self.write("worldkit-docs/atlas.md", "# Atlas\n## What it is\n")
+        self.write("note.md", "See `worldkit-docs/atlas.md` §4.\n")
         (_, level, message), = self.issues()
         self.assertEqual("error", level)
         self.assertIn("numbers nothing", message)
 
     def test_a_path_that_does_not_exist(self):
-        self.write("note.md", "See `meta/conventions/site.md` §4.\n")
+        self.write("note.md", "See `worldkit-docs/site-publishing.md` §4.\n")
         (_, level, message), = self.issues()
         self.assertEqual("error", level)
         self.assertIn("no document matches", message)
@@ -99,7 +99,7 @@ class TestFails(VaultCase):
 
 class TestDeliberatelySkipped(VaultCase):
     def test_historical_citations(self):
-        self.write("note.md", "The spec (formerly `meta/conventions/conventions.md` §3.4) moved out.\n")
+        self.write("note.md", "The spec (formerly `worldkit-docs/world-conventions-guide.md` §3.4) moved out.\n")
         self.assertEqual([], self.issues())
 
     def test_the_platforms_specs(self):
@@ -122,7 +122,7 @@ class TestDeliberatelySkipped(VaultCase):
 
     def test_a_vault_note_that_numbers_nothing_does_not_shadow(self):
         self.write("world/places/a.md", "---\nid: loc_a\n---\n\nNo headings here.\n")
-        self.write("note.md", "`world/places/a.md` and `meta/conventions/conventions.md` §9 ids.\n")
+        self.write("note.md", "`world/places/a.md` and `worldkit-docs/world-conventions-guide.md` §9 ids.\n")
         self.assertEqual([], self.issues())
 
 
@@ -154,7 +154,7 @@ class AsWorldCase(unittest.TestCase):
         # The kit's layout: the guide under template/, the demo world beside it, the thread note
         # numbering nothing (a plot-web note has prose, not sections).
         files = {
-            "template/meta/conventions/guide.md":
+            "template/worldkit-docs/site-publishing.md":
                 "# Guide\n## 8.1 Writing the threads\n"
                 "`the-ferrymans-debt.md` is Resolvable. {citation} sketches a Managed one.\n"
                 "## 8.2 Bounded cycles\nA Managed thread, sketched.\n",
@@ -177,7 +177,7 @@ class AsWorldCase(unittest.TestCase):
             try:
                 check_citations.ROOT = world
                 docs = check_citations.scan_docs(world)
-                rel = "meta/conventions/guide.md"
+                rel = "worldkit-docs/site-publishing.md"
                 return [f"{level}: {message}"
                         for _, level, message in check_citations.check_file(world / rel, rel, docs)]
             finally:
@@ -194,7 +194,7 @@ class AsWorldCase(unittest.TestCase):
 
     def test_naming_the_section_instead_is_clean(self):
         """How it was fixed: cite the section by name, which is what the error asks for."""
-        path = self.kit / "template/meta/conventions/guide.md"
+        path = self.kit / "template/worldkit-docs/site-publishing.md"
         path.write_text(path.read_text().replace("section 8.2 sketches", "*Bounded cycles* sketches"),
                         encoding="utf-8")
         self.assertEqual([], self.run_mode())
@@ -202,7 +202,7 @@ class AsWorldCase(unittest.TestCase):
     def test_the_kit_layout_alone_cannot_see_it(self):
         """Why the mode exists: `example-world/` is skipped, so the same guide passes there."""
         docs = check_citations.scan_docs(self.kit)
-        rel = "template/meta/conventions/guide.md"
+        rel = "template/worldkit-docs/site-publishing.md"
         self.assertEqual([], check_citations.check_file(self.kit / rel, rel, docs))
 
 

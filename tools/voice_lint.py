@@ -68,7 +68,7 @@ def targets_of(text: str) -> list[str]:
     """Every place a passage names, as note slugs, in order of first appearance.
 
     The backslash-pipe is the table escape for a pipe inside a wikilink (the conventions, and the
-    kit's `site.md` 2.2), so it is unescaped first: a range row is a table row, and every wikilink
+    kit's `site-publishing.md` 2.2), so it is unescaped first: a range row is a table row, and every wikilink
     in one is escaped.
     """
     out = []

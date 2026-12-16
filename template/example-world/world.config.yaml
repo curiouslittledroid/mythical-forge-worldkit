@@ -7,7 +7,7 @@
 #
 # Read by tools/kit_config.py (Python) and tools/kit_config.mjs (Node). Both parse the strict
 # YAML subset in tools/yaml_subset.py, so: no flow mappings, no anchors, and any value containing
-# ": " must be quoted. The schema is documented in the kit's meta/conventions/conventions.md.
+# ": " must be quoted. The schema is documented in the kit's worldkit-docs/world-conventions-guide.md.
 #
 # Everything here is the world's. The toolchain's own vocabularies — engine kinds, the id
 # grammar, the standard note-body headings — are NOT configurable: a world that changes them is
@@ -33,7 +33,7 @@ vault:
     calendar: topic_calendar
     eras: topic_timeline
     testimony_book: item_readers_book
-    site_vocabulary: topic_site_decisions
+    site_vocabulary: topic_site
   # Scenarios are world content and belong with their campaign. Optional: omit it and the
   # simulator needs explicit scenario files. A quest-gates sidecar is looked for beside them.
   scenarios: campaigns/ferryman-demo/scenarios

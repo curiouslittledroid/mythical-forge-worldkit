@@ -12,4 +12,7 @@ engine: false
 **Purpose:** How people live when nobody is watching: money, food, law, travel,
 disease, festivals. The economics of scarcity belongs here.
 
-Nothing here yet. Write the first note when the world needs it, not to fill the folder.
+- [[calendar]] — the world's count of years, its seasons and its festivals; the `chronology` block
+  the tools read lives in it.
+
+Write the rest when the world needs it, not to fill the folder.

@@ -20,7 +20,7 @@ then write.
    rules name as relevant — its ecology, its leylines, its peoples, its materials.
 4. Two or three existing creature notes, for the house style. Skim `world/creatures/` so you do not
    duplicate what is already there.
-5. `meta/templates/creature.md` — the note shape, including the sections a creature must have.
+5. `worldkit-templates/creature.md` — the note shape, including the sections a creature must have.
 6. The engine's library: ask the world's notes which SRD base keys are available, and use only those.
    A creature whose base is missing is `[OPEN]`, not invented.
 
@@ -46,13 +46,13 @@ special case, a hook into an existing thread or faction). Ask the whole frontier
 write notes in this round.**
 
 ## 3. Write (after the user confirms)
-One note per creature in `world/creatures/<slug>.md`, from `meta/templates/creature.md`:
+One note per creature in `world/creatures/<slug>.md`, from `worldkit-templates/creature.md`:
 - Frontmatter: `id: mon_<snake_case>`, `kind: CREATURE`, and the status, era, disclosure and tags the
   world's rules prescribe.
 - **Summary and Details are the public face**: what a resident of this world could know and say —
   plain names, folk sayings, no insider vocabulary. The world's disclosure rules (the worldkit's
-  `meta/conventions/conventions.md` §7) say what belongs under `## Secrets` instead.
-- The standard Details lines the template lists (the kit's `conventions.md` §9.6), then
+  `worldkit-docs/world-conventions-guide.md` §7) say what belongs under `## Secrets` instead.
+- The standard Details lines the template lists (the kit's `world-conventions-guide.md` §9.6), then
   three to five bullets: habits, danger, what people do about it, what it is worth.
 - `## Secrets` at the disclosure class the world's rules set, `## Hooks` with two hooks, and
   `## Links` back to the creature index and the biome note.
@@ -63,8 +63,8 @@ One note per creature in `world/creatures/<slug>.md`, from `meta/templates/creat
 Then update, each fact in **one home**:
 - the biome's own note: its row and its hazards;
 - `world/creatures/_index.md`: each creature added to the world's own index table;
-- `meta/names.md` for a new placeholder, `meta/open-questions.md` for anything `[OPEN]`;
-- `meta/mechanics-gap-register.md` only if the creature needs a mechanic the engine cannot express.
+- `author-docs/names.md` for a new placeholder, `author-docs/open-questions.md` for anything `[OPEN]`;
+- `author-docs/mechanics-gap-register.md` only if the creature needs a mechanic the engine cannot express.
 
 ## 4. Check, then report
 Run, and fix every failure: `python3 tools/lint.py`, `python3 tools/check_citations.py`, then

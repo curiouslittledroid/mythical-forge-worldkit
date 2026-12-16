@@ -17,8 +17,8 @@ A section is an H2 heading and everything under it (the text before the first H2
   note        the note's frontmatter `disclosure:`
   notlore     Hooks, Author Notes, Open questions, Links, Engine, a `Run it` scene guide, a `Named members` roster (it feeds the group tiers, conventions 9.5), or a
               THREAD / CAMPAIGN / MODULE / OVERLAY / INDEX note: design material, not lore
-              (not in the corpus). Only `world/` is surveyed; `principles/`, `campaigns/`
-              and `meta/` are design, not lore. GM-side plot-thread links belong under
+              (not in the corpus). Only `world/` is surveyed; `principles/`, `campaigns/`,
+              `worldkit-docs/` and `author-docs/` are design, not lore. GM-side plot-thread links belong under
               `## Hooks`, which is the one heading for them; engine and authoring citations
               (register ids, `§` refs, `Step N`) belong under `## Author Notes`, so they stay
               in the note for the author without reaching a player (conventions section 10).
@@ -46,7 +46,7 @@ NOT_LORE_KINDS = {"THREAD", "CAMPAIGN", "MODULE", "OVERLAY", "INDEX"}
 NOT_LORE_HEADINGS = {"hooks", "author notes", "open questions", "links", "engine"}
 NOT_LORE_PREFIXES = ("run it", "named members")  # GM scene guidance; the roster that feeds group tiers (conventions 9.5)
 LAYER_RE = re.compile(r"\*\*(Official|Myth|Rival|Truth)\b[^*:]*:\*\*")  # also a legacy **Truth (decided):**
-LORE_ROOT = "world/"  # lore lives here; principles/, campaigns/ and meta/ are design, not lore
+LORE_ROOT = "world/"  # lore lives here; principles/, campaigns/, worldkit-docs/ and author-docs/ are design, not lore
 # The engine flag registry is not lore. Its path comes from the world config by note id, so a
 # world that moves the note does not silently start publishing it.
 

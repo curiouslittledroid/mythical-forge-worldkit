@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Export the player-facing view of the codex for the public site (roadmap Step 16).
 
-The rules this implements live in `meta/conventions/site.md` section 2. In one line: **publish the
+The rules this implements live in `worldkit-docs/site-publishing.md` section 2. In one line: **publish the
 `open` part of every section, and nothing else.** Standard library only.
 
     python3 tools/site_export.py              # build into site/
@@ -27,7 +27,7 @@ Design rules
   `mixed` (a layered history event), whose open part is its Official/Myth/Rival segments.
 - **The exporter never authors canon.** It moves, splits and strips; it never writes prose.
 - **Every dropped line, link and section is logged** in the audit. A build may be deployed
-  only after a human has read it (`meta/conventions/site.md` section 2.3).
+  only after a human has read it (`worldkit-docs/site-publishing.md` section 2.3).
 """
 from __future__ import annotations
 
@@ -61,7 +61,7 @@ SECTION_LABEL: dict[str, str] = {}
 # Phase 4 only: NPC pages are not part of the first launch.
 DEFERRED_KINDS: set[str] = set()
 # Sealed keystones (conventions section 7.4). Published text is scanned for these; a hit is a line
-# for a human to read, not necessarily a leak. meta/conventions/site.md section 2.3 points here.
+# for a human to read, not necessarily a leak. worldkit-docs/site-publishing.md section 2.3 points here.
 KEYSTONE_TERMS: tuple[str, ...] = ()
 # The tags that earn an index page. The vault stays the source of truth: add a tag here only when
 # it earns a page, and never one that no note carries.
@@ -77,7 +77,8 @@ TAG_LABELS: dict[str, str] = {}
 TAKEN_RE: "re.Pattern[str]" = re.compile(r"\bCY\s*(\d{2,4})\b")
 
 # Link targets that are design material, not lore: the link goes, the words stay.
-INFRASTRUCTURE_PREFIXES = ("campaigns/", "world/plot-web/", "meta/", "maps/", "principles/")
+INFRASTRUCTURE_PREFIXES = ("campaigns/", "world/plot-web/", "meta/", "worldkit-docs/", "author-docs/",
+                          "maps/", "principles/")
 INFRASTRUCTURE_FILES: set[str] = set()
 
 # A layered history event: the three attributed views that publish, and the one that never does.
@@ -156,7 +157,7 @@ EMPTY_PARENS_RE = re.compile(r"[ \t]*\(\s*\)")
 # describe the present. An account with no year silently claims to be current, so it is reported.
 # The teller is the first bold run **that is not the date**, so a heading may open with either.
 #
-# See meta/conventions/testimony.md section 3.4.
+# See worldkit-docs/testimony-guide.md §1.1.
 TESTIMONY_HEADING = "testimony"
 TESTIMONY_RANGE_RE = re.compile(r"^\s*(\d{2,4})\s*[-–]\s*(\d{2,4})\s*$")
 # `**CY 649, in the BLAZE.**` — the date's own bold run, at the head of the line.
@@ -183,7 +184,7 @@ QUOTE_MAX = 220
 
 # Design vocabulary that has no place on a player page: register ids, section refs and
 # engine-mapping asides. Published text is scrubbed of them and the note is listed in the
-# audit as `internal_references`, for the prose to be fixed at source (meta/site.md 2.2).
+# audit as `internal_references`, for the prose to be fixed at source (the kit's conventions/site.md §2.2).
 DESIGN_TOKEN = (r"\b(?:CP|PR|PF|DT|S|FM|DS|ID|LK|EN|REF)-\d{1,3}\b"
                 r"|\b[MV]\d{1,2}\b"
                 r"|§\s?\d+(?:\.\d+)*")
@@ -192,7 +193,7 @@ DESIGN_PAREN_RE = re.compile(
     re.IGNORECASE)
 DESIGN_TOKEN_RE = re.compile(DESIGN_TOKEN)
 # "…are still [OPEN] for Step 12/15." — a roadmap reference in lore prose. Expected to be zero
-# once the prose is fixed; scrubbed and logged as a guard (meta/site.md 2.2).
+# once the prose is fixed; scrubbed and logged as a guard (the kit's conventions/site.md §2.2).
 STEP_SENTENCE_RE = re.compile(r"[^.\n]*\bStep \d+(?:/\d+)?\b[^.\n]*\.?[ \t]*")
 DESIGN_FIELD_RE = re.compile(r"^\s*(?:[-*+]\s+)?\*\*[^*]+:\*\*[\s.,;:()]*$")
 # Engine-facing fields that are not lore: `- **SRD base:** a blade`, `| **Engine form** | ... |`.
@@ -836,7 +837,7 @@ def page_for(note: lint.Note, index: Index, log: dict,
             continue
 
         if cls == "open" and heading.strip().lower() == TESTIMONY_HEADING:
-            # Not a body section: lifted into the page's frontmatter (meta/conventions/testimony.md section 3.4).
+            # Not a body section: lifted into the page's frontmatter (worldkit-docs/testimony-guide.md §1.1).
             parsed = parse_testimony(clean_lines(lines, kind, note.rel, log))
             if parsed is None:
                 log["dropped_sections"].append(

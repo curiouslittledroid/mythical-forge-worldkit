@@ -338,7 +338,7 @@ export function noteIndex(root = WORLD_ROOT) {
       }
     }
   };
-  for (const scope of ['principles', 'world', 'campaigns', 'maps', 'meta']) walk(join(root, scope));
+  for (const scope of ['principles', 'world', 'campaigns', 'maps', 'meta', 'author-docs']) walk(join(root, scope));
   return index;
 }
 

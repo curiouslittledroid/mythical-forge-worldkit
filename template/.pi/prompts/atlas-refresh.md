@@ -18,12 +18,12 @@ maps/atlas-register.md       the brief you keep true by hand
 
 Never edit the rendered files by hand. If a number is wrong, fix the place note first
 (if the note is wrong) or the YAML (if only the map position is wrong), then re-render.
-The data schema and the commands are the kit's `meta/conventions/atlas.md`; the frames,
+The data schema and the commands are the kit's `worldkit-docs/atlas.md`; the frames,
 the sheets and the drawing rules are this world's, in the register.
 
 ## 0. Read first
 
-1. the kit's `conventions.md` (frontmatter, ids, engine blocks) and `meta/canon-digest.md`.
+1. the kit's `world-conventions-guide.md` (frontmatter, ids, engine blocks) and `author-docs/canon-digest.md`.
 2. `maps/atlas-features.yaml` — the current data. Read it before the notes, so you can recognise
    what has *not* changed. Its `frames:`, `default_frame:` and sections are the contract you extend.
 3. `maps/atlas-register.md` — the world's brief: frame rules, sheet plan, drawing rules,

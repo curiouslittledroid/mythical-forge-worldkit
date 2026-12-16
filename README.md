@@ -59,11 +59,11 @@ A checkout on this machine is still a transport, and is how the tests drive it:
 `WORLDKIT_REPO=/path/to/mythical-forge-worldkit tools/sync-tooling.sh v3.4.0`.
 
 Then write `world.config.yaml` (**the one file a world must supply**) and start authoring notes. The
-config's schema is `meta/conventions/conventions.md` §2; a worked example is the demo world's config at
+config's schema is `worldkit-docs/world-conventions-guide.md` §2; a worked example is the demo world's config at
 `template/example-world/world.config.yaml`.
 
-**Which command to run, and when** is the runbook: `meta/conventions/tooling.md` in a world, or
-`template/meta/conventions/tooling.md` here. It maps what you just changed to the command that proves
+**Which command to run, and when** is the runbook: `worldkit-docs/tooling.md` in a world, or
+`template/worldkit-docs/tooling.md` here. It maps what you just changed to the command that proves
 it — the everyday loop, the pre-commit gate, publishing, and what each tool writes.
 `tools/README.md` is the script-by-script reference beside it.
 
@@ -76,8 +76,8 @@ it — the everyday loop, the pre-commit gate, publishing, and what each tool wr
 | its spelling | `world.config.yaml` → `vault.spelling` | `british` (default), `american` or `off`. Units are not a choice: the codex is metric |
 | which subsystems it uses | `world.config.yaml` → `features` | `site`, `atlas`, `testimony`, `voice`. An unlisted feature is inert |
 | its lore | `world/`, `principles/`, `maps/`, `campaigns/` | the vault |
-| its own choices on top of the rules | `meta/world-conventions.md` | the folder shape it adds, its vocabulary lists, its keystones |
-| a pointer to each kit document it cites | its `meta/` | by **name and section**, never a wikilink: a wikilink cannot reach another repository |
+| its own choices on top of the rules | `worldkit-docs/world-conventions.md` | the folder shape it adds, its vocabulary lists, its keystones |
+| a pointer to each kit document it cites | its `worldkit-docs/` | by **name and section**, never a wikilink: a wikilink cannot reach another repository |
 
 ## Layout
 
@@ -91,14 +91,14 @@ site-theme/            the Astro theme, vendored into a world as site/
 template/              the generated world-template's source: the skeleton a new author forks
                        (world.config.yaml, init-world.sh, the brief, the roadmap, principles/,
                        the empty vault) plus the embedded example-world/ demo
-template/meta/conventions/  EVERY WORLD-FACING DOCUMENT: conventions.md (the rules),
+template/worldkit-docs/  EVERY WORLD-FACING DOCUMENT: world-conventions-guide.md (the rules),
                        campaign-authoring-guide.md, thread-pattern.md, site.md, testimony.md,
-                       tag-vocabulary.md, atlas.md, agent-protocol.md,
+                       tag-vocabulary-guide.md, atlas.md, agent-protocol.md,
                        tooling.md (which script to run, and when), licensing.md (what a world may
                        and may not relicence)
-                       A world holds these at meta/conventions/ at the pinned tag. They are prose,
+                       A world holds these at worldkit-docs/ at the pinned tag. They are prose,
                        not notes: no frontmatter, no id, cited by name and section, never wikilinked
-template/meta/templates/    one template per note type, vendored into a world as meta/templates/
+template/worldkit-templates/    one template per note type, vendored into a world as worldkit-templates/
 template/.pi/prompts/  the agent prompts (atlas refresh, new creature, the image pipeline),
                        copied by name into a world's .pi/prompts/ (a world's own prompts there stay)
 example-world/         (inside template/) the DEMO WORLD: the smallest complete vault the tools
@@ -165,7 +165,7 @@ A world that vendors the kit receives both at `tools/LICENSE` and `tools/LICENSE
 MIT requires its notice to travel with every copy — and a world's `tools/` is a copy. A world's own
 lore stays the world's, under the world's own `LICENSE`.
 
-**`template/meta/conventions/licensing.md` is the reasoning:** why MIT and not Apache-2.0 or the GPL,
+**`template/worldkit-docs/licensing.md` is the reasoning:** why MIT and not Apache-2.0 or the GPL,
 why CC BY and not BY-SA, why a world starts restrictive, and how the notices are enforced rather
-than declared. It is world-facing (a world holds it at `meta/conventions/licensing.md`), because a
+than declared. It is world-facing (a world holds it at `worldkit-docs/licensing.md`), because a
 world author has to know what they inherit and what they may not relicence.

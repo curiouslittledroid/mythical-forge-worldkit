@@ -67,8 +67,11 @@ echo "== the sync, from the payload alone"
   || { echo "verify-payload: the sync failed:" >&2; sed 's/^/  /' "$TMP/sync-1.log" >&2; exit 1; }
 [ "$(tr -d '[:space:]' < "$W/TOOLING_VERSION")" = "$PIN" ] \
   || { echo "verify-payload: the world pinned $(cat "$W/TOOLING_VERSION"), not $PIN" >&2; exit 1; }
-for placed in meta/conventions/conventions.md meta/conventions/tooling.md \
-              meta/templates .pi/prompts .github/workflows/checks.yml \
+for placed in worldkit-docs/world-conventions-guide.md worldkit-docs/tooling.md \
+              worldkit-docs/site-publishing.md worldkit-docs/tag-vocabulary-guide.md worldkit-docs/testimony-guide.md \
+              worldkit-docs/licensing.md worldkit-docs/atlas.md worldkit-docs/agent-protocol.md worldkit-docs/thread-pattern.md \
+              worldkit-docs/campaign-authoring-guide.md \
+              worldkit-templates .pi/prompts .github/workflows/checks.yml \
               .github/workflows/site.yml .github/workflows/tooling-drift.yml; do
   [ -e "$W/$placed" ] || { echo "verify-payload: the sync did not place $placed" >&2; exit 1; }
 done

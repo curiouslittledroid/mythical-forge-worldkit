@@ -28,19 +28,20 @@ if not REAL_CONFIG.is_file():
     REAL_CONFIG = REAL_ROOT / "template" / "example-world" / "world.config.yaml"
 
 SITE_NOTE = """---
-id: topic_site_decisions
+id: topic_site
 kind: TOPIC
-title: Site Decisions
+title: The Public Site
 name_status: working
 status: working
 engine: false
 ---
 
-# Site Decisions
+# The Public Site
 
-**Summary:** Fixture vocabulary for the site exporter's tests. Written by `tools/testkit.py`.
+**Summary:** Fixture site note for the site exporter's tests, carrying the `site-vocabulary` block.
+Written by `tools/testkit.py`.
 
-## Site vocabulary
+## The site vocabulary
 
 ```site-vocabulary
 published_tags: {published_tags}
@@ -77,7 +78,7 @@ def write_config(root, *, published_tags=None, keystones=None, plot_web_surfaces
     if plot_web_surfaces is not None:
         vocab["plot_web_surfaces"] = list(plot_web_surfaces)
 
-    path = root / "meta" / "site-decisions.md"
+    path = root / "author-docs" / "site.md"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(SITE_NOTE.format(
         published_tags=_flow(vocab["published_tags"]),

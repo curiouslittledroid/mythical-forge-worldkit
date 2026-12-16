@@ -32,7 +32,7 @@ vault:
     flags: topic_flags
     calendar: topic_calendar
     eras: topic_eras
-    site_vocabulary: topic_site_decisions
+    site_vocabulary: topic_site
   process_docs:
     - README.md
     - NOTES.md
@@ -76,9 +76,9 @@ class Fixture(unittest.TestCase):
         self.write("README.md", "# Read me\n")
         self.write("NOTES.md", "# Notes\n")
         self.write("meta/flags.md", note("topic_flags", block=FLAGS))
-        self.write("meta/calendar.md", note("topic_calendar", block=CALENDAR))
+        self.write("world/society/calendar.md", note("topic_calendar", block=CALENDAR))
         self.write("meta/eras.md", note("topic_eras", block=ERAS))
-        self.write("meta/site-decisions.md", note("topic_site_decisions", block=VOCABULARY))
+        self.write("author-docs/site.md", note("topic_site", block=VOCABULARY))
         self.write("world/places/quay.md", note("loc_quay", "SETTLEMENT"))
         (self.root / "campaigns/test/scenarios").mkdir(parents=True)
 
@@ -160,12 +160,12 @@ class BlockShapeCase(Fixture):
         self.assertIn("at least one era", self.messages())
 
     def test_the_present_year_must_be_a_number(self):
-        self.write("meta/calendar.md", note("topic_calendar",
+        self.write("world/society/calendar.md", note("topic_calendar",
                                             block="```chronology\ndate_prefix: CY\npresent: soon\n```"))
         self.assertIn("must be a number", self.messages())
 
     def test_a_placeholder_calendar_is_a_note_not_a_failure(self):
-        self.write("meta/calendar.md",
+        self.write("world/society/calendar.md",
                    note("topic_calendar", block="```chronology\ndate_prefix: REPLACE\npresent: REPLACE_ME\n```"))
         found = check_config.findings(self.root)
         self.assertEqual([f for f in found if f.level == "ERROR"], [])
@@ -174,24 +174,24 @@ class BlockShapeCase(Fixture):
             self.assertEqual(check_config.main([str(self.root)]), 0)
 
     def test_the_date_prefix_is_short_capitals(self):
-        self.write("meta/calendar.md", note("topic_calendar",
+        self.write("world/society/calendar.md", note("topic_calendar",
                                             block="```chronology\ndate_prefix: cy\npresent: 650\n```"))
         self.assertIn("2-6 capital letters", self.messages())
 
     def test_a_published_tag_must_be_a_slug(self):
-        self.write("meta/site-decisions.md", note(
-            "topic_site_decisions", block=VOCABULARY.replace("[quay]", "[Quay]").replace("[quay]", "[Quay]")))
+        self.write("author-docs/site.md", note(
+            "topic_site", block=VOCABULARY.replace("[quay]", "[Quay]").replace("[quay]", "[Quay]")))
         self.assertTrue(self.messages(), "an upper-case tag is not a slug")
 
     def test_a_repeated_published_tag_is_an_error(self):
-        self.write("meta/site-decisions.md", note(
-            "topic_site_decisions", block=VOCABULARY.replace("published_tags: [quay]",
+        self.write("author-docs/site.md", note(
+            "topic_site", block=VOCABULARY.replace("published_tags: [quay]",
                                                              "published_tags: [quay, quay]")))
         self.assertIn("listed twice", self.messages())
 
     def test_a_missing_vocabulary_list_is_a_warning(self):
-        self.write("meta/site-decisions.md", note(
-            "topic_site_decisions", block="```site-vocabulary\npublished_tags: [quay]\n```"))
+        self.write("author-docs/site.md", note(
+            "topic_site", block="```site-vocabulary\npublished_tags: [quay]\n```"))
         self.assertIn("does not declare `keystones:`", self.messages("WARN"))
 
     def test_a_flag_without_an_id_is_an_error(self):
@@ -232,8 +232,8 @@ class DeclaredPathsCase(Fixture):
 
 class VaultAgainstConfigCase(Fixture):
     def test_a_published_tag_outside_the_vocabulary_is_a_warning(self):
-        self.write("meta/tag-vocabulary.md", note("topic_tags", block=TAGS))
-        self.replace("meta/site-decisions.md", "published_tags: [quay]",
+        self.write("author-docs/tag-vocabulary.md", note("topic_tags", block=TAGS))
+        self.replace("author-docs/site.md", "published_tags: [quay]",
                      "published_tags: [quay, ferry]")
         self.assertIn("published tag(s) ['ferry'] are not in the world's `tags-vocabulary`",
                       self.messages("WARN"))

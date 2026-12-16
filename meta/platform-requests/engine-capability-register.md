@@ -5,11 +5,11 @@ express — and the **single home for the platform requests**.
 
 **Whose document this is.** The kit owner's, who is also the platform owner: it is a statement about
 what the engine can do, and the platform is not a thing a world votes on. It therefore lives here,
-with the other material written *for the platform*, and **not** in `template/meta/conventions/`: no
+with the other material written *for the platform*, and **not** in `template/worldkit-docs/`: no
 world receives it, and a world cannot be given a say in what the platform supports by being handed
 its open questions.
 
-A world keeps its own `meta/mechanics-gap-register.md`, the gaps *that world* hits, numbered `M1…`.
+A world keeps its own `author-docs/mechanics-gap-register.md`, the gaps *that world* hits, numbered `M1…`.
 It is a request log, not a catalogue: the kit owner decides whether an entry becomes a platform
 request, and that decision is recorded here. A world may quote an id from this file (`PR-10`,
 `CP-8`) in its own notes, because those ids are stable.
@@ -225,7 +225,7 @@ Patterns are defined once in **conventions §9.7**; this table is the register's
 | PF-4 | A platform flag-declaration home (pilot 3) | declared in [[flags\|World Flags]] and copied into `manifest.yaml` | cosmetic |
 | PF-5 | `author-cli validate` should run the codex's thread checks (Step 12a) | the codex's `tools/thread-check.mjs`: flag registry (set and read), own-stage guards, references inside Conditions and Effects | the validator's producer analysis (Design 23.3 §8) covers part of it |
 | PF-6 | An optional `thread: <slug>` label on any authored entity (Step 12a, [[world-events-design]] section 7.2) | the codex records membership with a `_thread` directive and the thread note's `thread:` frontmatter; `tools/transform.mjs` strips it today and emits it as `thread:` when `EMIT_THREAD_LABEL=1` and the platform accepts the field (checked: the package rejects `thread` today as an unrecognized field) | metadata only, no rule meaning: for tooling, observability, `author-cli diff` grouping and the narrator's context retrieval |
-| PF-7 | An optional `resolved_when` Condition on `WANT` (found in a design review of the guide): a Want that is resolved by state, not only by an Effect | CP-11: a guarded World Event per Want (`evt_ferry_missing` and `evt_ferry_settled` in [[campaign-authoring-guide]] section 4.7 are the pattern) | ergonomic; the watcher event does the same job at the cost of boilerplate on every Want |
+| PF-7 | An optional `resolved_when` Condition on `WANT` (found in a design review of the guide): a Want that is resolved by state, not only by an Effect | CP-11: a guarded World Event per Want (`evt_ferry_missing` and `evt_ferry_settled` in the kit's `worldkit-docs/campaign-authoring-guide.md` §4.7 are the pattern) | ergonomic; the watcher event does the same job at the cost of boilerplate on every Want |
 
 ### BD- closed as by design
 
@@ -281,13 +281,13 @@ Audited after Step 2b: the standard body line for deferred engine fields is now 
 
 ## Links
 
-Every one of these is a kit document, which a world holds at `meta/conventions/`; the last two
+Every one of these is a kit document, which a world holds at `worldkit-docs/`; the last two
 are the world's own. **This file is not published into worlds** — the paths below say where a
 world holds the document a name refers to, not where this file sits.
 
-- `meta/conventions/conventions.md` — the rules the register's vocabularies feed
-- `meta/conventions/thread-pattern.md` — the graph the Conditions and Effects move
-- `meta/conventions/campaign-authoring-guide.md` — the authoring how-to
-- `meta/conventions/site.md` — what reaches the public site
-- `meta/mechanics-gap-register.md` — which of these requests **this** world's lore is waiting on
+- `worldkit-docs/world-conventions-guide.md` — the rules the register's vocabularies feed
+- `worldkit-docs/thread-pattern.md` — the graph the Conditions and Effects move
+- `worldkit-docs/campaign-authoring-guide.md` — the authoring how-to
+- `worldkit-docs/site-publishing.md` — what reaches the public site
+- `author-docs/mechanics-gap-register.md` — which of these requests **this** world's lore is waiting on
 - `world/flags.md` — the world's declared effect-only flags

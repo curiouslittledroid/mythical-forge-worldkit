@@ -98,7 +98,7 @@ homes:
 
 class TestTags(VaultCase):
     def vocabulary(self):
-        self.write("meta/tag-vocabulary.md", VOCAB)
+        self.write("author-docs/tag-vocabulary.md", VOCAB)
 
     def tag_codes(self):
         issues = lint.Linter(lint.load_notes()).run()
