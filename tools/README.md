@@ -89,7 +89,7 @@ to run rather than guessing.
 | `atlas_tables.py` | Renders `maps/atlas-features.md` from the YAML; `--check` fails if it is stale. |
 | `atlas_diff.py` | Compares the YAML with `HEAD` or a file; reports added, removed, moved and changed features. |
 | `atlas_previews.sh` | Renders the PNG previews (macOS + Chrome). |
-| `make_timeline.py` | Builds the timeline datasets from the eras note `world.config.yaml` names and `meta/timeline-supplement.yaml`: `build/timeline/timeline-open.json` (player) and `timeline-full.json` (author), plus a self-contained HTML viewer per version. `--check` validates, `--list` prints the parsed events. The world supplies its lanes, its author-only lanes and its T0 epoch offset in the supplement. |
+| `make_timeline.py` | Builds the timeline datasets from the eras note `world.config.yaml` names and `meta/timeline-supplement.yaml`: `build/timeline/timeline-open.json` (player) and `timeline-full.json` (author), plus a self-contained HTML viewer per version. `--check` validates, `--list` prints the parsed events. The world supplies its lanes (an id, a label and a colour each), its author-only lanes and its T0 epoch offset in the supplement. |
 | `timeline_viewer.html` | The viewer template `make_timeline.py` embeds each dataset in. |
 | `test_make_timeline.py` | Its tests: the date grammar, the text helpers and the note parsers; in a world, one read-only pass against the vault. |
 | `local/make_atlas.py` | Renders the SVG sheets. **World-owned** (D16): label placement, the frame layout and the map title are world choices, so it lives in `tools/local/` and `sync-tooling.sh` never touches it. |

@@ -97,7 +97,7 @@
   </div>
 </header>
 <main>
-  <div id="chartWrap"><svg id="chart" role="img" aria-label="Timeline of Hollowfall's history"></svg></div>
+  <div id="chartWrap"><svg id="chart" role="img" aria-label="Timeline of __WORLD__'s history"></svg></div>
   <aside id="panel" hidden aria-live="polite"></aside>
 </main>
 <footer>
@@ -117,15 +117,12 @@ const PRESENT = DATA.present.t0;
 const CONCORD = 250;                           // CY epoch: the Parley, T0 + 250 (calendar.md)
 const MINUS = '\u2212';
 
-const LANE_META = {
-  war:     { label: 'Wars & conflicts', color: '#a8411f' },
-  power:   { label: 'Powers & foundings', color: '#59617a' },
-  city:    { label: 'Cities & stones', color: '#a8926f' },
-  magic:   { label: 'Magic & leylines', color: '#151b29' },
-  peoples: { label: 'Peoples', color: '#7a6a4f' },
-  choir:   { label: 'The Choir__AUTHOR_SUFFIX__', color: '#6d5a7a' },
-};
-const LANES = DATA.lanes.filter(l => LANE_META[l]);
+// The lanes come from the world's timeline supplement, in the dataset's `lane_meta`:
+// an id, a label and a colour each. Nothing here is the kit's, and a lane whose
+// metadata is missing still renders (label = id, a neutral grey).
+const LANE_META = DATA.lane_meta || {};
+const laneMeta = (l) => LANE_META[l] || { label: l, color: '#6b6b6b' };
+const LANES = DATA.lanes;
 
 // --- state ----------------------------------------------------------------------------
 const events = DATA.events;
@@ -208,7 +205,7 @@ function render() {
   // defs: per-lane fade gradients for circa edges and onward spans
   parts.push('<defs>');
   for (const lane of LANES) {
-    const c = LANE_META[lane].color;
+    const c = laneMeta(lane).color;
     parts.push(`<linearGradient id="fadeR-${lane}" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="${c}" stop-opacity=".85"/>
       <stop offset="1" stop-color="${c}" stop-opacity="0"/></linearGradient>`);
@@ -249,7 +246,7 @@ function render() {
   // lanes
   for (const lane of LANES) {
     const top = laneTop[lane], h = laneRows[lane] * ROW_H + LANE_PAD * 2;
-    const meta = LANE_META[lane];
+    const meta = laneMeta(lane);
     parts.push(`<rect x="0" y="${top}" width="${W}" height="${h}" fill="rgba(247,242,230,.5)"/>`);
     parts.push(`<line x1="0" y1="${top + h}" x2="${W}" y2="${top + h}" stroke="rgba(168,146,111,.25)"/>`);
     parts.push(`<circle cx="14" cy="${top + h / 2}" r="4.5" fill="${meta.color}"/>`);
@@ -262,7 +259,7 @@ function render() {
       .sort((a, b) => a._s - b._s);
     for (let i = 0; i < laneEvs.length; i++) {
       const e = laneEvs[i];
-      const meta = LANE_META[lane];
+      const meta = laneMeta(lane);
       const y = laneTop[lane] + LANE_PAD + e._row * ROW_H + (ROW_H - MARK_H) / 2;
       const cy = y + MARK_H / 2;
       const xs = x(e._s);

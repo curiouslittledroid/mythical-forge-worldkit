@@ -13,7 +13,8 @@ The authority chain:
     ->  timeline-open.json (player) and timeline-full.json (author)
 
 Dates are parsed from the notes, never restated in the supplement. The supplement carries the
-world's lanes, disclosure overrides, player_text, era bands, its T0 epoch and any extra events.
+world's lanes (each an id, a label and a colour), its disclosure overrides, player_text, era bands,
+its T0 epoch and any extra events.
 Generated files are never hand-edited. Stdlib only; imports the kit's lint/disclosure/yaml_subset.
 
 Date grammar (the forms timeline.md already uses):
@@ -333,7 +334,15 @@ def build(problems: list):
         return {}, {}
     global LANES, AUTHOR_ONLY_LANES, CONCORD_T0
     supp = load_supplement(problems)
-    LANES = [l if isinstance(l, str) else l.get("id") for l in (supp.get("lanes") or [])]
+    LANES, LANE_META = [], {}
+    for lane in supp.get("lanes") or []:
+        if isinstance(lane, str):
+            lane = {"id": lane}
+        lid = lane.get("id")
+        if not lid:
+            continue
+        LANES.append(lid)
+        LANE_META[lid] = {"label": lane.get("label", lid), "color": lane.get("color", "#6b6b6b")}
     AUTHOR_ONLY_LANES = list(supp.get("author_only_lanes") or [])
     conflicts: list = []
 
@@ -482,8 +491,13 @@ def build(problems: list):
             "t0_prefix": (cfg.site.t0_prefix if cfg and cfg.site else "T0"),
             "t0_epoch": (cfg.site.t0_epoch if cfg and cfg.site else ""),
             "present": {"t0": present_t0, "cy": present_cy},
-            "eras": eras, "lanes": LANES}
-    full = dict(meta, events=[record(ev, False) for ev in alive])
+            "eras": eras, "lanes": LANES, "lane_meta": LANE_META}
+    # The author view marks the author-only lanes; the player dataset never names them.
+    full_meta = {k: (dict(v) if k == "lane_meta" else v) for k, v in meta.items()}
+    for lid in AUTHOR_ONLY_LANES:
+        if lid in full_meta["lane_meta"]:
+            full_meta["lane_meta"][lid]["label"] += " (GM)"
+    full = dict(full_meta, events=[record(ev, False) for ev in alive])
     open_events = [record(ev, True) for ev in alive if ev["disclosure"] == "open"]
     # The player lane list carries only lanes with open events: no empty GM lane,
     # no hint of withheld material (decision 7).
@@ -512,8 +526,7 @@ def write_viewer(out: Path, full: dict, opened: dict):
         payload = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
         fragment = (template.replace("__DATA_JSON__", payload)
                             .replace("__MODE__", mode)
-                            .replace("__WORLD__", world)
-                            .replace("__AUTHOR_SUFFIX__", " (GM)" if mode == "full" else ""))
+                            .replace("__WORLD__", world))
         (out / f"timeline-{mode}.html").write_text(
             wrap.format(title=title, fragment=fragment), encoding="utf-8")
         if mode == "open":

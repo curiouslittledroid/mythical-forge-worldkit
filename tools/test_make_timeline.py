@@ -265,6 +265,7 @@ class ViewerOutput(unittest.TestCase):
             self.assertNotIn("__DATA_JSON__", html)
             self.assertNotIn("__MODE__", html)
             self.assertNotIn("__TITLE__", html)
+            self.assertNotIn("__WORLD__", html)
             self.assertIn('"events"', html)
         self.assertIn("vaeloreth-is-taken-quietly", full)
         self.assertNotIn("vaeloreth-is-taken-quietly", opened)
