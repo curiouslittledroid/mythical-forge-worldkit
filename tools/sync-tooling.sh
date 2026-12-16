@@ -47,8 +47,9 @@
 #                     the Astro config, package.json,
 #                     deploy.sh, the infra process, the image-prompt process, the workflow. A
 #                     world's own art, prompt notes, audit, deploy state and hero stay.
-#   .pi/prompts/      the kit's agent prompts (atlas-refresh, new-creature, the image pipeline),
-#                     copied by name from template/.pi/prompts/; a world's own prompts here stay.
+#   .pi/prompts/      the kit's agent prompts (atlas-refresh, new-creature, the image pipeline,
+#                     narrate-playthrough), copied by name from template/.pi/prompts/; a world's
+#                     own prompts here stay.
 #   tools/LICENSE     the kit's licences, MIT and CC BY 4.0 (tools/LICENSE-CONTENT). MIT requires
 #                     its notice to travel with every copy, and a world's tools/ is a copy.
 #
@@ -127,7 +128,7 @@ if [ "$DRY" = 0 ] && [ "$FORCE" = 0 ] && [ -z "${SYNC_REEXEC:-}" ] && [ -e "$WOR
              .pi/prompts/image-iterate.md .pi/prompts/image-prompt.md \
              .pi/prompts/image-run.md .pi/prompts/new-creature.md \
              .pi/prompts/timeline-refresh.md .pi/prompts/plotweb-refresh.md \
-             .pi/prompts/campaign-refresh.md \
+             .pi/prompts/campaign-refresh.md .pi/prompts/narrate-playthrough.md \
              .github/workflows 2>/dev/null \
            | grep -vE ' tools/local/| site/src/(pages|generated|content|data)/' || true)"
   if [ -n "$dirty" ]; then

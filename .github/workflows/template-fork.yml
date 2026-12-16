@@ -105,7 +105,7 @@ jobs:
               worldkit-docs/tooling.md \
               worldkit-docs/site-publishing.md worldkit-docs/tag-vocabulary-guide.md worldkit-docs/testimony-guide.md \
               worldkit-docs/licensing.md \
-              .pi/prompts/new-creature.md \
+              .pi/prompts/new-creature.md .pi/prompts/narrate-playthrough.md \
               tools/lint.py tools/check_config.py tools/verify-world.sh tools/sync-tooling.sh \
               tools/LICENSE tools/LICENSE-CONTENT \
               site/astro.config.mjs site/src/lib/site.ts \

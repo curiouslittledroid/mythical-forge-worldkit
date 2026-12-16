@@ -130,6 +130,23 @@ which is where the three visualisation tools started as well. It is the kit's no
 It records what the simulator models, the **six assumptions** it makes where the engine's own
 specification is silent, what `--coverage` proves, and what it cannot prove at all.
 
+**The narrated playthrough runner is a kit prompt now.** `.pi/prompts/narrate-playthrough.md` — the
+GM prompt that turns the simulator into a table session: the scene, the player's choice, then the
+world's own answer read off the log — lived only in the first world. It is the kit's,
+genericised:
+
+- the campaign, its starting point and the ending to aim at are arguments, not that world's core
+  campaign;
+- it reads the campaign's own notes — the ladder and the agency contract, its act notes, the
+  overlay, the playthrough notes, the quest-gates sidecar, the thread cards and the flag register —
+  rather than naming the first world's files, flags and threads;
+- the ledger of what to track and the endings are the campaign's to name, and the simulator
+  commands use the kit's `worldkit-docs/simulate-world.md` setup rather than a path on one machine.
+
+It ships in `template/.pi/prompts/` like the refresh prompts and is named in the sync's dirty-check
+list (a prompt missing from it is a file a world's uncommitted edit to can be overwritten); a world
+that kept its own copy of the same name receives the kit's at the next sync.
+
 ---
 
 **Two places stopped naming a world's own files.** The visualisation tools came home from a world,

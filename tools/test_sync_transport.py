@@ -359,5 +359,26 @@ class DocsListCase(unittest.TestCase):
                          f"{sorted(named - carried)} that are not documents")
 
 
+class PromptsListCase(unittest.TestCase):
+    """The sync's dirty-check names every kit file it replaces, prompts included; the prompts
+    themselves travel by name from the directory. A prompt the list does not name is a file a
+    world's uncommitted edit to can be silently overwritten. Kit layout only: a world's own
+    `.pi/prompts/` carries prompts the kit neither ships nor lists."""
+
+    def test_every_kit_prompt_is_named_by_the_dirty_check(self):
+        root = Path(__file__).resolve().parent.parent
+        prompts = root / "template/.pi/prompts"
+        if not prompts.is_dir():
+            self.skipTest("not the kit layout: only the kit carries the prompt list to compare")
+
+        script = SYNC.read_text(encoding="utf-8")
+        listed = set(re.findall(r"\.pi/prompts/([a-z0-9-]+)\.md", script))
+        carried = {p.stem for p in prompts.glob("*.md")}
+        self.assertEqual(carried, listed,
+                         "the sync's dirty-check list and the kit's prompts disagree: "
+                         f"the list does not name {sorted(carried - listed)}, and names "
+                         f"{sorted(listed - carried)} that are not prompts")
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
