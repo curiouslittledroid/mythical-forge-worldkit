@@ -358,11 +358,25 @@ for doc in world-conventions-guide site-publishing tag-vocabulary-guide testimon
            timeline plot-web campaign-workbench; do
   [ -f "$TMP/kit/template/worldkit-docs/$doc.md" ] && \
     cpfile "$TMP/kit/template/worldkit-docs/$doc.md" "$WORLD_ROOT/worldkit-docs/$doc.md"
-  if [ "$DRY" = 1 ]; then
-    [ -f "$WORLD_ROOT/meta/$doc.md" ] && echo "would remove $WORLD_ROOT/meta/$doc.md"
-  else
-    rm -f "$WORLD_ROOT/meta/$doc.md"
+done
+# A world that took an older release holds the kit's documents in `meta/`, where the kit used to
+# put them; those copies are stale and go. TWO things keep this from taking a world's own file.
+#
+# The list is HISTORICAL: only the documents that ever lived in `meta/`. A document the kit has
+# added since was never there, and a world's own NOTE may carry the same name -- Hollowfall's
+# `meta/campaign-workbench.md` is its own design record, not the kit's new document.
+#
+# And a file with frontmatter is a NOTE. The kit's documents are prose: no frontmatter, no id.
+# That is the test, and it is the one a reader can make by eye.
+for doc in world-conventions-guide site-publishing tag-vocabulary-guide testimony-guide \
+           thread-pattern campaign-authoring-guide atlas agent-protocol tooling licensing; do
+  stale="$WORLD_ROOT/meta/$doc.md"
+  [ -f "$stale" ] || continue
+  if head -1 "$stale" | grep -q '^---$'; then
+    echo "-> note: meta/$doc.md carries frontmatter, so it is a NOTE, not a stale kit copy; left alone"
+    continue
   fi
+  if [ "$DRY" = 1 ]; then echo "would remove $stale"; else rm -f "$stale"; fi
 done
 [ -f "$TMP/kit/template/worldkit-docs/_index.md" ] && \
   cpfile "$TMP/kit/template/worldkit-docs/_index.md" "$WORLD_ROOT/worldkit-docs/_index.md"

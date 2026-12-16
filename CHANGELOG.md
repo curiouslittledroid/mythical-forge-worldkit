@@ -17,6 +17,15 @@ and the drift check each keep their own -- and this is what it costs. The three 
 `test_sync_transport.py` now reads whichever layout it finds and **asserts the sync's list and the
 documents themselves are the same set**, so the next document cannot go missing quietly.
 
+**Adding them to that list was not enough, and the rest of this is why.** The same loop also removes
+the kit's stale copies from `meta/`, by the same names — so listing `campaign-workbench` there
+deleted `meta/campaign-workbench.md`, which in Hollowfall is the world's **own** Step 18a design
+record, not the kit's new document. Same basename, two documents. The removal list is now
+**historical** — only the documents that ever lived in `meta/` — so a document the kit adds can
+never reach into a world's folder; and a file that carries frontmatter is skipped, because that is
+what distinguishes a note from the kit's prose. Verified on a copy of the world: fourteen documents
+placed, four `meta/` notes untouched, no deletions.
+
 ## 4.0.1 — the theme sync stops deleting a world's own site files
 
 **What the first sync found, before the release was tagged.** A world that had added a page of its
