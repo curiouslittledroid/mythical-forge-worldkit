@@ -100,7 +100,7 @@ to run rather than guessing.
 | `campaign_viewer.html` | The viewer template `make_campaign.py` embeds the dataset in. |
 | `test_make_campaign.py` | Its tests: the blocks, the acts, the ladder and the reachability analysis; in a world, both real campaigns. |
 | `test_flowyaml.py` | Its tests: scalars, flow mappings and blocks; in a world, every engine block in the vault. |
-| `local/make_atlas.py` | Renders the SVG sheets. **World-owned** (D16): label placement, the frame layout and the map title are world choices, so it lives in `tools/local/` and `sync-tooling.sh` never touches it. |
+| `local/` | **The world's own tools**, and the one part of `tools/` the kit never writes: `local/README.md` says what goes here and what it may assume. Everything else there is the world's, committed and never sync-ed. |
 
 The `test_*.py` suites are the **kit's**: fixtures asserting the kit's own code. The kit's `ci.yml`
 runs every one on every commit, and a world's `checks.yml` deliberately runs none — a release cannot

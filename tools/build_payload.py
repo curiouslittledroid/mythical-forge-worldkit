@@ -67,6 +67,7 @@ PLACEMENT = (
     ("template/worldkit-docs/campaign-workbench.md", "worldkit-docs/campaign-workbench.md", "sync"),
     ("template/worldkit-templates/", "worldkit-templates/", "sync"),
     ("template/.pi/prompts/", ".pi/prompts/", "sync"),
+    ("tools/local/README.md", "tools/local/README.md", "sync"),
     ("site-theme/", "site/", "sync"),
     (".github/workflows/", ".github/workflows/", "sync"),
     ("TOOLING_VERSION", "TOOLING_VERSION", "sync"),
@@ -82,7 +83,10 @@ WORKFLOWS = ("checks.yml", "site.yml", "tooling-drift.yml")
 
 # Directories that exist only in the kit, or only after a world has built something. A world's own
 # copy of these is not the kit's to hand out.
-EXCLUDE_TOOLS = {"local", "docs", "__pycache__", ".git"}
+# `local/` is descended into for one file only: the README that tells an author what the folder is
+# for. Every other file there is a world's, and `FORBIDDEN` refuses it below.
+EXCLUDE_TOOLS = {"docs", "__pycache__", ".git"}
+LOCAL_ALLOWED = "tools/local/README.md"
 EXCLUDE_SITE = {"dist", ".astro", "node_modules", "audit", "public"}
 EXCLUDE_SITE_RELATIVE = {"src/content/generated", "src/data/generated", "infra/state.json"}
 
@@ -110,6 +114,7 @@ REQUIRED = (
     "template/worldkit-docs/campaign-workbench.md",
     "template/worldkit-templates/",
     "template/.pi/prompts/",
+    "tools/local/README.md",
     "template/example-world/world.config.yaml",
     "site-theme/package.json",
     "site-theme/src/",
@@ -357,6 +362,8 @@ def check(path: Path, expect_sha: str | None = None) -> str:
         for forbidden in FORBIDDEN:
             full = f"{top}/{forbidden}"
             hits = [name for name in names if name == full or name.startswith(full)]
+            # One file is allowed through: the README that says what a world's `local/` is for.
+            hits = [h for h in hits if h != f"{top}/{LOCAL_ALLOWED}"]
             if hits:
                 raise PayloadError(
                     f"{path.name} carries {forbidden}, which belongs to a world (or to the kit's own "

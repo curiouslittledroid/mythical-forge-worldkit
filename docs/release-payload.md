@@ -37,7 +37,9 @@ untouched, and the archive is interchangeable with a checkout by construction.
 | `TOOLING_VERSION` | the pin | every sync |
 | `template/example-world/` | `example-world/` | only when asked for |
 
-**Not in it, on purpose.** `tools/local/`, the three site pages, `site/public/`, the world's art and
+**Not in it, on purpose.** A world's own `tools/local/` (the one exception is the `local/README.md`
+that says what the folder is for, which travels so an author learns the folder exists), the three
+site pages, `site/public/`, the world's art and
 prompt notes, `site/infra/state.json` — the sync never writes those, so shipping them would hand a
 world files nothing places. And none of the kit's own maintenance: `docs/`, `CHANGELOG.md`,
 `meta/platform-requests/`. `docs/extraction.md` names the world the kit was extracted from, on every

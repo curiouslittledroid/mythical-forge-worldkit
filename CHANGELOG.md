@@ -4,7 +4,21 @@ A world pins the kit by copying its version into `TOOLING_VERSION` and updating 
 `tools/sync-tooling.sh`. **A change a world cannot absorb silently is a major bump and gets a
 migration note here.**
 
-## 4.0.3 — two places the kit still named a world's own files
+## 4.0.3 — `tools/local/` gets its README, and two places stop naming a world's files
+
+**`tools/local/` is documented, and the document travels.** It is the one part of `tools/` a world
+owns -- where an author keeps a renderer for their own maps, a migration script, a check about their
+own facts -- and the sync has always skipped it. What was missing was any statement of that: a new
+world got no folder and no explanation, so the convention lived in the kit's own README where an
+author would never look for it.
+
+`tools/local/README.md` now says what the folder is for, what a script there may assume, and what it
+may not (it is not a second toolkit -- a tool that would help the *next* world belongs in `tools/`).
+It is placed on a sync like the prompts, and it is the **only** file the payload carries from that
+folder: `build_payload.py` refuses any other, so a world's own scripts still never travel. The
+template carries it too, so a fresh fork starts with the folder.
+
+---
 
 The visualisation tools came home from a world, and two spots kept that world's layout.
 

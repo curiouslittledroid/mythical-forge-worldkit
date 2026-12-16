@@ -34,7 +34,7 @@ def make_kit(root: Path, pin: str = "v9.9.9-test") -> Path:
         "tools/lint.py": "# the linter\n",
         "tools/sync-tooling.sh": "#!/bin/sh\necho sync\n",
         "tools/kit_config.py": "# a tool\n",
-        "tools/local/mine.py": "# world-owned: must never travel\n",
+        "tools/local/README.md": "# your own tools\n",
         "tools/docs/old.md": "# retired\n",
         "tools/__pycache__/x.pyc": "not text\n",
         "template/worldkit-docs/_index.md": "# the kit's documents\n",
@@ -137,7 +137,7 @@ class WhatTravelsCase(unittest.TestCase):
                     "template/worldkit-docs/thread-pattern.md", "template/worldkit-docs/campaign-authoring-guide.md",
                     "template/worldkit-docs/timeline.md", "template/worldkit-docs/plot-web.md",
                     "template/worldkit-docs/campaign-workbench.md",
-                    "template/worldkit-templates/topic.md",
+                    "template/worldkit-templates/topic.md", "tools/local/README.md",
                     "template/.pi/prompts/new-creature.md", "template/example-world/world.config.yaml",
                     "site-theme/package.json", "site-theme/src/pages/index.astro",
                     ".github/workflows/tooling-drift.yml", "TOOLING_VERSION", "ARCHIVE.md"):
@@ -152,11 +152,21 @@ class WhatTravelsCase(unittest.TestCase):
     def test_a_worlds_own_paths_never_travel(self):
         # `tools/local/`, the theme's built output and its deploy state are a world's; `site/public/`
         # is the one that looks like the kit's and is not (the sync never writes it).
-        for rel in ("tools/local/mine.py", "tools/__pycache__/x.pyc", "tools/docs/old.md",
+        for rel in ("tools/__pycache__/x.pyc", "tools/docs/old.md",
                     "site-theme/public/favicon.svg", "site-theme/infra/state.json",
                     "site-theme/dist/index.html"):
             with self.subTest(rel=rel):
                 self.assertNotIn(rel, self.names)
+
+    def test_a_worlds_own_file_in_local_is_caught(self):
+        # `tools/local/` is a world's folder. Exactly one file there is the kit's -- the README that
+        # says what the folder is for -- and `FORBIDDEN` lets it through BY NAME. Anything else is a
+        # world's own, so a payload carrying it is refused rather than handed to the next world.
+        (self.root / "tools/local/mine.py").write_text("# a world's own\n", encoding="utf-8")
+        payload = build(self.root)
+        with self.assertRaises(build_payload.PayloadError) as caught:
+            build_payload.check(payload)
+        self.assertIn("tools/local/", str(caught.exception))
 
     def test_only_the_worlds_three_workflows_travel(self):
         self.assertNotIn(".github/workflows/ci.yml", self.names)
@@ -340,9 +350,14 @@ class TheRealKitCase(unittest.TestCase):
     def test_it_carries_none_of_the_kits_own_maintenance(self):
         with tarfile.open(self.payload) as archive:
             names = archive.getnames()
-        for fragment in ("/docs/", "/meta/platform-requests/", "extraction.md", "/tools/local/"):
+        for fragment in ("/docs/", "/meta/platform-requests/", "extraction.md"):
             with self.subTest(fragment=fragment):
                 self.assertFalse([n for n in names if fragment in f"/{n}/"], fragment)
+        # `tools/local/` is a world's folder. The one file the kit places there is the README that
+        # says what it is for; everything else under it is a world's and must not travel.
+        others = [n for n in names if "/tools/local" in f"/{n}"
+                  and not n.endswith(("tools/local", "tools/local/README.md"))]
+        self.assertFalse(others, others)
 
 
 if __name__ == "__main__":

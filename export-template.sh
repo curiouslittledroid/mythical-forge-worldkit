@@ -115,7 +115,7 @@ rsync -a "$TMP/kit/template/" "$OUT/"
 
 # --- 2. The vendored machinery, exactly as a world holds it. -------------------------------------
 # tools/, except the things the kit keeps elsewhere and a world keeps beside/inside tools/.
-rsync -a --exclude 'local/' --exclude 'docs/' \
+rsync -a --exclude 'docs/' \
       --exclude 'LICENSE' --exclude 'LICENSE-CONTENT' \
       --exclude '__pycache__' "$TMP/kit/tools/" "$OUT/tools/"
 for licence in LICENSE LICENSE-CONTENT; do

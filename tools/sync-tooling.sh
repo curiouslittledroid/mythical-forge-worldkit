@@ -321,6 +321,11 @@ cp "$0" "$TMP/running.sh"
 $RS --exclude 'local/' --exclude 'docs/' \
     --exclude 'LICENSE' --exclude 'LICENSE-CONTENT' \
     --exclude '__pycache__' "$TMP/kit/tools/" "$WORLD_ROOT/tools/"
+# `local/` is the world's, so the exclusion above is right -- and one file in it is the kit's: the
+# README that tells an author what the folder is for. Placed by name, like the prompts, because
+# `--exclude local/` would otherwise keep it from ever arriving.
+[ -f "$TMP/kit/tools/local/README.md" ] && \
+  cpfile "$TMP/kit/tools/local/README.md" "$WORLD_ROOT/tools/local/README.md"
 
 # The licences have to travel with the code they cover: MIT requires its notice in every copy, and a
 # world's `tools/` IS a copy. A world that vendors the kit without this is redistributing it without
