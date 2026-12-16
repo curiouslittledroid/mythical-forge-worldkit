@@ -4,6 +4,39 @@ A world pins the kit by copying its version into `TOOLING_VERSION` and updating 
 `tools/sync-tooling.sh`. **A change a world cannot absorb silently is a major bump and gets a
 migration note here.**
 
+## 4.0.2 — the three new documents reach a world
+
+`tools/sync-tooling.sh` copies the kit's documents into `worldkit-docs/` **by name**, from a list in
+the script, and the three documents that arrived with the visualisation tools -- `timeline.md`,
+`plot-web.md`, `campaign-workbench.md` -- were added to the payload and to `worldkit-docs/_index.md`
+without being added there. They shipped in every payload and reached no world: a world that synced
+4.0.1 got eleven documents, an `_index.md` describing fourteen, and three links into nothing.
+
+That list is the same duplication the ROADMAP has carried as K15 -- the sync, `export-template.sh`
+and the drift check each keep their own -- and this is what it costs. The three names are added, and
+`test_sync_transport.py` now reads whichever layout it finds and **asserts the sync's list and the
+documents themselves are the same set**, so the next document cannot go missing quietly.
+
+## 4.0.1 — the theme sync stops deleting a world's own site files
+
+**What the first sync found, before the release was tagged.** A world that had added a page of its
+own under `site/src/pages/` — Hollowfall's `/timeline/` — or that had committed the fragment a kit
+tool generates into `site/src/generated/`, saw those files read as **stale kit files** and scheduled
+for deletion, by a refusal whose advice was to pass `--force` and confirm it. Both are the world's.
+The theme sync now **updates the kit's pages and never deletes one**, so a page a world wrote and
+its `generated/` directory both survive; the dirty check that would have refused the run over them
+was narrowed to the same rule -- and the rail now runs for every world, not only one whose `.git`
+is a directory: a world kept as a worktree was silently skipping it (`-e`, not `-d`, the fix the
+drift check already carries). A world's own prompt in `.pi/prompts/` was the identical defect,
+fixed in the entry below (3.4.2), which is why the release that first carried this also carried the
+prompts-by-name copy.
+
+Where a file really is the kit's and really was retired, the refusal still stands — and it now
+names the likeliest mistake when it is not: an out-of-date `tools/sync-tooling.sh`, which can only
+recognise the layout it shipped with. That is not hypothetical. It is how this defect was found: a
+world's vendored sync, hand-patched against a layout the kit never released, listed three of the
+world's own files as deletions.
+
 ## 4.0.0 — the kit's documents move by owner, and three tools come home
 
 **This is the release that needs a migration note.** `/meta/conventions/` is retired, every one of
@@ -80,24 +113,6 @@ the config ids (`vault.notes.eras`, `vault.notes.calendar`, `vault.notes.flags`,
 `author-docs/`, `campaigns/`, `build/` — and point at those documents for the mechanism. A world
 that had edited its copy of one sees the kit's version arrive; the prompt is the kit's, and a world's
 own prompts (a playthrough runner, an authoring process) are untouched.
-
-**What the first sync found, before the release was tagged.** A world that had added a page of its
-own under `site/src/pages/` — Hollowfall's `/timeline/` — or that had committed the fragment a kit
-tool generates into `site/src/generated/`, saw those files read as **stale kit files** and scheduled
-for deletion, by a refusal whose advice was to pass `--force` and confirm it. Both are the world's.
-The theme sync now **updates the kit's pages and never deletes one**, so a page a world wrote and
-its `generated/` directory both survive; the dirty check that would have refused the run over them
-was narrowed to the same rule -- and the rail now runs for every world, not only one whose `.git`
-is a directory: a world kept as a worktree was silently skipping it (`-e`, not `-d`, the fix the
-drift check already carries). A world's own prompt in `.pi/prompts/` was the identical defect,
-fixed in the entry below (3.4.2), which is why the release that first carried this also carried the
-prompts-by-name copy.
-
-Where a file really is the kit's and really was retired, the refusal still stands — and it now
-names the likeliest mistake when it is not: an out-of-date `tools/sync-tooling.sh`, which can only
-recognise the layout it shipped with. That is not hypothetical. It is how this defect was found: a
-world's vendored sync, hand-patched against a layout the kit never released, listed three of the
-world's own files as deletions.
 
 ---
 

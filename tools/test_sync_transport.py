@@ -16,6 +16,7 @@ import hashlib
 import io
 import os
 import shutil
+import re
 import subprocess
 import sys
 import tarfile
@@ -302,6 +303,32 @@ class TransportCase(unittest.TestCase):
         code, out = self.run_sync("--archive")
         self.assertEqual(2, code, out)
         self.assertIn("--archive needs a file", out)
+
+
+class DocsListCase(unittest.TestCase):
+    """The sync copies the kit's documents BY NAME, from a list in the script. That list and the
+    documents themselves are two places, so they drift -- and they did: the three documents added
+    with the visualisation tools shipped in the payload and reached no world, because the list was
+    not told about them. This is the guard. It reads whichever layout it finds, so it runs in the
+    kit (`template/worldkit-docs/`) and in a world (`worldkit-docs/`) alike."""
+
+    def test_every_kit_document_is_named_by_the_sync(self):
+        root = Path(__file__).resolve().parent.parent
+        docs = next((d for d in (root / "template/worldkit-docs", root / "worldkit-docs")
+                     if d.is_dir()), None)
+        if docs is None:
+            self.skipTest("no worldkit-docs/ in either layout")
+
+        script = SYNC.read_text(encoding="utf-8")
+        listing = re.search(r"for doc in(.*?);\s*do", script, re.S)
+        self.assertIsNotNone(listing, "the sync no longer has a `for doc in ...` list to check")
+        named = set(listing.group(1).replace("\\\n", " ").split())
+
+        carried = {p.stem for p in docs.glob("*.md")} - {"_index"}
+        self.assertEqual(carried, named,
+                         "the sync's document list and the documents themselves disagree: "
+                         f"the sync does not copy {sorted(carried - named)}, and names "
+                         f"{sorted(named - carried)} that are not documents")
 
 
 if __name__ == "__main__":
