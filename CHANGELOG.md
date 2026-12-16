@@ -6,6 +6,20 @@ migration note here.**
 
 ## 4.0.3 — `tools/local/` gets its README, and two places stop naming a world's files
 
+**The simulator is documented too.** `simulate-world.mjs` was the one shipped tool with no
+`worldkit-docs/` document — the how-to existed only inside a world, as `tools/local/simulate-world.md`,
+which is where the three visualisation tools started as well. It is the kit's now, at
+`worldkit-docs/simulate-world.md`, and genericised:
+
+- the default Game Ready Repository comes from `world.game_ready_repo`, not a hardcoded path beside
+  the checkout;
+- the running examples name a campaign as `campaigns/<id>/scenarios/<name>.yaml`, not one world's;
+- the cascade in the log is described — a fact revealed, an event fired, another thread's event in
+  answer — rather than quoted in three of that world's engine ids.
+
+It records what the simulator models, the **six assumptions** it makes where the engine's own
+specification is silent, what `--coverage` proves, and what it cannot prove at all.
+
 **`author-docs/` says what was seeded, and what is the author's to write.** Every document in that
 folder is one the kit supplies so a new world does not start from a blank page, and the only
 explanation of it was the folder's `_index.md` -- a note the world edits, which listed the seeded

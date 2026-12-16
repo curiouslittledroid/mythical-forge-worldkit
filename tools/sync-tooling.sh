@@ -360,7 +360,7 @@ fi
 mkplace "$WORLD_ROOT/worldkit-docs"
 for doc in world-conventions-guide site-publishing tag-vocabulary-guide testimony-guide \
            thread-pattern campaign-authoring-guide atlas agent-protocol tooling licensing \
-           timeline plot-web campaign-workbench; do
+           timeline plot-web campaign-workbench simulate-world; do
   [ -f "$TMP/kit/template/worldkit-docs/$doc.md" ] && \
     cpfile "$TMP/kit/template/worldkit-docs/$doc.md" "$WORLD_ROOT/worldkit-docs/$doc.md"
 done

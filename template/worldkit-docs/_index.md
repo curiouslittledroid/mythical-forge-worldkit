@@ -17,6 +17,7 @@ wikilink. A world's own decisions live in `author-docs/`.
 | `timeline.md` | the timeline: the supplement, the parser, the two datasets and the viewer |
 | `plot-web.md` | the plot web: clusters, couplings, the canvases and the interaction grid |
 | `campaign-workbench.md` | a campaign's dataset, its ladder, and every gap code with its action |
+| `simulate-world.md` | the simulator: what it models, the six assumptions it makes, and what it cannot prove |
 | `agent-protocol.md` | the shared agent protocol, synced into every world's `AGENTS.md` |
 | `tooling.md` | which script to run, and when |
 | `licensing.md` | why MIT and CC BY 4.0, and what a world may not relicence |
