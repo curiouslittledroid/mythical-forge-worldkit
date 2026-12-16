@@ -4,9 +4,87 @@ A world pins the kit by copying its version into `TOOLING_VERSION` and updating 
 `tools/sync-tooling.sh`. **A change a world cannot absorb silently is a major bump and gets a
 migration note here.**
 
-## 3.4.2 — a world's own prompts no longer die in the sync
+## 4.0.0 — the kit's documents move by owner, and three tools come home
 
-`tools/sync-tooling.sh` treated `.pi/prompts/` as wholly the kit's and `rsync --delete`d it, so a
+**This is the release that needs a migration note.** `/meta/conventions/` is retired, every one of
+the kit's world-facing documents has a new path, and a world's own documents now live apart from
+them. The move is not cosmetic: a world cites these documents by name in its own brief, its notes and
+its prompts, and a sync can move the files but cannot rewrite a citation.
+
+The rule the kit has always followed is that a folder says **who owns what**, and the old layout said
+it badly — the kit's rules and a world's registers sat in the same `meta/`. It is now:
+
+| what | where it lives | before |
+|---|---|---|
+| the kit's world-facing documents — the rules, the guides, the protocols | `worldkit-docs/` | `meta/conventions/`, `meta/` |
+| the note templates | `worldkit-templates/` | `meta/templates/` |
+| a world's own documents, and the skeletons the kit seeds for them | `author-docs/` | `meta/`, and wherever the world kept them |
+
+The kit's documents are **prose, not notes**: no frontmatter, no id, never extracted by the
+transformer, never published, and cited by name and section — "the kit's `world-conventions-guide.md`
+§9.6" — never by wikilink. The sync writes `worldkit-docs/` and `worldkit-templates/` by name, and
+**deletes a world's stale copies** of the kit's documents left under `meta/` — and the retired
+`meta/conventions/` and `meta/templates/` with them. A world's own notes in `meta/` are left alone,
+and the tools scan both `meta/` and `author-docs/`, so moving them is a choice, not a requirement.
+
+**What a world must do.**
+
+1. **Run the sync.** It removes the stale copies and places the new folders; nothing is hand-copied.
+2. **Repoint its own citations of a kit document.** `meta/conventions/conventions.md` is now
+   `worldkit-docs/world-conventions-guide.md`, and `meta/conventions/campaign-authoring-guide.md` is
+   `worldkit-docs/campaign-authoring-guide.md`. `atlas.md`, `agent-protocol.md`, `tooling.md`,
+   `thread-pattern.md` and `licensing.md` moved under `worldkit-docs/` keeping their names.
+3. **Watch two renames.** The kit's `testimony.md` is now `testimony-guide.md` and its
+   `tag-vocabulary.md` is now `tag-vocabulary-guide.md`, because the *world's* halves of both already
+   had the plain name and stay the world's, at `author-docs/testimony.md` and
+   `author-docs/tag-vocabulary.md`. The world's own conventions record is
+   `author-docs/world-conventions.md`; the kit's rules are `worldkit-docs/world-conventions-guide.md`.
+   `site.md` and `site-decisions.md` merged into the world's `author-docs/site.md`, and the kit's
+   publishing rules became `worldkit-docs/site-publishing.md`. The kit's campaign authoring guide is
+   `worldkit-docs/campaign-authoring-guide.md`; a world's pointer note for it is gone.
+4. **Run `tools/check_citations.py`.** It has been taught the new paths, and it is what notices a
+   `§N` citation left pointing at a document that moved. `tools/sync-agent-protocol.py --check` does
+   the same for the region of `AGENTS.md` the kit writes.
+
+`tools/lint.py` excludes `worldkit-docs/` and `worldkit-templates/` (they are prose, and demanding
+frontmatter of a rule book was never right), so a world's lint stays about its own notes.
+
+---
+
+**Three visualisation tools come home, with a document for each.** Each reads the codex and writes
+what is made from it; each was proved in a world before it moved, and each ships at `tools/` — never
+`tools/local/`, which stays the world's:
+
+| tool | what it builds |
+|---|---|
+| `tools/make_timeline.py` | the world's history on one chart: the eras note → a **player** dataset and an **author** dataset, a self-contained viewer for each, and the site fragment |
+| `tools/make_plotweb.py` | every thread as a node and every coupling as an edge: the dataset, the viewer, the Obsidian canvases, and the generated interaction grid |
+| `tools/make_campaign.py` | a campaign's dataset and its **ladder**, and the gaps — which are the product |
+
+**Nothing a world supplies is invented in the tool.** The timeline's lanes and its era bands are a
+world's, in `author-docs/timeline-supplement.yaml`; the plot web's clusters are a world's, in
+`author-docs/plotweb-clusters.yaml`. The kit ships a **skeleton** for each and the tools **warn** —
+never fail — when a part is missing or thin, because a half-filled supplement is the normal state of
+a world that has just taken this release. `world.config.yaml` gains **`vault.plot_web`**, the
+plot-web folder, a world-declared directory like `vault.scenarios`.
+
+**Each tool has its own document**, in the shape of `worldkit-docs/atlas.md`: what it is for, what is
+authored and what is generated, how to configure it, its commands, where the outputs go, how to view
+the results, and what a world supplies — `worldkit-docs/timeline.md`, `plot-web.md` and
+`campaign-workbench.md`. The last two list every `PW` and `CW` code with the action that closes it,
+so a gap report is read as a work queue.
+
+**The three refresh prompts are now world-agnostic.** `timeline-refresh`, `plotweb-refresh` and
+`campaign-refresh` are copied into every world by name, so they name only what the conventions fix —
+the config ids (`vault.notes.eras`, `vault.notes.calendar`, `vault.notes.flags`, `vault.plot_web`),
+`author-docs/`, `campaigns/`, `build/` — and point at those documents for the mechanism. A world
+that had edited its copy of one sees the kit's version arrive; the prompt is the kit's, and a world's
+own prompts (a playthrough runner, an authoring process) are untouched.
+
+---
+
+**The sync no longer deletes a world's own prompts.** `tools/sync-tooling.sh` treated `.pi/prompts/`
+as wholly the kit's and `rsync --delete`d it, so a
 world that kept its own prompts there — a playthrough runner, a timeline refresh, an authoring
 process — found them gone at the next sync. The sync now copies the kit's prompts **by name** and
 leaves the rest of the directory alone, exactly as it already did for the two image-prompt files and
