@@ -81,6 +81,22 @@ the config ids (`vault.notes.eras`, `vault.notes.calendar`, `vault.notes.flags`,
 that had edited its copy of one sees the kit's version arrive; the prompt is the kit's, and a world's
 own prompts (a playthrough runner, an authoring process) are untouched.
 
+**What the first sync found, before the release was tagged.** A world that had added a page of its
+own under `site/src/pages/` — Hollowfall's `/timeline/` — or that had committed the fragment a kit
+tool generates into `site/src/generated/`, saw those files read as **stale kit files** and scheduled
+for deletion, by a refusal whose advice was to pass `--force` and confirm it. Both are the world's.
+The theme sync now **updates the kit's pages and never deletes one**, so a page a world wrote and
+its `generated/` directory both survive; the dirty check that would have refused the run over them
+was narrowed to the same rule. A world's own prompt in `.pi/prompts/` was the identical defect,
+fixed in the entry below (3.4.2), which is why the release that first carried this also carried the
+prompts-by-name copy.
+
+Where a file really is the kit's and really was retired, the refusal still stands — and it now
+names the likeliest mistake when it is not: an out-of-date `tools/sync-tooling.sh`, which can only
+recognise the layout it shipped with. That is not hypothetical. It is how this defect was found: a
+world's vendored sync, hand-patched against a layout the kit never released, listed three of the
+world's own files as deletions.
+
 ---
 
 **The sync no longer deletes a world's own prompts.** `tools/sync-tooling.sh` treated `.pi/prompts/`

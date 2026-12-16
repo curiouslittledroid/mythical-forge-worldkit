@@ -52,6 +52,9 @@ class TransportCase(unittest.TestCase):
             "template/worldkit-templates/npc.md": "# npc\n",
             "template/.pi/prompts/new-creature.md": "# kit prompt\n",
             "site/src/lib/site.ts": "// theme\n",
+            "site-theme/src/pages/index.astro": "kit landing\n",
+            "site-theme/src/pages/changelog.astro": "kit changelog\n",
+            "site-theme/src/pages/codex/deep.astro": "kit deep\n",
         }.items():
             path = self.kit / rel
             path.parent.mkdir(parents=True, exist_ok=True)
@@ -186,6 +189,34 @@ class TransportCase(unittest.TestCase):
                          (self.world / ".pi/prompts/new-creature.md").read_text(encoding="utf-8"))
         self.assertEqual("# world prompt\n",
                          (self.world / ".pi/prompts/world-own.md").read_text(encoding="utf-8"))
+
+    def test_the_kits_pages_update_and_a_worlds_own_page_and_generated_dir_survive(self):
+        # A world adds pages of its own -- a timeline, a playthrough runner, a house-rules page --
+        # and commits the fragment a kit tool generates into site/src/generated/. The sync must
+        # update the kit's own pages (nested ones included), delete none of them, and leave the
+        # world's alone. `--delete` here was the defect: it removed a world's file, and the refusal
+        # rail then advised `--force`, which would have deleted it on purpose.
+        world_pages = self.world / "site/src/pages"
+        (world_pages / "codex").mkdir(parents=True)
+        (world_pages / "index.astro").write_text("world landing\n", encoding="utf-8")
+        (world_pages / "timeline.astro").write_text("world timeline\n", encoding="utf-8")
+        (world_pages / "codex/deep.astro").write_text("stale\n", encoding="utf-8")
+        (self.world / "site/src/generated").mkdir(parents=True)
+        (self.world / "site/src/generated/fragment.html").write_text("fragment\n", encoding="utf-8")
+
+        code, out = self.run_sync("v9.9.9", repo=str(self.kit))
+        self.assertEqual(0, code, out)
+        # the kit's pages arrive, a nested one included, and an out-of-date copy is replaced
+        self.assertEqual("kit changelog\n",
+                         (world_pages / "changelog.astro").read_text(encoding="utf-8"))
+        self.assertEqual("kit deep\n", (world_pages / "codex/deep.astro").read_text(encoding="utf-8"))
+        # the world's own page, its own copy of a neutral page, and its generated dir are untouched
+        self.assertEqual("world timeline\n",
+                         (world_pages / "timeline.astro").read_text(encoding="utf-8"))
+        self.assertEqual("world landing\n",
+                         (world_pages / "index.astro").read_text(encoding="utf-8"))
+        self.assertEqual("fragment\n",
+                         (self.world / "site/src/generated/fragment.html").read_text(encoding="utf-8"))
 
     # --- the refusals -------------------------------------------------------------------------
 

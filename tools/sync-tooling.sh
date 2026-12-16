@@ -98,6 +98,12 @@ if [ -n "$ARCHIVE" ] && [ -n "$URL" ]; then echo "sync-tooling: --archive and --
 # A dry run itemises, so a deletion is visible as `*deleting `; a real run stays quiet.
 RS="rsync -a --delete"
 [ "$DRY" = 1 ] && RS="rsync -a --delete -i -n"
+# A copy that updates but never deletes, for a directory the kit owns only IN PART. `--delete`
+# there removes a world's own file, and the refusal rail then reads it as a stale kit file and
+# tells the world to pass `--force` -- which is how a world learns to pass `--force` the one time
+# it costs it a file it wrote.
+RSKEEP="rsync -a"
+[ "$DRY" = 1 ] && RSKEEP="rsync -a -i -n"
 # ...and a dry run writes nothing, which includes the directories the placement below needs. rsync
 # in dry-run mode is happy to report into a directory that does not exist yet; only the `mkdir` had
 # to learn the difference.
@@ -120,7 +126,7 @@ if [ "$DRY" = 0 ] && [ "$FORCE" = 0 ] && [ -z "${SYNC_REEXEC:-}" ] && [ -d "$WOR
              .pi/prompts/timeline-refresh.md .pi/prompts/plotweb-refresh.md \
              .pi/prompts/campaign-refresh.md \
              .github/workflows 2>/dev/null \
-           | grep -vE ' tools/local/| site/src/pages/(index|about|follow)\.astro$' || true)"
+           | grep -vE ' tools/local/| site/src/(pages|generated|content|data)/' || true)"
   if [ -n "$dirty" ]; then
     echo "sync-tooling: refusing to run: uncommitted changes in files this sync would replace." >&2
     printf '%s\n' "$dirty" | sed 's/^/  /' >&2
@@ -151,6 +157,10 @@ if [ "$DRY" = 0 ] && [ "$FORCE" = 0 ] && [ -z "${SYNC_REEXEC:-}" ]; then
     echo "  so a world's file has ended up where only the kit's belong. Move it to tools/local/ (if it" >&2
     echo "  is a script), to the world's own folder (if it is a template's example), or run again with" >&2
     echo "  --force to let the sync remove it." >&2
+    echo >&2
+    echo "  If the file is the world's OWN, an out-of-date sync may be the mistake: take the kit's" >&2
+    echo "  tools/sync-tooling.sh for the tag you are moving to, then run that one. A world's own page," >&2
+    echo "  a committed generated fragment and a world's own prompt have all been deleted by an old rail." >&2
     exit 2
   fi
 fi
@@ -373,11 +383,19 @@ if [ -d "$TMP/kit/site-theme" ] && [ -d "$WORLD_ROOT/site" ]; then
   # has them and the kit never does. Excluding only `data/generated` is not enough -- rsync still
   # finds `data/` and `content/` in the world and not in the kit, deletes them, and (once the rails
   # existed) refuses every published world. A false alarm is worse than no rail: it teaches a world
-  # to pass --force, and then the real one is missed.
+  # to pass --force, and then the real one is missed. `generated/` is the same case one level up:
+  # the timeline tool writes the player fragment to `site/src/generated/`, and a world commits it.
   $RS \
-        --exclude 'content' --exclude 'data' \
-        --exclude 'pages/index.astro' --exclude 'pages/about.astro' --exclude 'pages/follow.astro' \
+        --exclude 'content' --exclude 'data' --exclude 'generated' \
+        --exclude 'pages' \
         "$TMP/kit/site-theme/src/" "$WORLD_ROOT/site/src/"
+  # The pages: the kit's, UPDATED BUT NEVER DELETED, and a world's own kept beside them. Three are
+  # the world's copy rather than theme chrome -- the landing page, About and Follow, which the kit
+  # ships a neutral version of so a new world has a working site -- and a world also adds pages of
+  # its own (a timeline page, a playthrough runner, a house-rules page). `--delete` here removed
+  # them, and the rail then advised `--force`, which would have deleted them on purpose.
+  $RSKEEP --exclude 'index.astro' --exclude 'about.astro' --exclude 'follow.astro' \
+        "$TMP/kit/site-theme/src/pages/" "$WORLD_ROOT/site/src/pages/"
   for f in astro.config.mjs package.json package-lock.json deploy.sh README.md LICENSES.md; do
     [ -f "$TMP/kit/site-theme/$f" ] && cpfile "$TMP/kit/site-theme/$f" "$WORLD_ROOT/site/$f"
   done
