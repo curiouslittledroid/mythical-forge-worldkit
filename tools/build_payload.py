@@ -20,7 +20,9 @@ what lets a release be rebuilt and compared, and what makes the digest a thing w
 **What is NOT in it, on purpose.** A world owns `tools/local/`, the three site pages, its art, its
 `site/public/`, its deploy state and its own lore; the sync never writes those, so the payload does
 not carry them. Neither does it carry the kit's maintenance material (`docs/`, `CHANGELOG.md`,
-`meta/platform-requests/`): those are the kit's own and a world receives none of it.
+`meta/platform-requests/`), nor the kit's own **test suites** (`tools/test_*.py`, `testkit.py`):
+those assert the kit's code against fixture vaults a world does not have, and a world's proof is
+`verify-world.sh`.
 
 Exit codes: 0 fine, 2 a defect (a payload that would sync a world to the wrong version, a missing
 member, a path that must never travel).
@@ -36,6 +38,7 @@ import shutil
 import sys
 import tarfile
 import tempfile
+from fnmatch import fnmatch
 from pathlib import Path
 
 # 1980-01-01T00:00:00Z -- the epoch both gzip and the ustar format can represent, and a constant,
@@ -89,6 +92,10 @@ WORKFLOWS = ("checks.yml", "site.yml", "tooling-drift.yml")
 # `local/` is descended into for one file only: the README that tells an author what the folder is
 # for. Every other file there is a world's, and `FORBIDDEN` refuses it below.
 EXCLUDE_TOOLS = {"docs", "__pycache__", ".git"}
+# The kit's own test suites (`tools/test_*.py`) and their fixture helper (`testkit.py`) are the kit
+# developers' tools: they assert the kit's own code against fixture vaults, and a world has neither
+# the fixtures nor a reason to run them. They stay in the kit; a world's proof is `verify-world.sh`.
+TOOL_TEST_GLOBS = ("test_*.py", "testkit.py")
 LOCAL_ALLOWED = "tools/local/README.md"
 EXCLUDE_SITE = {"dist", ".astro", "node_modules", "audit", "public"}
 EXCLUDE_SITE_RELATIVE = {"src/content/generated", "src/data/generated", "infra/state.json"}
@@ -135,6 +142,8 @@ REQUIRED = (
 # places and invite someone to extract the payload over a tree (see ARCHIVE.md).
 FORBIDDEN = (
     "docs/",
+    "tools/test_",
+    "tools/testkit.py",
     "meta/platform-requests/",
     "tools/local/",
     "site-theme/public/",
@@ -199,7 +208,8 @@ class PayloadError(Exception):
 
 # --- staging ------------------------------------------------------------------------------------
 
-def _copy(source: Path, dest: Path, excluded: set[str], excluded_relative: tuple[str, ...] = ()):
+def _copy(source: Path, dest: Path, excluded: set[str], excluded_relative: tuple[str, ...] = (),
+          excluded_globs: tuple[str, ...] = ()):
     """Copy a directory tree, refusing the paths a world owns instead of carrying them."""
     dest.mkdir(parents=True, exist_ok=True)
     for base, dirs, files in os.walk(source):
@@ -209,6 +219,8 @@ def _copy(source: Path, dest: Path, excluded: set[str], excluded_relative: tuple
         for name in sorted(files):
             rel = rel_base / name
             if rel.as_posix() in excluded_relative or name in {"__pycache__", ".DS_Store"}:
+                continue
+            if excluded_globs and any(fnmatch(name, g) for g in excluded_globs):
                 continue
             if name.endswith((".pyc", ".pyo")):
                 continue
@@ -229,7 +241,8 @@ def stage(root: Path, tag: str, dest: Path) -> None:
             "a payload whose two halves disagree makes every world that takes it lie about itself."
         )
 
-    _copy(root / "tools", dest / "tools", EXCLUDE_TOOLS, {"LICENSE", "LICENSE-CONTENT"})
+    _copy(root / "tools", dest / "tools", EXCLUDE_TOOLS, {"LICENSE", "LICENSE-CONTENT"},
+          TOOL_TEST_GLOBS)
     for licence in LICENCES:
         if not (root / licence).is_file():
             raise PayloadError(f"{root} has no {licence}: a copy of the tools may not travel without it")

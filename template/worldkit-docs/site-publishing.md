@@ -214,7 +214,6 @@ site/                       Astro project; only this folder is published
   audit/latest.json         the committed publish record
   audit/history.json        slug history and per-page dates
 tools/site_export.py        the deterministic exporter
-tools/test_site_export.py   its tests
 ```
 
 `npm run dev` and `npm run build` both run the exporter first, so the generated collection is never

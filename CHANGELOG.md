@@ -4,7 +4,21 @@ A world pins the kit by copying its version into `TOOLING_VERSION` and updating 
 `tools/sync-tooling.sh`. **A change a world cannot absorb silently is a major bump and gets a
 migration note here.**
 
-## 4.0.3 — the atlas renderer comes home, the tools reference moves to `worldkit-docs/`, and two places stop naming a world's files
+## 4.0.3 — the atlas renderer comes home, the tools reference moves to `worldkit-docs/`, the kit's tests stop shipping, and two places stop naming a world's files
+
+**The kit's test suites no longer ship to a world.** `tools/test_*.py` and `testkit.py` assert the
+kit's own code against fixture vaults — vaults a world does not have — and ran in the kit's CI,
+never in a world's. They are the kit developers' tools, and they stay in the kit.
+
+- `build_payload.py` leaves them out of the payload (`TOOL_TEST_GLOBS`, and `FORBIDDEN` refuses them
+  in a `--check`); `sync-tooling.sh` excludes them from the `tools/` rsync and removes a world's old
+  copies on the next sync, the way the stale `meta/` documents went; `export-template.sh` leaves
+  them out of the template; `tooling-drift.yml` ignores them in the comparison.
+- the world-facing documents stop saying they ship: `worldkit-docs/tooling.md`,
+  `world-conventions-guide.md` §16 and §7.5, `site-publishing.md`, and the `checks.yml` comment.
+- a vendored test suite was never a world's proof anyway: that is `tools/verify-world.sh`.
+
+---
 
 **The script reference is a kit document now.** `tools/README.md` was a README inside `tools/`,
 where the kit's documents do not live and a world's readers do not look. It is

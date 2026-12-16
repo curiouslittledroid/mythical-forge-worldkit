@@ -74,13 +74,12 @@ Three tools have a `--strict`: `lint` and `voice_stale` turn warnings into failu
 and neither should a commit: a warning like `REPLACE left in prose` is a to-do, not a defect. Reach
 for `--strict` when you want the warnings worked through, not when you want the gate.
 
-The test suites (`tools/test_*.py`) are the kit's tests: fixtures asserting the kit's own code, and
-the kit runs every one in its own CI on every commit. **Nothing runs them here**, on purpose. A
-release cannot be tagged with one failing, the checks above cover what a suite could have told you
-about your world, and a red run you cannot fix teaches you to ignore the tab. They ship because
-`tools/` is copied whole, and they are worth running by hand when a *tool* misbehaves rather than a
-note — `python3 tools/test_lint.py`, `python3 tools/test_check_config.py`, and so on. A vendored
-copy that has drifted from its pin is not a suite's question: `tools/sync-tooling.sh --dry-run`
+The test suites are the kit's own: fixtures asserting the kit's code, run in the kit's CI on every
+commit. **They do not ship to a world** and nothing runs them here. A release cannot be tagged with
+one failing, and the checks above cover what a suite could have told you about your world; a red run
+you could not fix would only teach you to ignore the tab. If a *tool* misbehaves, that is a kit
+defect — the kit's repository is where its suites and the fixtures they need live. A vendored copy
+that has drifted from its pin is not a suite's question either: `tools/sync-tooling.sh --dry-run`
 shows every file that differs, and `tooling-drift.yml` compares them with the tag every Monday.
 
 ## Before you publish the site

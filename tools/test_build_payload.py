@@ -32,6 +32,8 @@ def make_kit(root: Path, pin: str = "v9.9.9-test") -> Path:
         "LICENSE": "MIT\n",
         "LICENSE-CONTENT": "CC BY 4.0\n",
         "tools/lint.py": "# the linter\n",
+        "tools/test_lint.py": "# the linter's tests: the kit developers' only\n",
+        "tools/testkit.py": "# the fixture helper\n",
         "tools/sync-tooling.sh": "#!/bin/sh\necho sync\n",
         "tools/kit_config.py": "# a tool\n",
         "tools/make_atlas.py": "# the atlas renderer\n",
@@ -156,6 +158,10 @@ class WhatTravelsCase(unittest.TestCase):
             with self.subTest(rel=rel):
                 self.assertNotIn(rel, self.names)
 
+    def test_the_real_kit_carries_no_test_suite(self):
+        self.assertFalse([n for n in self.names
+                          if n.startswith("tools/test_") or n == "tools/testkit.py"])
+
     def test_a_worlds_own_paths_never_travel(self):
         # `tools/local/`, the theme's built output and its deploy state are a world's; `site/public/`
         # is the one that looks like the kit's and is not (the sync never writes it).
@@ -164,6 +170,13 @@ class WhatTravelsCase(unittest.TestCase):
                     "site-theme/dist/index.html"):
             with self.subTest(rel=rel):
                 self.assertNotIn(rel, self.names)
+
+    def test_the_kits_own_test_suites_never_travel(self):
+        # `tools/test_*.py` and `testkit.py` assert the kit's code against fixture vaults a world
+        # does not have. They stay in the kit; a world's proof is `verify-world.sh`.
+        with tarfile.open(self.payload) as archive:
+            self.assertFalse([n for n in archive.getnames()
+                              if "/tools/test_" in n or n.endswith("/tools/testkit.py")])
 
     def test_a_worlds_own_file_in_local_is_caught(self):
         # `tools/local/` is a world's folder. Exactly one file there is the kit's -- the README that
@@ -344,6 +357,8 @@ class TheRealKitCase(unittest.TestCase):
                     continue
                 source = REAL_ROOT / rel
                 if not source.is_file() or rel.startswith(("tools/local/", "tools/docs/")):
+                    continue
+                if source.name.startswith("test_") or source.name == "testkit.py":
                     continue
                 with self.subTest(rel=rel):
                     self.assertEqual(archive.extractfile(name).read(), source.read_bytes())

@@ -51,6 +51,8 @@ class TransportCase(unittest.TestCase):
             "LICENSE-CONTENT": "CC BY 4.0\n",
             "template/worldkit-docs/world-conventions-guide.md": "# Conventions\n",
             "template/worldkit-docs/tools.md": "# The tools\n",
+            "tools/test_lint.py": "# the kit's own tests\n",
+            "tools/testkit.py": "# the fixture helper\n",
             "template/worldkit-templates/npc.md": "# npc\n",
             "template/.pi/prompts/new-creature.md": "# kit prompt\n",
             "site/src/lib/site.ts": "// theme\n",
@@ -231,6 +233,19 @@ class TransportCase(unittest.TestCase):
         self.assertFalse((self.world / "tools/README.md").exists())
         self.assertEqual("# The tools\n",
                          (self.world / "worldkit-docs/tools.md").read_text(encoding="utf-8"))
+
+    def test_the_kits_test_suites_do_not_travel_and_a_worlds_old_ones_are_retired(self):
+        # `tools/test_*.py` and `testkit.py` assert the kit's code against fixture vaults a world
+        # does not have, and do not ship. A world that took an earlier release holds copies: the
+        # sync removes them (excluded from the rsync first, so the deletion preview cannot read
+        # them as a world's own files in a directory the kit owns).
+        (self.world / "tools/test_lint.py").write_text("# old kit test\n", encoding="utf-8")
+        (self.world / "tools/testkit.py").write_text("# old fixture helper\n", encoding="utf-8")
+        code, out = self.run_sync("v9.9.9", repo=str(self.kit))
+        self.assertEqual(0, code, out)
+        self.assertFalse((self.world / "tools/test_lint.py").exists())
+        self.assertFalse((self.world / "tools/testkit.py").exists())
+        self.assertEqual([], sorted(p.name for p in (self.world / "tools").glob("test_*.py")))
 
     # --- the refusals -------------------------------------------------------------------------
 

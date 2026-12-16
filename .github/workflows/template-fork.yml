@@ -125,6 +125,11 @@ jobs:
             echo "::error::the export still carries tools/docs/ (retired: the kit's documents are worldkit-docs/)"
             missing=1
           fi
+          # The kit's own test suites are its developers' tools and must not travel to a fork.
+          if compgen -G "/tmp/template/tools/test_*.py" >/dev/null || [ -e /tmp/template/tools/testkit.py ]; then
+            echo "::error::the export carries the kit's test suites (they are the kit developers' only)"
+            missing=1
+          fi
           [ "$missing" -eq 0 ] && echo "the export is complete, and carries nothing it should not"
           exit "$missing"
 

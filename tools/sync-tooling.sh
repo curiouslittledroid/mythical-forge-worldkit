@@ -319,8 +319,16 @@ cp "$0" "$TMP/running.sh"
 # so the end state is always right and nobody notices, until a run stops in between (a refusal is a
 # stop) and leaves a world with no rules, or no licence. `docs/` cost the release before this one.
 $RS --exclude 'local/' --exclude 'docs/' --exclude 'README.md' \
+    --exclude 'test_*.py' --exclude 'testkit.py' \
     --exclude 'LICENSE' --exclude 'LICENSE-CONTENT' \
     --exclude '__pycache__' "$TMP/kit/tools/" "$WORLD_ROOT/tools/"
+# The kit's own test suites (`tools/test_*.py`, `testkit.py`) are the kit developers' tools and
+# do not travel. Excluded from the rsync above so the deletion preview does not read them as a
+# world's own files, and a world's old copies are removed here like the stale `meta/` documents.
+for f in "$WORLD_ROOT/tools"/test_*.py "$WORLD_ROOT/tools/testkit.py"; do
+  [ -f "$f" ] || continue
+  if [ "$DRY" = 1 ]; then echo "would remove $f"; else rm -f "$f"; fi
+done
 # `tools/README.md` was the tool reference before it became `worldkit-docs/tools.md`; a world's old
 # copy is stale and goes. (Excluded from the rsync above so the deletion preview does not read it as
 # a world's own file in a directory the kit owns, and removed here like the stale `meta/` documents.)

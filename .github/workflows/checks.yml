@@ -70,14 +70,12 @@ jobs:
             echo "::warning::Locally, 'npm install && tools/verify-world.sh' runs the same checks."
           fi
 
-      # The suites are deliberately NOT run here: `tools/test_*.py`. They are the kit's tests -- fixtures asserting the kit's own
-      # code -- and a release cannot be tagged with one failing, because the kit's ci.yml runs all of
-      # them on every commit. Running them in a world added no check the steps below do not make: the
-      # three that read a real vault were `lint.py`, `disclosure.py --check` and `check_config.py` in
-      # other clothes. What it did add was a red run an author could do nothing about, which is the
-      # failure mode this kit keeps naming. They still ship, and `worldkit-docs/tooling.md` says
-      # when to run one by hand; and a vendored copy's integrity is `tooling-drift.yml`'s question,
-      # answered by comparing files with the pinned tag rather than by executing them.
+      # The kit's own test suites do not ship to a world, and nothing runs them here: they are
+      # fixtures asserting the kit's code, a release cannot be tagged with one failing (the kit's
+      # ci.yml runs every one on every commit), and they would add no check the steps below do not
+      # make -- the three that read a real vault were `lint.py`, `disclosure.py --check` and
+      # `check_config.py` in other clothes. A vendored copy's integrity is `tooling-drift.yml`'s
+      # question, answered by comparing files with the pinned tag rather than by executing them.
 
       # Before the notes, the file every tool reads first. A wrong id, a block that does not parse
       # or a site section that claims a kind twice makes the checks below quieter rather than

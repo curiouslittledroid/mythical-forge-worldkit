@@ -28,7 +28,7 @@ untouched, and the archive is interchangeable with a checkout by construction.
 
 | in the payload | a world holds it at | written by |
 |---|---|---|
-| `tools/` (minus `local/`, `docs/`) | `tools/` | every sync |
+| `tools/` (minus `local/`, `docs/`, the kit's own test suites) | `tools/` | every sync |
 | the kit's documents in `template/worldkit-docs/` (by name) | `worldkit-docs/` | every sync |
 | `template/worldkit-templates/` | `worldkit-templates/` | every sync |
 | `template/author-docs/README.md` | `author-docs/README.md` (a world's documents are never placed — only this) | every sync |
@@ -42,7 +42,9 @@ untouched, and the archive is interchangeable with a checkout by construction.
 that says what the folder is for, which travels so an author learns the folder exists), the three
 site pages, `site/public/`, the world's art and
 prompt notes, `site/infra/state.json` — the sync never writes those, so shipping them would hand a
-world files nothing places. And none of the kit's own maintenance: `docs/`, `CHANGELOG.md`,
+world files nothing places. Nor the kit's own **test suites** (`tools/test_*.py`, `testkit.py`):
+they assert the kit's code against fixture vaults a world does not have, and a world's proof is
+`verify-world.sh`. And none of the kit's own maintenance: `docs/`, `CHANGELOG.md`,
 `meta/platform-requests/`. `docs/extraction.md` names the world the kit was extracted from, on every
 line; it must not arrive in a world's download even to be discarded.
 

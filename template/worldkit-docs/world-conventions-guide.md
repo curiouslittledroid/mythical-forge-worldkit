@@ -281,8 +281,8 @@ remembering what the player told it.
 ### 7.5 Lore chunks and prose audience
 
 Every classified lore section becomes **Lore chunks** — the retrievable, audience-scoped form of the
-prose that NPC agents and the narrator read. `tools/lore_export.py` implements these rules and
-`tools/test_lore_export.py` tests them.
+prose that NPC agents and the narrator read. `tools/lore_export.py` implements these
+rules.
 
 - **One chunk per paragraph.** A paragraph over **300 words** splits at sentence boundaries. Nothing
   is truncated, nothing is rejected, and no chunk is smaller than a sentence. A `**Summary:**` line is
@@ -648,7 +648,6 @@ python3 tools/lint.py              # lint the whole vault
 python3 tools/lint.py world/gods   # report on one folder (links still resolve vault-wide)
 python3 tools/lint.py --strict     # warnings fail too
 python3 tools/lint.py --json       # machine-readable
-python3 tools/test_lint.py         # the linter's own tests
 python3 tools/disclosure.py --check   # every lore section is classified (section 7); exit 1 if not
 python3 tools/check_config.py      # world.config.yaml and its blocks agree with the vault
 ```

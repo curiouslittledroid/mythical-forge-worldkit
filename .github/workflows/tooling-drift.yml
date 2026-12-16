@@ -117,7 +117,7 @@ jobs:
               status=1
               return
             fi
-            if ! diff -r --exclude=local --exclude=__pycache__ ${4:-} -q "$2" "$3" > /tmp/diff.txt 2>&1; then
+            if ! diff -r --exclude=local --exclude=__pycache__ --exclude='test_*.py' --exclude=testkit.py ${4:-} -q "$2" "$3" > /tmp/diff.txt 2>&1; then
               echo "::error::$1 differs from the worldkit at $pinned -- a vendored file has been edited by hand"
               sed 's/^/  /' /tmp/diff.txt | head -20
               echo "  A hand-edit here is reverted by the next sync. Put world-specific work in tools/local/"
@@ -126,7 +126,7 @@ jobs:
             fi
           }
           # The exclusions mirror the sync's own rule: what the kit keeps at its ROOT and a world
-          # keeps INSIDE tools/ (the documents, and the licences). This is the fourth time that
+          # keeps INSIDE tools/ (the documents, the licences, the test suites that do not travel). This is the fourth time that
           # asymmetry has bitten -- the drift check, the sync's tools/ rsync, the sync again for the
           # licences -- so the two lists have to be read together. A better shape would compare a
           # world's tools/ against the kit's tools/ PLUS the files the sync copies beside them; see
