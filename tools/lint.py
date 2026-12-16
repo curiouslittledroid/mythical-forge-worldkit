@@ -383,10 +383,14 @@ class Linter:
                 self.add("ERROR", n, 1, "ID004", f"duplicate id '{nid}' (also {seen[nid].rel})")
             else:
                 seen[nid] = n
-        # filenames unique vault-wide (except _index.md and examples)
+        # filenames unique vault-wide (except _index.md, a process document, and the examples).
+        # The rule is about wikilinks resolving by basename, and a process document is never
+        # wikilinked -- it is read, not referenced. Where a link IS ambiguous, `LK004` says so at
+        # the link, which is a check with a reader attached to it rather than a prophylactic on a
+        # filename (a world's `README.md` and the kit's `author-docs/README.md` are not one thing).
         by_name: dict[str, list[Note]] = defaultdict(list)
         for n in self.notes:
-            if not n.is_index:
+            if not n.is_index and not n.is_doc:
                 by_name[n.path.name].append(n)
         for name, group in by_name.items():
             if len(group) > 1:

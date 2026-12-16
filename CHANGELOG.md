@@ -23,6 +23,12 @@ never overwrites anything here, and nothing here is extracted or published.
 It reaches a world the same way the `local/` README does: placed **by name** on a sync, because the
 folder itself is the world's and is never touched. A fresh fork gets it from the template.
 
+One rule had to move for it. `FN002` requires every filename in the vault to be unique, so that a
+wikilink resolves by basename — and a world's `README.md` and this one are both `README.md`. A
+process document is never wikilinked, though: it is read, not referenced. `FN002` now skips one, and
+where a link *is* ambiguous `LK004` reports it at the link, which is a check with a reader attached
+to it rather than a rule about a filename.
+
 **`tools/local/` is documented, and the document travels.** It is the one part of `tools/` a world
 owns -- where an author keeps a renderer for their own maps, a migration script, a check about their
 own facts -- and the sync has always skipped it. What was missing was any statement of that: a new
