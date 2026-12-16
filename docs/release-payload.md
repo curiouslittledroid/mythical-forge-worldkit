@@ -31,6 +31,7 @@ untouched, and the archive is interchangeable with a checkout by construction.
 | `tools/` (minus `local/`, `docs/`) | `tools/` | every sync |
 | the kit's documents in `template/worldkit-docs/` (by name) | `worldkit-docs/` | every sync |
 | `template/worldkit-templates/` | `worldkit-templates/` | every sync |
+| `template/author-docs/README.md` | `author-docs/README.md` (a world's documents are never placed — only this) | every sync |
 | `template/.pi/prompts/` | `.pi/prompts/` | every sync |
 | `site-theme/` (minus `public/`, generated output, deploy state) | `site/` | every sync |
 | `.github/workflows/{checks,site,tooling-drift}.yml` | `.github/workflows/` | every sync |

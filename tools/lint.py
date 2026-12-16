@@ -39,7 +39,7 @@ ROOT = Path(__file__).resolve().parent.parent
 #: repository, the kit's included; without them a CI lint of the kit's own root reported FM001 on
 #: two files that are not notes.
 KIT_DOC_FILES = {"README.md", "ROADMAP.md", "AGENTS.md", "CHANGELOG.md", "CONTRIBUTING.md",
-                 "author-docs/world-conventions.md"}
+                 "author-docs/README.md", "author-docs/world-conventions.md"}
 
 def world_config() -> "kit_config.Config | None":
     """The world's config, or None when there is none. Cached per resolved root by kit_config."""

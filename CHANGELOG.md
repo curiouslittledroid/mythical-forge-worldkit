@@ -6,6 +6,23 @@ migration note here.**
 
 ## 4.0.3 — `tools/local/` gets its README, and two places stop naming a world's files
 
+**`author-docs/` says what was seeded, and what is the author's to write.** Every document in that
+folder is one the kit supplies so a new world does not start from a blank page, and the only
+explanation of it was the folder's `_index.md` -- a note the world edits, which listed the seeded
+documents and the world-written ones together without saying which was which.
+
+`author-docs/README.md` groups them, and says what a new author most needs to know **first**: a sync
+never overwrites anything here, and nothing here is extracted or published.
+
+| Group | Says |
+|---|---|
+| the ones carrying `REPLACE` | what each one wants, and that `grep -rl REPLACE author-docs/` is the to-do list |
+| the two YAML skeletons (`timeline-supplement.yaml`, `plotweb-clusters.yaml`) | that empty is a valid answer and the tool **warns** until they are filled, rather than failing |
+| the ones that grow with the world (`open-questions`, `mechanics-gap-register`, `world-events-design`, `game-ready-pipeline`) | what each is for |
+
+It reaches a world the same way the `local/` README does: placed **by name** on a sync, because the
+folder itself is the world's and is never touched. A fresh fork gets it from the template.
+
 **`tools/local/` is documented, and the document travels.** It is the one part of `tools/` a world
 owns -- where an author keeps a renderer for their own maps, a migration script, a check about their
 own facts -- and the sync has always skipped it. What was missing was any statement of that: a new

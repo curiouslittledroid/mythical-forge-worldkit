@@ -388,6 +388,12 @@ done
 if [ -d "$WORLD_ROOT/meta/conventions" ]; then
   if [ "$DRY" = 1 ]; then echo "would remove $WORLD_ROOT/meta/conventions/"; else rm -rf "$WORLD_ROOT/meta/conventions"; fi
 fi
+# A world's own `author-docs/` is the world's: nothing here is placed, and nothing is deleted.
+# One file is the kit's -- the README that says which documents were seeded and what each one
+# wants -- and it is placed by name, so an existing world learns what a fresh fork is told.
+mkplace "$WORLD_ROOT/author-docs"
+[ -f "$TMP/kit/template/author-docs/README.md" ] && \
+  cpfile "$TMP/kit/template/author-docs/README.md" "$WORLD_ROOT/author-docs/README.md"
 mkplace "$WORLD_ROOT/worldkit-templates"
 [ -d "$TMP/kit/template/worldkit-templates" ] && $RS --delete "$TMP/kit/template/worldkit-templates/" "$WORLD_ROOT/worldkit-templates/"
 # The templates were `meta/templates/` before `worldkit-templates/`: a world's old copy is stale.
