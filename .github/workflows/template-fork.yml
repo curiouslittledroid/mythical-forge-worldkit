@@ -76,7 +76,7 @@ jobs:
         run: |
           set -eu
           rm -rf /tmp/over
-          mkdir -p /tmp/over/meta
+          mkdir -p /tmp/over/worldkit-docs
           git -C /tmp/over init -q -b main
           git -C /tmp/over -c user.email=ci@example.invalid -c user.name=ci \
             commit -q --allow-empty -m base
