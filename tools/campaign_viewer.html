@@ -1,0 +1,1516 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__WORLD__ — Campaign Workbench</title>
+<style>
+  /* Dust Road tokens (meta/site.md §5), the same palette as the plot web and timeline viewers. */
+  :root {
+    --bone: #f2e8d5; --parchment: #e8dabb; --sand: #d9c8a6; --dune: #a8926f;
+    --ash: #3a332c; --ink: #191512; --slate: #59617a; --indigo: #151b29;
+    --ember: #a8411f; --ember-bright: #c2502a; --salt: #f7f2e6;
+    --moss: #4e7a4a; --plum: #6b5a7a; --water: #3b5a68; --gold: #8a6a2f;
+    --rule: rgba(168,146,111,.45); --rule-soft: rgba(168,146,111,.25);
+    --font-body: 'IBM Plex Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-display: 'IBM Plex Sans Condensed', 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { background: var(--bone); color: var(--ink); font-family: var(--font-body);
+         display: flex; flex-direction: column; height: 100%; }
+  header { display: flex; flex-wrap: wrap; gap: .5rem .9rem; align-items: center;
+           padding: .55rem 1rem; border-bottom: 1px solid var(--rule); background: var(--parchment); }
+  .wordmark { font-family: var(--font-display); font-weight: 700; letter-spacing: .14em; font-size: 1rem; }
+  .wordmark span { color: var(--ember); font-weight: 600; }
+  .stats { font-size: .7rem; color: var(--ash); opacity: .85; }
+  .controls { display: flex; flex-wrap: wrap; gap: .45rem; align-items: center; margin-left: auto; }
+  .group { display: flex; border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; }
+  .group button, .btn { appearance: none; border: 0; background: var(--salt); color: var(--ash);
+    font: 600 .72rem/1 var(--font-body); letter-spacing: .04em; padding: .42rem .6rem; cursor: pointer;
+    border-right: 1px solid var(--rule-soft); }
+  .btn { border: 1px solid var(--rule); border-radius: 4px; }
+  .group button:last-child { border-right: 0; }
+  .group button:hover, .btn:hover { background: var(--sand); }
+  .group button[aria-pressed="true"] { background: var(--ash); color: var(--salt); }
+  select, input[type="search"] { font: 500 .74rem/1 var(--font-body); color: var(--ink);
+    background: var(--salt); border: 1px solid var(--rule); border-radius: 4px; padding: .4rem .5rem; }
+  input[type="search"] { width: 13rem; }
+  main { flex: 1; min-height: 0; display: flex; position: relative; }
+  #chartWrap { flex: 1; overflow: hidden; position: relative; cursor: grab; }
+  #chartWrap.dragging { cursor: grabbing; }
+  #chartWrap[hidden] { display: none; }
+  svg { display: block; width: 100%; height: 100%; }
+  svg text { font-family: var(--font-body); user-select: none; }
+  #page { flex: 1; overflow-y: auto; padding: 1.1rem 1.4rem 3rem; }
+  #page[hidden] { display: none; }
+
+  /* --- the ladder --- */
+  .lane { fill: rgba(232,218,187,.42); stroke: var(--rule-soft); }
+  .lane-title { font: 700 11px/1 var(--font-display); letter-spacing: .12em; fill: var(--ash);
+                text-transform: uppercase; }
+  .lane-sub { font: 400 9.5px/1 var(--font-body); fill: var(--ash); opacity: .8; }
+  .lane-exit { font: 400 9px/1 var(--font-body); fill: var(--water); }
+  .band-axis { stroke: var(--rule); }
+  .band-tick { font: 400 8px/1 var(--font-body); fill: var(--dune); }
+  .band { fill: rgba(59,90,104,.20); stroke: var(--water); stroke-width: 1; rx: 4; }
+  .band-label { font: 600 8.5px/1 var(--font-body); fill: var(--water); }
+  .band-title { font: 700 9px/1 var(--font-display); letter-spacing: .1em; fill: var(--dune); }
+
+  .n-module { cursor: pointer; }
+  .n-module rect.box { fill: var(--salt); stroke: var(--dune); stroke-width: 1.4; rx: 6; }
+  .n-module text.title { font: 600 10.5px/1 var(--font-body); fill: var(--ink); }
+  .n-module text.sub { font: 400 9px/1 var(--font-body); fill: var(--ash); }
+  .n-module text.code { font: 400 8px/1 ui-monospace, monospace; fill: var(--dune); }
+  .n-module:hover rect.box, .n-module.sel rect.box { stroke: var(--ember-bright); stroke-width: 2.4; }
+  .n-module.unreachable rect.box { stroke: var(--ember); stroke-dasharray: 5 3; }
+  .n-module.unreachable text.title { fill: var(--ember); }
+  .n-event { cursor: pointer; }
+  .n-event rect.box { fill: rgba(59,90,104,.10); stroke: var(--water); stroke-width: 1.1; rx: 5;
+                      stroke-dasharray: 4 3; }
+  .n-event text.title { font: 500 9px/1 ui-monospace, monospace; fill: var(--water); }
+  .n-event text.sub { font: 400 8px/1 var(--font-body); fill: var(--ash); }
+  .n-event:hover rect.box { stroke: var(--ember-bright); }
+  .n-event.world rect.box { stroke-dasharray: none; fill: rgba(59,90,104,.16); stroke-width: 1.2; }
+  .n-event.world text.title { fill: var(--slate); }
+  .badge circle { stroke: var(--salt); stroke-width: 1.5; }
+  .badge text { font: 700 8.5px/1 var(--font-body); fill: var(--salt); }
+  .badge.error circle { fill: var(--ember); }
+  .badge.warn circle { fill: var(--gold); }
+  .badge.info circle { fill: var(--dune); }
+  .thread-chip { font: 600 8px/1 var(--font-body); }
+  .thread-chip.rect { rx: 3; }
+
+  .e-gate { stroke: var(--water); stroke-width: 1.5; fill: none; opacity: .75; }
+  .e-gate.blocked { stroke: var(--ember); stroke-dasharray: 5 4; }
+  .e-label { font: 400 8px/1 ui-monospace, monospace; fill: var(--water);
+             paint-order: stroke; stroke: var(--bone); stroke-width: 3; }
+  .dim { opacity: .12; }
+
+  #legend { position: absolute; left: 10px; bottom: 10px; z-index: 4; border: 1px solid var(--rule);
+    border-radius: 5px; background: rgba(247,242,230,.94); padding: .5rem .65rem; font-size: .68rem;
+    line-height: 1.6; color: var(--ash); max-width: 19rem; }
+  #legend b { color: var(--ink); font-weight: 600; }
+  #legend .ln { display: inline-block; width: 1.2rem; height: 0; margin-right: .35rem;
+    vertical-align: 3px; border-top: 2px solid var(--water); }
+  #legend .ln.blocked { border-top: 2px dashed var(--ember); }
+  #legend .sw { display: inline-block; width: .75rem; height: .75rem; border-radius: 3px;
+    margin-right: .35rem; vertical-align: -1px; border: 1px solid var(--dune); background: var(--salt); }
+  #legend .sw.bad { border-color: var(--ember); border-style: dashed; }
+  #hint { position: absolute; right: 12px; bottom: 10px; font-size: .66rem; color: var(--ash); opacity: .65; }
+
+  /* --- the pages (a Module, a flag, the gaps) --- */
+  .crumbs { font-size: .72rem; color: var(--ash); margin-bottom: .5rem; display: flex;
+            flex-wrap: wrap; align-items: center; gap: .25rem; }
+  .crumbs a { color: var(--water); text-decoration: none; }
+  .crumbs a:hover { color: var(--ember-bright); }
+  .crumbs .sep { color: var(--dune); opacity: .7; }
+  .crumbs .crumb { display: inline-flex; align-items: center; gap: .3rem; }
+  .crumbs .crumb.current { color: var(--ink); font-weight: 600; }
+  .cb { display: inline-flex; align-items: center; justify-content: center; width: 1.05rem;
+        height: 1.05rem; border-radius: 3px; font: 700 .58rem/1 var(--font-body);
+        color: var(--salt); background: var(--dune); letter-spacing: 0; }
+  a:hover .cb { background: var(--ember-bright); }
+  .cb-act { background: var(--ash); } .cb-module { background: var(--slate); }
+  .cb-quest { background: var(--moss); } .cb-flag { background: var(--water); }
+  .cb-want { background: var(--plum); } .cb-event { background: var(--gold); }
+  .cb-thread { background: var(--ember); } .cb-scenario { background: #5a6b4a; }
+  .cb-ladder { background: var(--ink); }
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: .1rem 1.2rem; }
+  .expect-row { display: flex; gap: .5rem; align-items: baseline; font-size: .76rem; }
+  .expect-row .lbl { flex: 0 0 8.5rem; color: var(--ash); font-size: .7rem; text-transform: uppercase;
+                     letter-spacing: .05em; }
+  .path-box { border: 1px solid var(--rule-soft); border-radius: 6px; background: rgba(232,218,187,.3);
+              margin: .4rem 0 .8rem; overflow: hidden; }
+  /* A one-act campaign has a nearly square viewBox; without the cap it would scale to a metre
+     of screen. `meet` letterboxes instead, which is what we want. */
+  .path-box svg { display: block; width: 100%; height: auto; max-height: 560px; }
+  .path-node { fill: var(--bone); stroke: var(--dune); stroke-width: 1; rx: 4; }
+  .path-node.visited { fill: var(--moss); stroke: var(--ink); }
+  .path-node.skipped { opacity: .45; }
+  .path-label { font: 500 8px/1 var(--font-body); fill: var(--ash); }
+  /* on the moss fill, a moss label is invisible: a visited Module's name is salt */
+  .path-label.visited { fill: var(--salt); font-weight: 700; }
+  .path-edge { stroke: var(--ember); stroke-width: 1.6; fill: none; opacity: .85; }
+  .path-day { font: 700 7px/1 var(--font-body); fill: var(--salt); }
+  .path-step rect { fill: var(--ink); rx: 2.5; }
+  .path-when { paint-order: stroke; stroke: var(--bone); stroke-width: 3.5px; font-weight: 700;
+               fill: var(--ember); }
+  .path-hint { display: flex; flex-wrap: wrap; gap: 1.2rem; font-size: .7rem; color: var(--ash);
+               padding: .45rem .7rem; border-top: 1px solid var(--rule-soft); background: var(--salt); }
+  .path-hint b { color: var(--ink); font-weight: 600; }
+  .path-hint .sw { display: inline-flex; align-items: center; justify-content: center;
+                   width: .95rem; height: .95rem; border-radius: 2.5px; background: var(--ink);
+                   color: var(--salt); font: 700 .55rem/1 var(--font-body); margin-right: .3rem; }
+  .path-hint .ln { display: inline-block; width: 1.1rem; height: 0; margin-right: .3rem;
+                   vertical-align: 3px; border-top: 2px solid var(--ember); }
+  .path-hint .sw.on { background: var(--moss); } .path-hint .sw.off { background: var(--bone); border: 1px solid var(--dune); }
+  .path-act { font: 700 9px/1 var(--font-display); fill: var(--ash); letter-spacing: .1em; }
+  .path-legend { font: 400 7.5px/1 var(--font-body); fill: var(--ash); }
+  #page h1 { font-family: var(--font-display); font-size: 1.35rem; margin: .1rem 0 .2rem; }
+  #page h2 { font-family: var(--font-display); font-size: .82rem; letter-spacing: .08em;
+             text-transform: uppercase; color: var(--ash); margin: 1.3rem 0 .4rem;
+             border-bottom: 1px solid var(--rule-soft); padding-bottom: .25rem; }
+  #page p, #page li, #page td, #page th { font-size: .78rem; line-height: 1.5; }
+  #page .meta { font-size: .72rem; color: var(--ash); }
+  #page code, #page .mono { font-family: ui-monospace, SFMono-Regular, monospace; font-size: .72rem; }
+  #page code { background: var(--parchment); padding: .05rem .25rem; border-radius: 3px; }
+  .chip { display: inline-block; font: 500 .68rem/1.5 ui-monospace, monospace; padding: .05rem .35rem;
+          border: 1px solid var(--rule); border-radius: 3px; background: var(--salt); color: var(--ash);
+          margin: 0 .2rem .2rem 0; text-decoration: none; cursor: pointer; }
+  .chip:hover { border-color: var(--ember-bright); color: var(--ink); }
+  .chip.flag { border-color: rgba(59,90,104,.5); color: var(--water); }
+  .chip.set { border-color: rgba(78,122,74,.6); color: var(--moss); }
+  .chip.count { border-color: var(--gold); color: var(--gold); }
+  .chip.event { border-color: rgba(107,90,122,.5); color: var(--plum); }
+  .chip.neg { background: var(--parchment); color: var(--ash); }
+  .chip.dead { border-color: var(--ember); color: var(--ember); }
+  .op { font: 600 .68rem/1 var(--font-body); color: var(--dune); letter-spacing: .06em;
+        margin-right: .3rem; text-transform: uppercase; }
+  .cond { border-left: 2px solid var(--rule-soft); padding: .15rem 0 .15rem .55rem; margin: .25rem 0; }
+  .cond.root { border-left: 0; padding-left: 0; }
+  table.grid { width: 100%; border-collapse: collapse; margin: .3rem 0 .6rem; }
+  table.grid th { text-align: left; font: 600 .68rem/1 var(--font-body); text-transform: uppercase;
+                  letter-spacing: .06em; color: var(--ash); padding: .3rem .35rem;
+                  border-bottom: 1px solid var(--rule); }
+  table.grid td { padding: .3rem .35rem; border-bottom: 1px solid var(--rule-soft); vertical-align: top;
+                  overflow-wrap: anywhere; }
+  table.grid tr:hover td { background: rgba(232,218,187,.4); }
+  .pill { display: inline-block; font: 600 .62rem/1 var(--font-body); letter-spacing: .05em;
+          padding: .22rem .4rem; border-radius: 3px; background: var(--ash); color: var(--salt);
+          text-transform: uppercase; }
+  .pill.resolvable { background: var(--moss); } .pill.managed { background: var(--slate); }
+  .pill.ratchet { background: var(--ember); } .pill.mixed { background: var(--plum); }
+  .pill.ok { background: var(--moss); } .pill.bad { background: var(--ember); }
+  .pill.none { background: var(--dune); }
+  .issue { font-size: .74rem; margin: .25rem 0; padding: .3rem .5rem; border-left: 3px solid var(--dune);
+           background: rgba(232,218,187,.5); }
+  .issue.ERROR { border-left-color: var(--ember); }
+  .issue.WARN { border-left-color: var(--gold); }
+  .issue.INFO { border-left-color: var(--dune); }
+  .issue b { font-family: ui-monospace, monospace; font-size: .7rem; letter-spacing: .04em; }
+  .issue .action { display: block; color: var(--ash); font-size: .7rem; margin-top: .15rem; opacity: .9; }
+  .issue .where { color: var(--dune); font-size: .68rem; }
+  .cols { display: flex; gap: 1.6rem; flex-wrap: wrap; align-items: flex-start; }
+  .cols > section { flex: 1 1 24rem; min-width: 0; }
+  .chain { display: flex; flex-wrap: wrap; gap: .3rem; align-items: center; margin: .2rem 0; }
+  .arrow { color: var(--dune); font-size: .8rem; }
+  .step { border: 1px solid var(--rule); border-radius: 4px; padding: .3rem .45rem; background: var(--salt);
+          font-size: .72rem; max-width: 22rem; }
+  .step .id { font-family: ui-monospace, monospace; font-size: .68rem; color: var(--water); }
+  .step .type { font: 600 .6rem/1 var(--font-body); letter-spacing: .06em; text-transform: uppercase;
+                color: var(--dune); }
+  .muted { color: var(--ash); opacity: .8; }
+  ul.files { columns: 2; column-gap: 1.2rem; list-style: none; padding-left: 0; margin: .2rem 0; }
+  ul.files li { font-size: .7rem; color: var(--water); break-inside: avoid; }
+  .summary { font-size: .84rem; line-height: 1.55; max-width: 60rem; }
+  @media (max-width: 880px) {
+    #legend { display: none; } .stats { display: none; } header { padding: .45rem .6rem; }
+    input[type="search"] { width: 8rem; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wordmark">__WORLD__ <span>CAMPAIGN</span></div>
+  <select id="campaignPick" title="Which campaign"></select>
+  <div class="stats" id="stats"></div>
+  <div class="controls">
+    <div class="group" id="levelGroup">
+      <button data-go="ladder" aria-pressed="true">The ladder</button>
+      <button data-go="scenarios" aria-pressed="false">Scenarios</button>
+      <button data-go="gaps" aria-pressed="false">Gaps</button>
+    </div>
+    <div class="group" id="filterGroup">
+      <button id="gapsOnly" aria-pressed="false" title="Show only what has a gap">Gaps only</button>
+      <button id="unreachableOnly" aria-pressed="false" title="Show only what cannot open">Unreachable</button>
+    </div>
+    <input type="search" id="find" placeholder="find a Module, Quest, flag…" autocomplete="off">
+  </div>
+</header>
+<main>
+  <div id="chartWrap">
+    <svg id="chart"></svg>
+    <div id="legend"></div>
+    <div id="hint">scroll to zoom · drag to pan · click a Module for its Quests</div>
+  </div>
+  <div id="page" hidden></div>
+</main>
+
+<script id="data" type="application/json">__DATA_JSON__</script>
+<script>
+(function () {
+  "use strict";
+  const DATA = JSON.parse(document.getElementById("data").textContent);
+  const D = DATA;                       // one campaign per page, as decided
+  const SVGNS = "http://www.w3.org/2000/svg";
+  const INDEX = D.index || {};
+  const LAYOUT = D.layout || { nodes: [], edges: [], columns: [], bands: [] };
+
+  const CLASS_COLOUR = { resolvable: "#4e7a4a", managed: "#59617a", ratchet: "#a8411f",
+                         mixed: "#6b5a7a" };
+  const LEVEL_COLOUR = { ERROR: "#a8411f", WARN: "#8a6a2f", INFO: "#a8926f" };
+
+  // ---- lookups -------------------------------------------------------------
+  const byId = {
+    module: {}, quest: {}, flag: {}, want: {}, event: {}, thread: {}, act: {}
+  };
+  D.modules.forEach(m => byId.module[m.id] = m);
+  D.quests.forEach(q => byId.quest[q.id] = q);
+  D.flags.forEach(f => byId.flag[f.id] = f);
+  D.wants.forEach(w => byId.want[w.id] = w);
+  D.events.forEach(e => byId.event[e.id] = e);
+  D.threads.forEach(t => byId.thread[t.short] = t);
+  D.acts.forEach(a => byId.act[a.act] = a);
+  const gapsOf = id => (INDEX.gaps_by_entity || {})[id] || [];
+  const questsByModule = {};
+  D.quests.forEach(q => (questsByModule[q.module] = questsByModule[q.module] || []).push(q));
+
+  // A Module's badge counts its own gaps, its Quests', and those of the flags that gate it: the
+  // author wants to know that something in this piece of the ladder needs a decision.
+  function gapsForModule(id) {
+    const out = [...gapsOf(id)];
+    (questsByModule[id] || []).forEach(q => out.push(...gapsOf(q.id)));
+    const gates = Object.keys((byId.module[id] || {}).gate_flags || {});
+    gates.forEach(f => out.push(...gapsOf(f)));
+    const seen = new Set();
+    return out.filter(g => (seen.has(g.code + g.message) ? false : seen.add(g.code + g.message)));
+  }
+  const worst = list => list.some(g => g.level === "ERROR") ? "ERROR"
+    : list.some(g => g.level === "WARN") ? "WARN"
+    : list.length ? "INFO" : "";
+
+  // The flags an entity cares about, so a click anywhere on a page can reach the join.
+  function flagsForQuest(q) {
+    const out = new Set([...(q.gate_flags ? Object.keys(q.gate_flags) : []), ...(q.sets || [])]);
+    (q.milestones || []).forEach(s => Object.keys(s.flags || {}).forEach(f => out.add(f)));
+    return [...out];
+  }
+
+  // ---- tiny DOM helpers ----------------------------------------------------
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, c =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+  // replaceChildren renders a bare `null` as the text "null", so every page mounts through this.
+  function mount(box, ...kids) {
+    const flat = [];
+    const add = k => {
+      if (k == null || k === false) return;
+      if (Array.isArray(k)) return k.forEach(add);
+      flat.push(k);
+    };
+    kids.forEach(add);
+    box.replaceChildren(...flat);
+  }
+
+  function h(tag, attrs, ...kids) {
+    const e = document.createElement(tag);
+    if (attrs) for (const k in attrs) {
+      if (k === "class") e.className = attrs[k];
+      else if (k === "html") e.innerHTML = attrs[k];
+      else if (k.startsWith("on")) e.addEventListener(k.slice(2), attrs[k]);
+      else if (attrs[k] !== null && attrs[k] !== undefined) e.setAttribute(k, attrs[k]);
+    }
+    kids.flat().forEach(k => { if (k != null && k !== false) e.append(k.nodeType ? k : document.createTextNode(k)); });
+    return e;
+  }
+  function link(entity, text) {
+    // `entity` is "kind:id" as the viewer routes it
+    return h("a", { class: "chip " + entity.split(":")[0], href: "#" + entity,
+                    html: esc(text || entity.split(":").slice(1).join(":")) });
+  }
+  function flagChip(flag, cls) {
+    const rec = byId.flag[flag];
+    const dead = rec && !rec.reachable;
+    return h("a", { class: "chip flag" + (dead ? " dead" : "") + (cls ? " " + cls : ""),
+                    href: ref("flag", flag), title: rec && rec.description ? rec.description : "",
+                    html: esc(flag) });
+  }
+  function setChip(flag) {
+    return h("a", { class: "chip set", href: ref("flag", flag), html: esc(flag) });
+  }
+  function condChips(cond) {
+    const box = h("div", { class: "cond root" });
+    if (!cond) { box.append(h("span", { class: "muted" }, "always")); return box; }
+    renderCond(cond, box, true);
+    return box;
+  }
+  function renderCond(cond, parent, root) {
+    if (cond == null) { parent.append(h("span", { class: "muted" }, "always")); return; }
+    if (Array.isArray(cond)) { cond.forEach(c => { const d = h("div", { class: "cond" }); renderCond(c, d); parent.append(d); }); return; }
+    if (typeof cond !== "object") { parent.append(h("span", { class: "chip" }, String(cond))); return; }
+    for (const key in cond) {
+      const value = cond[key];
+      if (key === "all" || key === "any") {
+        const wrap = h("div", { class: "cond" }, h("span", { class: "op" }, key));
+        (Array.isArray(value) ? value : [value]).forEach(c => {
+          const d = h("div", { class: "cond" }); renderCond(c, d); wrap.append(d);
+        });
+        parent.append(wrap);
+      } else if (key === "not") {
+        const wrap = h("div", { class: "cond" }, h("span", { class: "op" }, "not"));
+        const d = h("div", { class: "cond" }); renderCond(value, d); wrap.append(d);
+        parent.append(wrap);
+      } else if (key === "flag_set" || key === "flag_not_set") {
+        const flag = value && value.flag ? value.flag : value;
+        parent.append(h("span", { class: "op" }, key === "flag_set" ? "" : "not"));
+        parent.append(flagChip(flag));
+      } else if (key === "flag_count_gte") {
+        parent.append(h("span", { class: "op" }, "≥" + (value.count || 1) + "×"));
+        parent.append(h("a", { class: "chip count", href: ref("flag", value.flag), html: esc(value.flag) }));
+      } else if (key === "event_occurred" || key === "event_not_occurred") {
+        const id = value && value.event ? value.event : value;
+        parent.append(h("span", { class: "op" }, "event"));
+        parent.append(h("a", { class: "chip event", href: ref("event", id), html: esc(id) }));
+      } else if (key === "quest_complete") {
+        const id = value && value.quest ? value.quest : value;
+        parent.append(h("span", { class: "op" }, "quest done"));
+        parent.append(h("a", { class: "chip quest", href: ref("quest", id), html: esc(id) }));
+      } else {
+        parent.append(h("span", { class: "op" }, PRED_LABEL[key] || key));
+        parent.append(worldChip(key, value));
+      }
+    }
+  }
+  // A level band arrives as a Module record (`{min,max}`) or as a ladder node (`[min,max]`).
+  // The predicates this tool does not decide still deserve to be read, not dumped as JSON.
+  const PRED_LABEL = {
+    day_reached: "day ≥", in_location: "at", npc_alive: "alive", npc_dead: "dead",
+    edge_exists: "edge", edge_not_exists: "no edge", fact_revealed: "known",
+    fact_not_revealed: "not known", has_item: "has", has_not_item: "lacks",
+    milestone_complete: "milestone", disposition_gte: "disposition ≥",
+    faction_rank_gte: "rank ≥", in_region: "in", quest_active: "quest live"
+  };
+  function worldChip(key, value) {
+    if (value == null || typeof value !== "object") return h("span", { class: "chip" }, String(value ?? ""));
+    if (key === "edge_exists" || key === "edge_not_exists") {
+      return h("span", { class: "chip" }, (value.from || "?") + "  " + (value.kind || "") + "  " + (value.to || "?"));
+    }
+    if (key === "in_location") {
+      return h("span", { class: "chip" }, (value.entity || "?") + " → " + (value.location || "?"));
+    }
+    const parts = Object.keys(value).map(k => (typeof value[k] === "object" ? k : k + " " + value[k]));
+    return h("span", { class: "chip" }, parts.join(" · "));
+  }
+
+  function basename(file) { return String(file).split("/").pop(); }
+  function slugOf(file) { return basename(file).replace(/\.yaml$/, ""); }
+  function moduleDays(moduleId, file) {
+    const days = [];
+    D.quests.filter(q => q.module === moduleId).forEach(q => {
+      ((INDEX.quest_days || {})[q.id] || []).forEach(d => {
+        if (d.scenario === file && d.day != null) days.push(d.day);
+      });
+    });
+    return [...new Set(days)].sort((a, b) => a - b).join(", ");
+  }
+
+  function levelText(m) {
+    if (Array.isArray(m)) return m[0] ? m[0] + "–" + m[1] : "level ?";
+    return m && m.min ? m.min + "–" + m.max : "level ?";
+  }
+  function plural(n, word) { return n + " " + word + (n === 1 ? "" : "s"); }
+
+  // ---- routing -------------------------------------------------------------
+  const chartWrap = document.getElementById("chartWrap");
+  const pageBox = document.getElementById("page");
+  const svg = document.getElementById("chart");
+
+  function go(hash) { if (location.hash === hash) render(); else location.hash = hash; }
+  window.addEventListener("hashchange", render);
+
+  function render() {
+    let hash = decodeURIComponent(location.hash.replace(/^#/, "")) || "ladder";
+    const fromAt = hash.indexOf("?from=");
+    currentFrom = fromAt >= 0 ? hash.slice(fromAt + 6) : null;
+    if (fromAt >= 0) hash = hash.slice(0, fromAt);
+    currentRef = hash.includes(":") ? hash : null;
+    const [kind, id] = hash.split(":");
+    document.querySelectorAll("#levelGroup button").forEach(b => {
+      const target = b.dataset.go;
+      const pressed = target === "ladder"
+        ? (hash === "ladder" || ["module", "quest", "flag", "want", "event", "thread", "act"]
+            .includes(kind))
+        : target === "scenarios" ? (hash === "scenarios" || kind === "scenario") : hash === target;
+      b.setAttribute("aria-pressed", String(pressed));
+    });
+    if (kind === "ladder" || hash === "ladder") return showLadder();
+    chartWrap.hidden = true; pageBox.hidden = false;
+    if (hash === "gaps") return renderGaps();
+    if (hash === "scenarios") return renderScenarios();
+    if (kind === "scenario") return renderScenario(id);
+    if (kind === "module") return renderModule(id);
+    if (kind === "quest") return renderQuest(id);
+    if (kind === "flag") return renderFlag(id);
+    if (kind === "want") return renderWant(id);
+    if (kind === "event") return renderEvent(id);
+    if (kind === "thread") return renderThread(id);
+    if (kind === "act") return renderAct(id);
+    return showLadder();
+  }
+
+  // ---- L1: the ladder ------------------------------------------------------
+  const view = { tx: 0, ty: 0, scale: 1, drag: null, filtered: false };
+  let drawn = null;
+
+  function showLadder() {
+    chartWrap.hidden = false; pageBox.hidden = true;
+    drawLadder();
+  }
+
+  function nodeIdOfModule(id) { return "mod:" + id; }
+
+  function drawLadder() {
+    const L = LAYOUT;
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    const g = document.createElementNS(SVGNS, "g");
+    svg.appendChild(g);
+    drawn = g;
+
+    // defs: arrowhead
+    const defs = document.createElementNS(SVGNS, "defs");
+    defs.innerHTML = '<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" ' +
+      'markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#3b5a68"/></marker>';
+    svg.appendChild(defs);
+
+    const bands = L.bands || [];
+    if (bands.length) drawLevelStrip(g, bands, L);
+
+    // lanes
+    const columns = L.columns || [];
+    columns.forEach(col => {
+      const nodes = (L.nodes || []).filter(n => n.column === col.id);
+      const top = 96;
+      const bottom = Math.max(...nodes.map(n => n.y + n.h), 0) + 22;
+      if (!nodes.length) return;
+      const lane = mk("rect", { x: col.x - 16, y: top, width: col.w + 32, height: bottom - top,
+                                class: "lane", rx: 8 });
+      g.append(lane);
+      const title = mk("text", { x: col.x - 4, y: top + 14, class: "lane-title" });
+      title.textContent = col.title;
+      g.append(title);
+      if (col.sub) {
+        const sub = mk("text", { x: col.x - 4, y: top + 27, class: "lane-sub" });
+        sub.textContent = col.sub;
+        g.append(sub);
+      }
+      if (col.exit) {
+        const ex = mk("text", { x: col.x - 4, y: top + 40, class: "lane-exit" });
+        ex.textContent = "exit → " + col.exit;
+        g.append(ex);
+      }
+    });
+
+    // edges under the nodes
+    const nodeById = {};
+    (L.nodes || []).forEach(n => nodeById[n.id] = n);
+    (L.edges || []).forEach(e => {
+      const a = nodeById[e.from], b = nodeById[e.to];
+      if (!a || !b) return;
+      const x1 = a.x + a.w, y1 = a.y + a.h / 2, x2 = b.x, y2 = b.y + b.h / 2;
+      const mid = (x1 + x2) / 2;
+      const target = byId.module[b.ref];
+      const blocked = target && !target.reachable;
+      const path = mk("path", { d: `M ${x1} ${y1} C ${mid} ${y1}, ${mid} ${y2}, ${x2} ${y2}`,
+                                class: "e-gate" + (blocked ? " blocked" : ""),
+                                "marker-end": "url(#arrow)" });
+      path.append(mk("title", {}, ""));
+      path.querySelector("title").textContent = e.flags.join(", ");
+      g.append(path);
+      if (e.flags.length <= 2) {
+        const label = mk("text", { x: mid, y: (y1 + y2) / 2 - 4, class: "e-label",
+                                  "text-anchor": "middle" });
+        label.textContent = e.flags.join(" + ");
+        g.append(label);
+      }
+    });
+
+    // nodes
+    (L.nodes || []).forEach(node => {
+      const isModule = node.kind === "module";
+      const group = mk("g", { class: (isModule ? "n-module" : "n-event"), "data-ref": node.ref,
+                              transform: `translate(${node.x},${node.y})` });
+      group.style.cursor = "pointer";
+      group.addEventListener("click", ev => {
+        ev.stopPropagation();
+        if (view.suppressClick) { view.suppressClick = false; return; }  // that was a pan, not a click
+        go((isModule ? "#module:" : "#event:") + node.ref);
+      });
+      group.append(mk("rect", { class: "box", width: node.w, height: node.h }));
+      if (isModule) {
+        const module = byId.module[node.ref] || {};
+        const title = wrap(node.label, 26).slice(0, 2);
+        title.forEach((line, i) => {
+          const t = mk("text", { x: 10, y: 17 + i * 12, class: "title" });
+          t.textContent = line;
+          group.append(t);
+        });
+        const sub = mk("text", { x: 10, y: node.h - 16, class: "sub" });
+        sub.textContent = (node.position ? node.position + " · " : "") + levelText(node.level)
+          + " · " + plural(node.quests, "quest");
+        group.append(sub);
+        const code = mk("text", { x: 10, y: node.h - 5, class: "code" });
+        code.textContent = node.code;
+        group.append(code);
+        if (!node.reachable) {
+          const bad = mk("text", { x: node.w - 10, y: 16, class: "code", "text-anchor": "end" });
+          bad.textContent = "cannot open";
+          bad.setAttribute("fill", "#a8411f");
+          group.append(bad);
+        }
+      } else {
+        if (!node.campaign) group.classList.add("world");
+        const t = mk("text", { x: 9, y: 15, class: "title" });
+        t.textContent = node.ref;
+        group.append(t);
+        const sub = mk("text", { x: 9, y: 28, class: "sub" });
+        sub.style.fontSize = "7.5px";
+        // The rail is narrow: the flag it sets is the fact that matters, and the thread is a hint.
+        sub.textContent = (node.campaign ? "" : (node.thread || "") + ": ") + node.sub.replace("sets ", "");
+        group.append(sub);
+      }
+      const gaps = isModule ? gapsForModule(node.ref) : gapsOf(node.ref);
+      if (gaps.length) {
+        const level = worst(gaps);
+        const badge = mk("g", { class: "badge " + level.toLowerCase(),
+                                transform: `translate(${node.w - 12},${-8})` });
+        badge.append(mk("circle", { r: 9 }));
+        const bt = mk("text", { y: 3.2, "text-anchor": "middle" });
+        bt.textContent = gaps.length;
+        badge.append(bt);
+        badge.append(mk("title", {}, gaps.map(x => x.code + ": " + x.message).join("\n")));
+        group.append(badge);
+      }
+      g.append(group);
+      node._el = group;
+    });
+
+    fit();
+    applyFilters();
+  }
+
+  function drawLevelStrip(g, bands, L) {
+    const y = 6, height = 46;
+    const lo = Math.min(...bands.map(b => b.min)), hi = Math.max(...bands.map(b => b.max));
+    const scale = height / Math.max(1, hi - lo);
+    const title = mk("text", { x: 44, y: y + 9, class: "band-title" });
+    title.textContent = "PROGRESSION · LEVELS " + lo + "–" + hi;
+    g.append(title);
+    // the axis: one faint tick per level, so a band's height reads as levels, not as decoration
+    for (let lv = lo; lv <= hi; lv++) {
+      const ly = y + 18 + (hi - lv) * scale + scale;
+      g.append(mk("line", { class: "band-axis", x1: 40, x2: Math.max(...bands.map(b => b.x + b.w)) ,
+                            y1: ly, y2: ly, opacity: lv % 5 === 0 ? 0.5 : 0.18 }));
+      if (lv % 5 === 1 || lv === hi) {
+        const tick = mk("text", { x: 34, y: ly + 3, class: "band-tick", "text-anchor": "end" });
+        tick.textContent = String(lv);
+        g.append(tick);
+      }
+    }
+    bands.forEach(b => {
+      const height = Math.max(5, (b.max - b.min + 1) * scale);
+      const top = y + 18 + (hi - b.max) * scale;
+      g.append(mk("rect", { class: "band", x: b.x, y: top, width: b.w, height: height, rx: 3 }));
+      const label = mk("text", { x: b.x + b.w / 2, y: top + height / 2 + 3, class: "band-label",
+                                 "text-anchor": "middle" });
+      label.textContent = b.min + "–" + b.max;
+      g.append(label);
+    });
+  }
+
+  function mk(tag, attrs, text) {
+    const e = document.createElementNS(SVGNS, tag);
+    for (const k in (attrs || {})) if (attrs[k] !== null && attrs[k] !== undefined)
+      e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  function wrap(s, max) {
+    if (!s) return [""];
+    if (s.length <= max) return [s];
+    const words = s.split(" "), lines = [];
+    let line = "";
+    for (const w of words) {
+      const next = line ? line + " " + w : w;
+      if (next.length > max && line) { lines.push(line); line = w; } else line = next;
+    }
+    if (line) lines.push(line);
+    return lines;
+  }
+
+  function fit() {
+    if (!drawn) return;
+    const L = LAYOUT;
+    const rect = chartWrap.getBoundingClientRect();
+    const scale = Math.min(1.15, Math.min(rect.width / (L.width || 900), rect.height / (L.height || 600)));
+    const s = Math.max(0.35, scale);
+    const tx = Math.max(0, (rect.width - (L.width || 900) * s) / 2);
+    const ty = 0;
+    view.tx = tx; view.ty = ty; view.scale = s;
+    applyTransform();
+  }
+
+  function applyTransform() {
+    if (!drawn) return;
+    drawn.setAttribute("transform",
+      `translate(${view.tx},${view.ty}) scale(${view.scale})`);
+  }
+
+  // Pan and zoom. Deliberately **no** `setPointerCapture`: capturing on the <svg> retargets the
+  // pointer events to it, so the click never reaches the node's own handler and a Module cannot be
+  // opened. Instead the drag listens on the window while it is in progress, and a drag that moved
+  // suppresses the click that follows it.
+  svg.addEventListener("wheel", ev => {
+    if (chartWrap.hidden) return;
+    ev.preventDefault();
+    const rect = svg.getBoundingClientRect();
+    const mx = ev.clientX - rect.left, my = ev.clientY - rect.top;
+    const factor = Math.exp(-ev.deltaY * 0.0016);
+    const next = Math.min(3, Math.max(0.25, view.scale * factor));
+    const k = next / view.scale;
+    view.tx = mx - (mx - view.tx) * k;
+    view.ty = my - (my - view.ty) * k;
+    view.scale = next;
+    applyTransform();
+  }, { passive: false });
+
+  const DRAG_THRESHOLD = 4;   // px before a press counts as a drag rather than a click
+
+  function endDrag() {
+    // A pan ends with a `click` as far as the browser is concerned, so the next click is swallowed.
+    // Setting this here (not in a separate pointerup handler) is what makes it independent of which
+    // element the pointer happens to be released over.
+    if (view.drag && view.drag.moved) view.suppressClick = true;
+    view.drag = null;
+    chartWrap.classList.remove("dragging");
+    window.removeEventListener("pointermove", onDragMove);
+    window.removeEventListener("pointerup", endDrag);
+  }
+
+  function onDragMove(ev) {
+    if (!view.drag) return;
+    const dx = ev.clientX - view.drag.startX, dy = ev.clientY - view.drag.startY;
+    if (!view.drag.moved && Math.hypot(dx, dy) < DRAG_THRESHOLD) return;
+    view.drag.moved = true;
+    view.tx = ev.clientX - view.drag.grabX;
+    view.ty = ev.clientY - view.drag.grabY;
+    applyTransform();
+  }
+
+  svg.addEventListener("pointerdown", ev => {
+    if (chartWrap.hidden || ev.button !== 0) return;
+    view.drag = { startX: ev.clientX, startY: ev.clientY, grabX: ev.clientX - view.tx,
+                  grabY: ev.clientY - view.ty, moved: false };
+    view.suppressClick = false;
+    window.addEventListener("pointermove", onDragMove);
+    window.addEventListener("pointerup", endDrag);
+  });
+
+
+
+  // ---- filters and search --------------------------------------------------
+  let query = "";
+  const gapsOnlyBtn = document.getElementById("gapsOnly");
+  const unreachableBtn = document.getElementById("unreachableOnly");
+  gapsOnlyBtn.addEventListener("click", () => {
+    gapsOnlyBtn.setAttribute("aria-pressed", gapsOnlyBtn.getAttribute("aria-pressed") === "true" ? "false" : "true");
+    applyFilters();
+  });
+  unreachableBtn.addEventListener("click", () => {
+    unreachableBtn.setAttribute("aria-pressed", unreachableBtn.getAttribute("aria-pressed") === "true" ? "false" : "true");
+    applyFilters();
+  });
+
+  function applyFilters() {
+    if (!drawn) return;
+    const onlyGaps = gapsOnlyBtn.getAttribute("aria-pressed") === "true";
+    const onlyBad = unreachableBtn.getAttribute("aria-pressed") === "true";
+    drawn.querySelectorAll("g.n-module, g.n-event").forEach(node => {
+      const ref = node.getAttribute("data-ref");
+      const isModule = node.classList.contains("n-module");
+      const gaps = isModule ? gapsForModule(ref) : gapsOf(ref);
+      const module = isModule ? byId.module[ref] : null;
+      let show = true;
+      if (onlyGaps) show = gaps.length > 0;
+      if (onlyBad) show = isModule ? !module.reachable : false;
+      if (query) {
+        const hay = [ref, isModule ? module.title : "", isModule ? module.id : ""].join(" ").toLowerCase();
+        show = show && hay.includes(query);
+      }
+      node.classList.toggle("dim", !show);
+    });
+  }
+
+  const find = document.getElementById("find");
+  find.addEventListener("input", () => { query = find.value.trim().toLowerCase(); applyFilters(); });
+  find.addEventListener("keydown", ev => {
+    if (ev.key !== "Enter") return;
+    const q = find.value.trim().toLowerCase();
+    if (!q) return;
+    const module = D.modules.find(m => m.id.toLowerCase().includes(q) || m.title.toLowerCase().includes(q));
+    if (module) return go(ref("module", module.id));
+    const quest = D.quests.find(x => x.id.toLowerCase().includes(q) || x.title.toLowerCase().includes(q));
+    if (quest) return go(ref("quest", quest.id));
+    const flag = D.flags.find(x => x.id.toLowerCase() === q) || D.flags.find(x => x.id.includes(q));
+    if (flag) return go(ref("flag", flag.id));
+  });
+
+  // ---- L2: a Module --------------------------------------------------------
+  // A breadcrumb is a typed path: the act, the Module, the Quest -- each with the letter the rest
+  // of the viewer uses for it. The last crumb is the page you are on, so it is not a link.
+  const BADGE = { act: "A", module: "M", quest: "Q", flag: "F", want: "W", event: "E",
+                  thread: "T", scenario: "S", ladder: "L", page: "·" };
+
+  // Where the page you are on sits in the trail. A scenario has no data-derived parent (it can be
+  // reached from a Quest, a Module, a flag or the index), so the route carries the referrer:
+  // `#scenario:<slug>?from=quest:<id>`. Every link built on a page carries that page as `from`, so
+  // a trail never loses the step you took.
+  let currentRef = null;
+  let currentFrom = null;
+
+  function ref(kind, id) {
+    const target = kind + ":" + id;
+    const base = "#" + target;
+    if (!currentRef || currentRef === target) return base;
+    return base + "?from=" + currentRef;
+  }
+
+  function pageTrail(kind, label, dataCrumbs) {
+    const via = currentFrom ? parentChain(currentFrom) : [];
+    const base = via.length ? via : (dataCrumbs || []).filter(Boolean);
+    return trail(...base, crumb(kind, label, null));
+  }
+
+  // The trail of an entity that is not the current page: its own data path, plus itself.
+  function parentChain(reference) {
+    const index = String(reference).indexOf(":");
+    const kind = String(reference).slice(0, index);
+    const id = String(reference).slice(index + 1);
+    if (kind === "act") {
+      const act = byId.act[id];
+      return act ? [crumb("act", act.title, "#act:" + act.act)] : [];
+    }
+    if (kind === "module") {
+      const m = byId.module[id];
+      return m ? [actCrumb(byId.act[m.act]), crumb("module", m.title, "#module:" + m.id)].filter(Boolean) : [];
+    }
+    if (kind === "quest") {
+      const q = byId.quest[id];
+      return q ? [actCrumb(byId.act[q.act]), moduleCrumb(byId.module[q.module]),
+                  crumb("quest", q.title, "#quest:" + q.id)].filter(Boolean) : [];
+    }
+    if (kind === "scenario") {
+      const sc = scenarioBySlug(id);
+      return sc ? [crumb("scenario", sc.name, "#scenario:" + sc.slug)] : [];
+    }
+    if (kind === "thread") {
+      const t = byId.thread[id];
+      return t ? [crumb("thread", t.title, "#thread:" + id)] : [];
+    }
+    if (kind === "want") return byId.want[id] ? [crumb("want", id, "#want:" + id)] : [];
+    if (kind === "event") {
+      const e = byId.event[id];
+      return e ? [actCrumb(byId.act[e.act]), crumb("event", id, "#event:" + id)].filter(Boolean) : [];
+    }
+    if (kind === "flag") return [crumb("flag", id, "#flag:" + id)];
+    return [];
+  }
+
+  function crumb(kind, label, href) {
+    const badge = h("span", { class: "cb cb-" + kind, title: kind }, BADGE[kind] || "·");
+    if (!href) return h("span", { class: "crumb current" }, badge, label);
+    return h("a", { class: "crumb", href: href }, badge, label);
+  }
+
+  function trail(...parts) {
+    const box = h("div", { class: "crumbs" });
+    box.append(h("a", { href: "#ladder" },
+      h("span", { class: "crumb" }, h("span", { class: "cb cb-ladder" }, "L"), "The ladder")));
+    parts.filter(Boolean).forEach(part => {
+      box.append(h("span", { class: "sep" }, "›"));
+      box.append(part);
+    });
+    return box;
+  }
+
+  function actCrumb(act) { return act ? crumb("act", act.title, ref("act", act.act)) : null; }
+  function moduleCrumb(m) { return m ? crumb("module", m.title, ref("module", m.id)) : null; }
+
+  function gapList(gaps) {
+    const box = h("div");
+    if (!gaps.length) { box.append(h("p", { class: "muted" }, "No gaps.")); return box; }
+    gaps.forEach(g => {
+      box.append(h("div", { class: "issue " + g.level },
+        h("b", null, g.code), " ", g.message,
+        g.action ? h("span", { class: "action" }, "→ " + g.action) : null,
+        g.where ? h("span", { class: "where" }, "  " + g.where) : null));
+    });
+    return box;
+  }
+
+  function threadPill(short) {
+    const t = byId.thread[short];
+    if (!t) return h("span", { class: "chip" }, short);
+    const pill = h("a", { class: "pill " + (t.class || "none"), href: ref("thread", short),
+                          html: esc(short) + " · " + esc(t.class || "?") });
+    pill.style.textDecoration = "none";
+    return pill;
+  }
+
+  function table(headers, rows) {
+    return h("table", { class: "grid" },
+      h("thead", null, h("tr", null, headers.map(x => h("th", null, x)))),
+      h("tbody", null, rows.map(cells => h("tr", null, cells.map(c =>
+        h("td", null, c))))));
+  }
+
+  function questRow(q) {
+    const gate = q.gate ? condChips(q.gate) : h("span", { class: "muted" }, "no gate (CW005)");
+    const sets = (q.sets || []).length ? q.sets.map(f => setChip(f)) : h("span", { class: "muted" }, "—");
+    const name = h("div", null, h("a", { href: ref("quest", q.id) }, q.title),
+      h("div", { class: "mono muted" }, q.id),
+      q.reachable ? null : h("div", { class: "meta" }, "✕ " + (q.why_unreachable || "unreachable")));
+    return [name, String(q.level == null ? "" : q.level), gate, sets];
+  }
+
+  function renderModule(id) {
+    const m = byId.module[id];
+    if (!m) return renderGaps();
+    const act = byId.act[m.act];
+    const quests = D.quests.filter(q => q.module === id);
+    const scenarios = (INDEX.scenarios_by_module || {})[id] || [];
+    const wants = (INDEX.wants_by_module || {})[id] || [];
+    const threads = (INDEX.threads_by_module || {})[id] || [];
+
+    const questTable = quests.length
+      ? table(["Quest", "Lvl", "Availability gate", "Sets"], quests.map(questRow))
+      : h("p", { class: "muted" }, "No Quests.");
+
+    const coverage = h("section", null,
+      h("h2", null, "Coverage"),
+      h("p", { class: "meta" }, "Wants the Quests here resolve"),
+      wants.length
+        ? h("div", null, wants.map(w => h("a", { class: "chip want", href: ref("want", w), html: esc(w) })))
+        : h("p", { class: "muted" }, "none"),
+      h("p", { class: "meta" }, "Threads"),
+      threads.length ? h("div", null, threads.map(t => threadPill(t))) : h("p", { class: "muted" }, "none"),
+      h("p", { class: "meta" }, plural(scenarios.length, "scenario")),
+      scenarios.length
+        ? h("ul", { class: "files" }, scenarios.map(file => {
+            const days = moduleDays(m.id, file);
+            return h("li", null,
+              h("a", { href: ref("scenario", slugOf(file)), class: "mono", title: file }, basename(file)),
+              days ? h("span", { class: "meta" }, "  day " + days) : null);
+          }))
+        : h("p", { class: "muted" }, "No scenario covers this Module (CW009)."),
+      m.locations && m.locations.length
+        ? h("div", null, h("h2", null, "Places"),
+            h("div", null, m.locations.map(l => h("span", { class: "chip" }, l))))
+        : null,
+      h("h2", null, "Gaps"),
+      gapList([].concat(gapsOf(m.id), ...quests.map(q => gapsOf(q.id)))));
+
+    const head = h("div", { class: "meta" }, m.code ? "Module " + m.code + " · " : "", m.id,
+      " · ", levelText(m), " · ",
+      m.reachable ? h("span", { class: "pill ok" }, "reachable")
+                  : h("span", { class: "pill bad" }, "cannot open"),
+      h("div", null, m.rel));
+
+    currentRef = "module:" + m.id;
+    mount(pageBox,
+      pageTrail("module", m.title, [actCrumb(act)]),
+      h("h1", null, m.title),
+      head,
+      h("div", { class: "cols" },
+        h("section", null, h("h2", null, "Opening gate"),
+          m.gate ? condChips(m.gate) : h("p", { class: "muted" }, "always — the opening Module"),
+          h("h2", null, "Quests"), questTable),
+        coverage));
+  }
+
+  // ---- L3: a Quest ---------------------------------------------------------
+  function renderQuest(id) {
+    const q = byId.quest[id];
+    if (!q) return renderGaps();
+    const module = byId.module[q.module];
+    const scenarios = (INDEX.scenarios_by_quest || {})[id] || [];
+    const chain = h("div", { class: "chain" });
+    (q.milestones || []).forEach((s, i) => {
+      if (i) chain.append(h("span", { class: "arrow" }, "→"));
+      chain.append(h("div", { class: "step" },
+        h("div", null, h("span", { class: "type" }, s.type || "step"), " ",
+          h("span", { class: "id" }, s.id)),
+        s.description ? h("div", null, s.description) : null,
+        h("div", null, s.when ? condChips(s.when) : h("span", { class: "muted" }, "no condition")),
+        h("div", { class: "meta" }, "next: " + (s.next || "—"))));
+    });
+    chain.append(h("span", { class: "arrow" }, "→"));
+    chain.append(h("div", { class: "step" }, h("span", { class: "type" }, "on_complete")));
+
+    currentRef = "quest:" + q.id;
+    mount(pageBox,
+      pageTrail("quest", q.title, [actCrumb(byId.act[q.act]), moduleCrumb(module)]),
+      h("h1", null, q.title),
+      h("div", { class: "meta" }, q.id, q.thread ? " · thread " + q.thread : "",
+        q.level != null ? " · level " + q.level : "", " · ",
+        q.reachable ? h("span", { class: "pill ok" }, "reachable")
+                    : h("span", { class: "pill bad" }, "cannot open"),
+        q.why_unreachable ? " — " + q.why_unreachable : "", h("div", null, q.rel)),
+      h("h2", null, "Availability gate (the sidecar)"),
+      q.gate ? condChips(q.gate) : h("p", { class: "muted" }, "No availability gate in the sidecar (CW005)."),
+      h("h2", null, "Milestones"),
+      chain,
+      h("h2", null, "Outcome"),
+      h("div", null,
+        (q.sets || []).length ? h("div", null, h("span", { class: "op" }, "sets"), q.sets.map(setChip)) : null,
+        (q.resolves || []).length ? h("div", null, h("span", { class: "op" }, "resolves"),
+          q.resolves.map(w => h("a", { class: "chip want", href: ref("want", w), html: esc(w) }))) : null,
+        (q.fails || []).length ? h("div", null, h("span", { class: "op" }, "fails"),
+          q.fails.map(w => h("a", { class: "chip want", href: ref("want", w), html: esc(w) }))) : null,
+        q.giver ? h("div", { class: "meta" }, "giver: " + q.giver) : null,
+        q.from_want ? h("div", { class: "meta" }, "from want: ",
+          h("a", { href: ref("want", q.from_want), html: esc(q.from_want) })) : null),
+      h("h2", null, "Scenarios"),
+      scenarios.length ? h("ul", { class: "files" }, scenarios.map(file => {
+                          const days = ((INDEX.quest_days || {})[id] || [])
+                            .filter(d => d.scenario === file && d.day != null).map(d => d.day);
+                          return h("li", null,
+                            h("a", { href: ref("scenario", slugOf(file)), class: "mono", title: file },
+                              basename(file)),
+                            days.length ? h("span", { class: "meta" }, "  day " + days.join(", ")) : null);
+                        }))
+                       : h("p", { class: "muted" }, "No scenario plays this Quest (CW009)."),
+      h("h2", null, "Gaps"),
+      gapList(gapsOf(q.id)),
+    );
+  }
+
+  // ---- L3: a flag ----------------------------------------------------------
+  function renderFlag(id) {
+    const f = byId.flag[id];
+    if (!f) return renderGaps();
+    currentRef = "flag:" + id;
+    const scenarios = D.scenarios.filter(s => s.flags.includes(id));
+    mount(pageBox,
+      pageTrail("flag", id, []),
+      h("h1", { class: "mono" }, id),
+      h("div", { class: "meta" },
+        f.declared ? h("span", { class: "pill ok" }, "declared") : h("span", { class: "pill bad" }, "not declared"),
+        " ", f.reachable ? h("span", { class: "pill ok" }, "reachable") : h("span", { class: "pill bad" }, "not reachable"),
+        f.inevitable ? h("span", { class: "pill" }, "inevitable") : null),
+      f.description ? h("p", null, f.description) : null,
+      h("div", { class: "cols" },
+        h("section", null,
+          h("h2", null, "Set by"),
+          (f.set_by || []).length ? h("table", { class: "grid" },
+            h("thead", null, h("tr", null, h("th", null, "Kind"), h("th", null, "Entity"), h("th", null, "Act"))),
+            h("tbody", null, f.set_by.map(s => h("tr", null,
+              h("td", null, s.kind),
+              h("td", null, targetLink(s.kind, s.id), h("div", { class: "meta mono" }, s.where || "")),
+              h("td", null, s.act || "—"))))) : h("p", { class: "muted" }, "Nothing sets it."),
+          h("h2", null, "Thread interface"),
+          (f.threads || []).length ? h("div", null, f.threads.map(t => threadPill(t)))
+                                  : h("p", { class: "muted" }, "No thread card claims it (CW012)."),
+        ),
+        h("section", null,
+          h("h2", null, "Read by"),
+          (f.read_by || []).length ? h("table", { class: "grid" },
+            h("thead", null, h("tr", null, h("th", null, "Entity"), h("th", null, "Where"))),
+            h("tbody", null, f.read_by.map(r => h("tr", null,
+              h("td", null, targetLink(r.kind, r.id)),
+              h("td", null, r.context, r.act ? h("span", { class: "meta" }, " · " + r.act) : null)))))
+            : h("p", { class: "muted" }, "Nothing reads it."),
+          (f.count_conds || []).length ? h("div", null, h("h2", null, "Counters"),
+            h("p", { class: "meta" }, "A counter needs that many sources; this flag has " +
+              (f.set_by || []).length + "."),
+            f.count_conds.map(c => h("div", { class: "mono" }, c.kind + " " + c.id + " needs " + c.need))) : null,
+          h("h2", null, "Scenarios expecting it"),
+          scenarios.length ? h("ul", { class: "files" }, scenarios.map(s => h("li", null,
+                            h("a", { href: ref("scenario", s.slug), title: s.file }, s.name))))
+                           : h("p", { class: "muted" }, "none"),
+          h("h2", null, "Gaps"),
+          gapList(gapsOf(id)),
+        )),
+    );
+  }
+
+  function targetLink(kind, id) {
+    const map = { QUEST: "quest", MODULE: "module", WORLD_EVENT: "event", WANT: "want" };
+    const prefix = map[kind];
+    if (!prefix) return h("span", { class: "mono" }, id);
+    const exists = (prefix === "quest" && byId.quest[id]) || (prefix === "module" && byId.module[id]) ||
+                   (prefix === "event" && byId.event[id]) || (prefix === "want" && byId.want[id]);
+    return exists ? h("a", { href: "#" + prefix + ":" + id, class: "mono" }, id)
+                  : h("span", { class: "mono" }, id);
+  }
+
+  // ---- L3: a Want ----------------------------------------------------------
+  function renderWant(id) {
+    const w = byId.want[id];
+    if (!w) return renderGaps();
+    currentRef = "want:" + id;
+    const quests = D.quests.filter(q => (w.resolvable_by || []).includes(q.id));
+    mount(pageBox,
+      pageTrail("want", id, [byId.thread[w.thread]
+        ? crumb("thread", byId.thread[w.thread].title, "#thread:" + w.thread) : null]),
+      h("h1", { class: "mono" }, id),
+      h("div", { class: "meta" }, w.npc || "", w.thread ? " · thread " + w.thread : "",
+        w.deadline_days != null ? " · deadline " + w.deadline_days + "d" : "",
+        " ", w.deadline_only ? h("span", { class: "pill bad" }, "deadline only") : null,
+        h("div", null, w.rel)),
+      h("h2", null, "Urgent when"),
+      condChips(w.urgent_when),
+      h("h2", null, "Resolution paths"),
+      quests.length ? h("table", { class: "grid" },
+        h("thead", null, h("tr", null, h("th", null, "Quest"), h("th", null, "Module"), h("th", null, "Reachable"))),
+        h("tbody", null, quests.map(q => h("tr", null,
+          h("td", null, h("a", { href: ref("quest", q.id) }, q.title), h("div", { class: "mono meta" }, q.id)),
+          h("td", null, byId.module[q.module]
+            ? h("a", { href: ref("module", q.module) }, byId.module[q.module].title) : q.module),
+          h("td", null, q.reachable ? h("span", { class: "pill ok" }, "yes")
+                                    : h("span", { class: "pill bad" }, "no"))))))
+        : h("p", { class: "muted" }, "No Quest answers it: only the deadline can settle it."),
+      (w.deadline_sets || []).length ? h("div", null, h("h2", null, "On deadline"),
+        h("div", null, w.deadline_sets.map(setChip))) : null,
+      h("h2", null, "Gaps"),
+      gapList(gapsOf(id)),
+    );
+  }
+
+  function renderEvent(id) {
+    const e = byId.event[id];
+    if (!e) return renderGaps();
+    currentRef = "event:" + id;
+    mount(pageBox,
+      pageTrail("event", id, [actCrumb(byId.act[e.act])]),
+      h("h1", { class: "mono" }, id),
+      h("div", { class: "meta" }, e.scope, e.thread ? " · thread " + e.thread : "",
+        e.campaign ? " · from the campaign's overlay" : "", " · ", e.act || "campaign-wide",
+        h("div", null, e.rel)),
+      h("h2", null, "Fires when"),
+      condChips(e.when),
+      h("h2", null, "Then"),
+      h("div", null, (e.sets || []).map(setChip)),
+      h("h2", null, "Gates it opens"),
+      h("div", null, D.modules.filter(m => (m.gate_flags || {})[Object.keys(e.sets.reduce((a, f) => (a[f] = 1, a), {}))
+        .find(f => (m.gate_flags || {})[f])] || Object.keys(m.gate_flags || {}).some(f => (e.sets || []).includes(f)))
+        .map(m => h("a", { class: "chip module", href: ref("module", m.id), html: esc(m.title) }))),
+      h("h2", null, "Gaps"),
+      gapList(gapsOf(id)),
+    );
+  }
+
+  function renderThread(short) {
+    const t = byId.thread[short];
+    if (!t) return renderGaps();
+    currentRef = "thread:" + short;
+    const quests = D.quests.filter(q => q.thread === short);
+    const wants = D.wants.filter(w => w.thread === short);
+    mount(pageBox,
+      pageTrail("thread", t.title, []),
+      h("h1", null, t.title),
+      h("div", { class: "meta" }, t.id, " · ", h("span", { class: "pill " + t.class }, t.class),
+        " · armed by ", (t.armed_by || []).map(a => h("span", { class: "chip " + a.kind.toLowerCase() },
+          a.kind === "QUEST" ? "quest " + a.id : a.id)), h("div", null, t.rel)),
+      h("h2", null, "Quests in this campaign"),
+      quests.length ? h("ul", null, quests.map(q => h("li", null,
+        h("a", { href: ref("quest", q.id) }, q.title), " ",
+        q.reachable ? h("span", { class: "pill ok" }, "reachable")
+                    : h("span", { class: "pill bad" }, "no")))) : h("p", { class: "muted" }, "none"),
+      h("h2", null, "Wants live here"),
+      wants.length ? h("ul", null, wants.map(w => h("li", null,
+        h("a", { href: ref("want", w.id), class: "mono" }, w.id),
+        w.deadline_only ? h("span", { class: "pill bad" }, "deadline only") : null))) : h("p", { class: "muted" }, "none"),
+      h("h2", null, "Interface"),
+      h("div", null, (t.sets || []).map(f => h("span", { class: "chip set" }, f)),
+        (t.reads || []).map(f => h("span", { class: "chip flag" }, f))),
+    );
+  }
+
+  function renderAct(act) {
+    const a = byId.act[act];
+    if (!a) return renderGaps();
+    currentRef = "act:" + act;
+    const modules = D.modules.filter(m => m.act === act);
+    mount(pageBox,
+      pageTrail("act", a.title, []),
+      h("h1", null, a.title),
+      h("div", { class: "meta" }, a.scale || "", a.exit_flag ? " · exit " + a.exit_flag : "",
+        h("div", null, "act " + a.act + " · ordinal " + a.ordinal)),
+      h("h2", null, "Modules"),
+      h("table", { class: "grid" },
+        h("thead", null, h("tr", null, h("th", null, "Module"), h("th", null, "Levels"),
+                           h("th", null, "Quests"), h("th", null, "Gate"))),
+        h("tbody", null, modules.map(m => h("tr", null,
+          h("td", null, h("a", { href: ref("module", m.id) }, m.title)),
+          h("td", null, levelText(m)),
+          h("td", null, String(m.quests.length)),
+          h("td", null, (m.gate_flags ? Object.keys(m.gate_flags) : []).map(f => flagChip(f)))))),
+      ),
+      h("h2", null, "Gaps"),
+      gapList(D.gaps.filter(g => (g.entities || []).includes(act))),
+    );
+  }
+
+  // ---- Scenarios -----------------------------------------------------------
+  //
+  // A scenario is the campaign's proof, so it gets the same treatment as the ladder: a page of its
+  // own, and a picture. The picture is the ladder with the Modules the scenario actually walks lit
+  // up and numbered in the order it walks them -- which is how you see that a test skips an act.
+
+  function scenarioBySlug(slug) {
+    return D.scenarios.find(x => x.slug === slug || basename(x.file) === slug);
+  }
+
+  function renderScenarios() {
+    currentRef = null;
+    const all = D.scenarios;
+    const playthroughs = all.filter(x => x.playthrough);
+    const tests = all.filter(x => !x.playthrough);
+    const coverage = INDEX.scenario_coverage || {};
+    const modules = D.modules;
+    const thin = modules.filter(m => (coverage[m.id] || 0) <= 1);
+    const unseen = D.quests.filter(q => !((INDEX.scenarios_by_quest || {})[q.id] || []).length);
+
+    const row = scenario => h("tr", null,
+      h("td", null, h("a", { href: ref("scenario", scenario.slug) }, scenario.name),
+        h("div", { class: "mono muted" }, basename(scenario.file))),
+      h("td", null, scenario.run_days == null ? "—" : String(scenario.run_days)),
+      h("td", null, String(scenario.actions.length)),
+      h("td", null, scenario.visit_modules.length
+        ? scenario.visit_modules.slice(0, 9).map(id => {
+            const m = byId.module[id];
+            const act = m ? (byId.act[m.act] || {}) : {};
+            return h("a", {
+              class: "chip module", href: ref("module", id), title: (m ? m.title : id),
+              html: esc(act.act || "?") });
+          })
+        : h("span", { class: "muted" }, "none")),
+      h("td", null, assertsOf(scenario).length ? String(assertsOf(scenario).length)
+                                               : h("span", { class: "muted" }, "0")));
+
+    mount(pageBox,
+      trail(crumb("page", "Scenarios", null)),
+      h("h1", null, "Scenarios"),
+      h("p", { class: "summary" },
+        `${all.length} scenarios for ${modules.length} Modules: ${playthroughs.length} playthrough(s) `
+        + `and ${tests.length} tests. The playthroughs are the spine; the tests are the assurance.`),
+      modules.length ? h("p", { class: "meta" },
+        `Every Module has at least one scenario` , thin.length
+          ? ` except ${thin.length}: ${thin.map(m => m.id).join(", ")}` : "") : null,
+      unseen.length ? h("p", { class: "meta" },
+        `${unseen.length} Quest(s) with no scenario: ${unseen.slice(0, 6).map(q => q.id).join(", ")}`
+        + (unseen.length > 6 ? " …" : "")) : null,
+
+      playthroughs.length ? h("h2", null, "Playthroughs") : null,
+      playthroughs.length ? scenarioTable(playthroughs, row) : null,
+      h("h2", null, "Tests"),
+      scenarioTable(tests, row),
+    );
+  }
+
+  // A stage test does not play the campaign from day 0: it starts from `inputs`. Showing them is
+  // the difference between "this test walks Act V" and "this test assumes you got there".
+  function inputsOf(scenario) {
+    const inputs = scenario.inputs;
+    if (!Array.isArray(inputs) || !inputs.length) return null;
+    const chips = [];
+    inputs.forEach(entry => {
+      if (!entry || typeof entry !== "object") return;
+      const day = entry.day == null ? "" : "day " + entry.day + ": ";
+      if (entry.set_flag) {
+        chips.push(h("span", { class: "chip flag" }, day + entry.set_flag));
+      } else {
+        chips.push(h("span", { class: "chip" }, day + Object.keys(entry).join(", ")));
+      }
+    });
+    return h("div", { class: "expect-row", style: "margin-top:.5rem" },
+      h("span", { class: "lbl" }, "starts from"),
+      h("div", null, chips.length ? chips : h("span", { class: "mono" }, JSON.stringify(inputs))));
+  }
+
+  function scenarioTable(list, row) {
+    return h("table", { class: "grid" },
+      h("thead", null, h("tr", null,
+        h("th", null, "Scenario"), h("th", null, "Days"), h("th", null, "Actions"),
+        h("th", null, "Walks"), h("th", null, "Asserts"))),
+      h("tbody", null, list.map(row)));
+  }
+
+  function assertsOf(scenario) {
+    const out = [];
+    ["expect_flags", "expect_not_flags", "expect_modules", "expect_events", "expect_not_events",
+     "expect_wants", "expect_edges", "expect_not_edges", "expect_rejected"].forEach(key => {
+      if ((scenario[key] || []).length) out.push([key, scenario[key]]);
+    });
+    if (Object.keys(scenario.expect_fired_between || {}).length) out.push(["fired_between", []]);
+    return out;
+  }
+
+  function renderScenario(slug) {
+    const sc = scenarioBySlug(slug);
+    if (!sc) return renderScenarios();
+    const quests = sc.actions.filter(a => a.quest);
+
+    const actionRow = a => {
+      const cells = [];
+      if (a.quest) {
+        const q = byId.quest[a.quest];
+        cells.push(h("span", null, h("a", { href: ref("quest", a.quest) }, q ? q.title : a.quest),
+          h("div", { class: "mono muted" }, a.quest)));
+      }
+      if (a.kill) cells.push(h("span", null, "kills ", h("span", { class: "mono" }, a.kill)));
+      if (a.player_at) cells.push(h("span", null, "player at ", h("span", { class: "mono" }, a.player_at)));
+      (a.moves || []).forEach(m => cells.push(h("span", null, "moves ",
+        h("span", { class: "mono" }, (m.npc || "?") + " → " + (m.to || "?")))));
+      if (a.effects) cells.push(h("span", { class: "mono" }, JSON.stringify(a.effects)));
+      return h("tr", null, h("td", { class: "mono" }, a.day == null ? "—" : String(a.day)),
+        h("td", null, cells.length ? cells : h("span", { class: "muted" }, "—")));
+    };
+
+    const expectRow = (label, values, cls) => values && values.length
+      ? h("div", { class: "expect-row" },
+          h("span", { class: "lbl" }, label),
+          h("div", null, values.map(v => h("a", {
+            class: "chip " + (cls || ""), href: entityHref(v), html: esc(v) }))))
+      : null;
+
+    const firedEvents = Object.keys(sc.expect_fired_between || {});
+    const firedBetween = firedEvents.length
+      ? h("div", { class: "expect-row" },
+          h("span", { class: "lbl" }, "fires"),
+          h("div", null, firedEvents.map(event => {
+            const window = sc.expect_fired_between[event];
+            const days = Array.isArray(window) ? window.join("–") : String(window);
+            return h("div", null,
+              h("a", { class: "chip event", href: ref("event", event), html: esc(event) }),
+              h("span", { class: "meta" }, "  day " + days));
+          })))
+      : null;
+
+    currentRef = "scenario:" + sc.slug;
+    mount(pageBox,
+      pageTrail("scenario", sc.name, []),
+      h("h1", null, sc.name),
+      h("div", { class: "meta" },
+        sc.playthrough ? h("span", { class: "pill managed" }, "playthrough")
+                       : h("span", { class: "pill none" }, "test"),
+        " ", sc.run_days == null ? "" : sc.run_days + " days · ",
+        plural(sc.actions.length, "action"), " · ",
+        plural(sc.visit_modules.length, "Module") + " walked",
+        h("div", { class: "mono" }, sc.file)),
+      sc.description ? h("p", { class: "summary" }, sc.description) : null,
+      inputsOf(sc),
+      h("h2", null, "The path"),
+      pathBox(sc),
+
+      h("div", { class: "cols" },
+        h("section", null,
+          h("h2", null, "Actions"),
+          h("table", { class: "grid" },
+            h("thead", null, h("tr", null, h("th", null, "Day"), h("th", null, "What"))),
+            h("tbody", null, sc.actions.map(actionRow)))),
+        h("section", null,
+          h("h2", null, "What it asserts"),
+          expectRow("flags", sc.expect_flags, "flag"),
+          expectRow("must not be set", sc.expect_not_flags, "flag neg"),
+          expectRow("Modules", sc.expect_modules, "module"),
+          expectRow("events", sc.expect_events, "event"),
+          expectRow("must not fire", sc.expect_not_events, "event neg"),
+          expectRow("Wants", sc.expect_wants, "want"),
+          expectRow("edges", sc.expect_edges),
+          expectRow("must not hold", sc.expect_not_edges),
+          expectRow("rejected Quests", sc.expect_rejected, "quest neg"),
+          firedBetween,
+          assertsOf(sc).length || firedBetween.length ? null
+            : h("p", { class: "muted" }, "It asserts nothing: a scenario with no `expect` proves only that nothing crashes."),
+        )),
+    );
+  }
+
+  function entityHref(id) {
+    if (byId.module[id]) return ref("module", id);
+    if (byId.quest[id]) return ref("quest", id);
+    if (byId.flag[id]) return ref("flag", id);
+    if (byId.want[id]) return ref("want", id);
+    if (byId.event[id]) return ref("event", id);
+    return "#scenarios";
+  }
+
+  // The ladder again, small: every Module drawn, the ones this scenario walks filled in and
+  // numbered by the order it reaches them.
+  function pathBox(scenario) {
+    const L = LAYOUT;
+    const box = h("div", { class: "path-box" });
+    if (!L.nodes || !L.nodes.length) return box;
+    const NS = SVGNS;
+    const svg = document.createElementNS(NS, "svg");
+    // Crop to the acts that have Modules: the campaign rail is not drawn here, and an empty
+    // 450 px lane would shrink every node for nothing.
+    const used = (L.columns || []).filter(col =>
+      L.nodes.some(n => n.column === col.id && n.kind === "module"));
+    const minX = used.length ? Math.min(...used.map(c => c.x)) - 24 : 0;
+    const maxX = used.length ? Math.max(...used.map(c => c.x + c.w)) + 24 : L.width;
+    const maxY = Math.max(...L.nodes.map(n => n.y + n.h));
+    svg.setAttribute("viewBox", `${minX} 68 ${maxX - minX} ${maxY + 24 - 68}`);
+    svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
+
+    (L.columns || []).forEach(col => {
+      const nodes = L.nodes.filter(n => n.column === col.id && n.kind === "module");
+      if (!nodes.length) return;
+      svg.append(mk("rect", { x: col.x - 12, y: 96, width: col.w + 24,
+                              height: maxY - 96 + 12, rx: 8, class: "lane" }));
+      const t = mk("text", { x: col.x - 4, y: 90, class: "path-act" });
+      t.textContent = col.title;
+      svg.append(t);
+    });
+
+    // A Module can be reached twice (the playthrough goes back to the Quay-boy on day 10), so the
+    // markers are per *visit*, not per Module, and they are spaced along the node rather than stacked
+    // on one point.
+    const visitsByModule = new Map();
+    (scenario.visits || []).forEach((visit, index) => {
+      if (!visitsByModule.has(visit.module)) visitsByModule.set(visit.module, []);
+      visitsByModule.get(visit.module).push(index + 1);
+    });
+
+    L.nodes.forEach(node => {
+      if (node.kind !== "module") return;
+      const seen = visitsByModule.has(node.ref);
+      svg.append(mk("rect", { x: node.x, y: node.y, width: node.w, height: node.h,
+                              class: "path-node" + (seen ? " visited" : " skipped") }));
+      const lines = wrap(node.label, 30).slice(0, 2);
+      lines.forEach((line, i) => {
+        const t = mk("text", { x: node.x + 8, y: node.y + 15 + i * 11,
+                               class: "path-label" + (seen ? " visited" : "") });
+        t.textContent = line;
+        svg.append(t);
+      });
+      if (seen) {
+        const numbers = visitsByModule.get(node.ref);
+        const t = mk("text", { x: node.x + 8, y: node.y + 30, class: "path-label visited" });
+        t.textContent = (numbers.length > 1 ? "visits " : "visit ") + numbers.join(", ");
+        svg.append(t);
+      }
+    });
+
+    const markerAt = (moduleId, visitIndex) => {
+      const node = L.nodes.find(n => n.kind === "module" && n.ref === moduleId);
+      if (!node) return null;
+      const slots = visitsByModule.get(moduleId) || [visitIndex];
+      const slot = Math.max(0, slots.indexOf(visitIndex));
+      return { x: node.x + 22 + slot * 24, y: node.y + node.h - 16, node, slot };
+    };
+
+    let previous = null;
+    (scenario.visits || []).forEach((visit, index) => {
+      const point = markerAt(visit.module, index + 1);
+      if (!point) return;
+      if (previous) {
+        const x1 = previous.x + 9, y1 = previous.y;
+        const mid = (x1 + point.x) / 2;
+        svg.append(mk("path", { d: `M ${x1} ${y1} C ${mid} ${y1}, ${mid} ${point.y}, ${point.x} ${point.y}`,
+                                class: "path-edge" }));
+        if (visit.day != null) {
+          // The day sits just above the Module it arrives at, in the gap between two nodes: at the
+          // middle of the curve, or beside the marker, it lands on a title and cannot be read.
+          const label = mk("text", { x: point.x, y: point.node.y - 5 - point.slot * 9,
+                                     class: "path-label path-when", "text-anchor": "middle" });
+          label.textContent = "day " + visit.day;
+          svg.append(label);
+        }
+      }
+      const step = mk("g", { class: "path-step" });
+      step.append(mk("rect", { x: point.x - 8, y: point.y - 8, width: 17, height: 16 }));
+      const num = mk("text", { x: point.x + 0.5, y: point.y + 3, class: "path-day",
+                               "text-anchor": "middle" });
+      num.textContent = String(index + 1);
+      step.append(num);
+      const tip = mk("title", {});
+      tip.textContent = "visit " + (index + 1) + (visit.day != null ? " · day " + visit.day : "")
+        + " · " + (byId.module[visit.module] ? byId.module[visit.module].title : visit.module);
+      step.append(tip);
+      svg.append(step);
+      previous = point;
+    });
+
+    box.append(svg);
+    if ((scenario.visits || []).length) {
+      box.append(h("div", { class: "path-hint" },
+        h("span", null, h("span", { class: "sw" }, "1"),
+          "the order the scenario reaches each Module"),
+        h("span", null, h("span", { class: "ln" }),
+          "a hop: it moved to another Module; ", h("b", null, "day N"), " is when it arrives"),
+        h("span", null, h("span", { class: "sw on" }, ""), "a Module it plays in"),
+        h("span", null, h("span", { class: "sw off" }, ""), "a Module it never reaches")));
+    }
+    box.append(svg);
+    return box;
+  }
+
+  // ---- the gaps page -------------------------------------------------------
+  function renderGaps() {
+    currentRef = null;
+    const groups = {};
+    D.gaps.forEach(g => (groups[g.code] = groups[g.code] || []).push(g));
+    mount(pageBox,
+      trail(crumb("page", "Gaps", null)),
+      h("h1", null, "Gaps"),
+      h("p", { class: "summary" }, D.counts.gaps + " gap(s): " + D.counts.errors + " error, " +
+        D.counts.warns + " warn, " + D.counts.infos + " info. " +
+        "Gaps are the work, not a failure: only an ERROR stops the build."),
+      ...Object.keys(groups).sort().map(code => h("section", null,
+        h("h2", null, code + " — " + groups[code].length),
+        h("p", { class: "meta" }, groups[code][0].action || ""),
+        ...groups[code].map(g => h("div", { class: "issue " + g.level },
+          g.message, h("span", { class: "where" }, g.where ? "  " + g.where : ""),
+          (g.entities || []).length ? h("div", null, g.entities.map(e => entityChip(e))) : null)),
+      )),
+      h("h2", null, "Assumed, not modelled"),
+      h("p", { class: "meta" }, (D.assumed || []).join(", ") || "none"),
+    );
+  }
+
+  function entityChip(id) {
+    if (byId.module[id]) return h("a", { class: "chip module", href: ref("module", id), html: esc(id) });
+    if (byId.quest[id]) return h("a", { class: "chip quest", href: ref("quest", id), html: esc(id) });
+    if (byId.flag[id]) return h("a", { class: "chip flag", href: ref("flag", id), html: esc(id) });
+    if (byId.want[id]) return h("a", { class: "chip want", href: ref("want", id), html: esc(id) });
+    if (byId.event[id]) return h("a", { class: "chip event", href: ref("event", id), html: esc(id) });
+    return h("span", { class: "chip" }, id);
+  }
+
+  // ---- chrome --------------------------------------------------------------
+  const stats = document.getElementById("stats");
+  stats.textContent = D.counts.modules + " Modules · " + D.counts.reachable_quests + "/" +
+    D.counts.quests + " Quests reachable · " + D.counts.threads + " threads · " +
+    D.counts.wants + " Wants · " + D.counts.flags + " flags · " + D.counts.scenarios +
+    " scenarios · " + D.counts.gaps + " gaps";
+
+  const pick = document.getElementById("campaignPick");
+  pick.append(h("option", { value: D.campaign.slug }, D.campaign.title));
+  pick.disabled = true;
+
+  document.querySelectorAll("#levelGroup button").forEach(b => {
+    b.addEventListener("click", () => {
+      const target = b.dataset.go;
+      go(target === "ladder" ? "#ladder" : "#" + target);
+    });
+  });
+
+  document.getElementById("legend").innerHTML = [
+    "<b>The ladder.</b>",
+    '<div>Acts are lanes; each Module sits in its act.</div>',
+    '<div><span class="ln"></span>a gate flag, from the Quest or event that sets it</div>',
+    '<div><span class="ln blocked"></span>a source that is blocked</div>',
+    '<div><span class="sw"></span>a Module</div>',
+    '<div><span class="sw bad"></span>a Module that cannot open</div>',
+    "<div>The number on a node is its gaps (ember = error).</div>",
+    "<div>Click a Module for its Quests, gates and coverage.</div>"
+  ].join("");
+
+  render();
+})();
+</script>
+</body>
+</html>

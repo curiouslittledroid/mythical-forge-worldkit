@@ -95,6 +95,11 @@ to run rather than guessing.
 | `make_plotweb.py` | Builds the plot-web dataset, the viewer, the Obsidian canvases and the interaction grid from the thread cards and the flag register. Reads this world's clusters from `author-docs/plotweb-clusters.yaml` (the kit ships a skeleton) and **warns** when a thread has none. `--check` validates, `--list` prints the threads and couplings. |
 | `plotweb_viewer.html` | The viewer template `make_plotweb.py` embeds the dataset in. |
 | `test_make_plotweb.py` | Its tests: the flow-mapping reader, the state-graph table and the coupling rules; in a world, one read-only pass. |
+| `make_campaign.py` | Builds a campaign's dataset and viewer from the CAMPAIGN/OVERLAY/MODULE/QUEST blocks, the thread cards, the flag register and the scenario gates, and reports the **gaps** (which are the product). `--campaign <slug>`, `--check` (exit 1 on an ERROR only), `--list`, `--brief`, `--what-if`. |
+| `flowyaml.py` | The reader for the **engine blocks'** YAML subset: block and flow mappings, nested. The kit's `yaml_subset` refuses flow mappings by design; engine blocks use them everywhere. |
+| `campaign_viewer.html` | The viewer template `make_campaign.py` embeds the dataset in. |
+| `test_make_campaign.py` | Its tests: the blocks, the acts, the ladder and the reachability analysis; in a world, both real campaigns. |
+| `test_flowyaml.py` | Its tests: scalars, flow mappings and blocks; in a world, every engine block in the vault. |
 | `local/make_atlas.py` | Renders the SVG sheets. **World-owned** (D16): label placement, the frame layout and the map title are world choices, so it lives in `tools/local/` and `sync-tooling.sh` never touches it. |
 
 The `test_*.py` suites are the **kit's**: fixtures asserting the kit's own code. The kit's `ci.yml`

@@ -118,6 +118,7 @@ if [ "$DRY" = 0 ] && [ "$FORCE" = 0 ] && [ -z "${SYNC_REEXEC:-}" ] && [ -d "$WOR
              .pi/prompts/image-iterate.md .pi/prompts/image-prompt.md \
              .pi/prompts/image-run.md .pi/prompts/new-creature.md \
              .pi/prompts/timeline-refresh.md .pi/prompts/plotweb-refresh.md \
+             .pi/prompts/campaign-refresh.md \
              .github/workflows 2>/dev/null \
            | grep -vE ' tools/local/| site/src/pages/(index|about|follow)\.astro$' || true)"
   if [ -n "$dirty" ]; then
