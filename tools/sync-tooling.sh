@@ -129,6 +129,7 @@ if [ "$DRY" = 0 ] && [ "$FORCE" = 0 ] && [ -z "${SYNC_REEXEC:-}" ] && [ -e "$WOR
              .pi/prompts/image-run.md .pi/prompts/new-creature.md \
              .pi/prompts/timeline-refresh.md .pi/prompts/plotweb-refresh.md \
              .pi/prompts/campaign-refresh.md .pi/prompts/narrate-playthrough.md \
+             .pi/prompts/README.md \
              .github/workflows 2>/dev/null \
            | grep -vE ' tools/local/| site/src/(pages|generated|content|data)/' || true)"
   if [ -n "$dirty" ]; then

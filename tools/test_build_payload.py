@@ -58,6 +58,7 @@ def make_kit(root: Path, pin: str = "v9.9.9-test") -> Path:
         "template/worldkit-docs/licensing.md": "# licensing\n",
         "template/worldkit-templates/topic.md": "# a template\n",
         "template/author-docs/README.md": "# the kit's author-docs README\n",
+        "template/.pi/prompts/README.md": "# the kit's prompts README\n",
         "template/.pi/prompts/new-creature.md": "# a prompt\n",
         "template/example-world/world.config.yaml": "world:\n  id: world_fixture\n",
         "site-theme/package.json": "{}\n",

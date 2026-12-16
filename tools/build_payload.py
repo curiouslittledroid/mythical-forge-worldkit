@@ -128,6 +128,7 @@ REQUIRED = (
     "template/worldkit-templates/",
     "template/author-docs/README.md",
     "template/.pi/prompts/",
+    "template/.pi/prompts/README.md",
     "tools/local/README.md",
     "template/example-world/world.config.yaml",
     "site-theme/package.json",

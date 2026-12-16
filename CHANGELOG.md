@@ -23,6 +23,15 @@ list (a prompt missing from it is a file a world's uncommitted edit to can be ov
 that kept its own copy of the same name receives the kit's at the next sync. A world on 5.0.0
 absorbs this silently: the sync adds the prompt and nothing else moves.
 
+**`.pi/prompts/README.md` lists the kit's prompts.** The folder held ten prompt templates and no
+index of them: what each one does, the arguments it takes, and where its mechanism lives. The README
+now says all three, in a table, plus how to call a prompt (the filename is the `/` command, the
+arguments follow the quoting Pi uses, the defaults apply when you leave one out), that a prompt is a
+sequence and the document it names is the authority, and that a world's own prompts in the folder are
+never deleted by a sync. It travels the same way the prompts do — copied by name; named in the sync's
+dirty-check list (and held there by `PromptsListCase`), required in the payload and in the template's
+completeness check.
+
 ---
 
 **The exported template lints clean again, and the workflow that proves it runs.** The Template fork

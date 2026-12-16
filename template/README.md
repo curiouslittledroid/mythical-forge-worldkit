@@ -140,7 +140,7 @@ will fail the build if a citation rots.
 | Check my work | `python3 tools/lint.py` |
 | Prove the whole pipeline | `tools/verify-world.sh` |
 | Publish the player-facing view | the kit's `worldkit-docs/site-publishing.md`, plus this world's `author-docs/site.md` |
-| Add a creature, an image, refresh the map, or run a narrated playthrough | `.pi/prompts/` (the project prompts) |
+| Add a creature, an image, refresh the map, or run a narrated playthrough | `.pi/prompts/` (the project prompts; its README lists them) |
 
 ---
 
