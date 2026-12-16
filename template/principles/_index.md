@@ -17,7 +17,7 @@ written as **questions** because a boiled-down version of another world's answer
 - [[permanence-rules]] — what can never be restored, and why
 - [[originality-guardrails]] — what this world must not be
 
-The vault's contents are in [[worldkit-docs/_index|World Notes]].
+The vault's contents are in [[author-docs/_index|Author Documents]].
 
 Answer them with the user in the first session. The kit's `campaign-authoring-guide.md`
 is the authority on **how to run that session**; this folder is the world's own answers.

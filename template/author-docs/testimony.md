@@ -11,8 +11,8 @@ engine: false
 
 **Summary:** This world's own testimony device: the book an account is quoted from, the cast of
 tellers and their voice sheets, and the worked example. **The how-to is the kit's
-`worldkit-docs/testimony-guide.md`** — what a testimony is for, the specification and the procedure. Cite it as
-"the kit's `worldkit-docs/testimony-guide.md` §N"; never by wikilink. This note holds only what is this world's.
+`worldkit-docs/testimony-guide.md`** — what a testimony is for, the specification and the procedure. Cite it by name
+and section — "the kit's `worldkit-docs/testimony-guide.md`", with the section number — never by wikilink. This note holds only what is this world's.
 
 **A world that publishes no testimony** deletes the `testimony` feature from `world.config.yaml`, and
 this note with it.

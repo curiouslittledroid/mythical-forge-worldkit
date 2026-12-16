@@ -187,4 +187,4 @@ The remaining gap is the pipeline's, not the data's: `ZONE` is still not an enti
 - **[OPEN]** Where the Step 14 pipeline lives (TypeScript vs the current `tools/*.mjs`) is still open in [[ROADMAP]] Step 14, and decides whether the codex can link `packages/authored-content` as a workspace dependency.
 - **[OPEN]** Zones: the Severed West defines a fourth sub-region, **the Margin** (the coasts, where its 250,000 people actually live), which has no note and is not drawn. Give it a zone note, or fold it into the Provinces? ([[game-ready-pipeline]] §9.1)
 
-See also: the kit's `worldkit-docs/world-conventions-guide.md` §9 (engine blocks), [[pilot-findings]], [[mechanics-gap-register|the Mechanics Gap Register]], [[world-events-design]], [[open-questions]].
+See also: the kit's `worldkit-docs/world-conventions-guide.md` §9 (engine blocks), [[mechanics-gap-register|the Mechanics Gap Register]], [[world-events-design]], [[open-questions]].

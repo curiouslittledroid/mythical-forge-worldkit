@@ -23,6 +23,19 @@ list (a prompt missing from it is a file a world's uncommitted edit to can be ov
 that kept its own copy of the same name receives the kit's at the next sync. A world on 5.0.0
 absorbs this silently: the sync adds the prompt and nothing else moves.
 
+---
+
+**The exported template lints clean again, and the workflow that proves it runs.** The Template fork
+workflow's "Exporting over an existing checkout keeps its .git" step still created `/tmp/over/meta`
+after the folder rename, while writing its stray file to `/tmp/over/worldkit-docs/` — so the job
+failed before reaching any of the assertions it exists to make. And the skeleton itself carried four
+lint errors since the move: two dead wikilinks to `[[worldkit-docs/_index|World Notes]]` in
+`principles/_index.md` and `world/_index.md` (the kit's documents are not notes, so a wikilink to
+them is dead; the vault's contents are in `[[author-docs/_index]]`), a `[[pilot-findings]]` link in
+`author-docs/game-ready-pipeline.md` to a note only a world may keep, and a literal `§N` in
+`author-docs/testimony.md` that the linter reads as a stray separator. Both are fixed: a fresh fork
+lints with 0 errors, and Template fork reaches its assertions.
+
 ## 5.0.0 — the atlas renderer comes home, the script reference moves to `worldkit-docs/`, and the kit's tests stop travelling
 
 **This is the release that needs a migration note.** Three things a world may have come to rely on
