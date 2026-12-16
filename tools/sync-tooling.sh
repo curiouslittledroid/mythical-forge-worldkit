@@ -116,7 +116,10 @@ cpfile() {
 # --- the rails, before anything is fetched or written -----------------------------------------
 # Only the paths this sync actually replaces. `tools/local/`, the world's three site pages and its
 # own art are the world's, so a world is expected to have them dirty.
-if [ "$DRY" = 0 ] && [ "$FORCE" = 0 ] && [ -z "${SYNC_REEXEC:-}" ] && [ -d "$WORLD_ROOT/.git" ]; then
+# `-e`, not `-d`: in the bare-repo-plus-worktree layout these projects use, `.git` is a FILE, and
+# this rail was silently skipped for every world kept that way -- the same defect the drift check and
+# `init-world.sh` had already learned (docs/release-payload.md).
+if [ "$DRY" = 0 ] && [ "$FORCE" = 0 ] && [ -z "${SYNC_REEXEC:-}" ] && [ -e "$WORLD_ROOT/.git" ]; then
   dirty="$(git -C "$WORLD_ROOT" status --porcelain -- \
              tools worldkit-templates worldkit-docs meta/conventions site/src \
              site/image-prompts/README.md site/image-prompts/_style.md \
@@ -450,7 +453,7 @@ fi
 echo
 [ "$DRY" = 1 ] && echo "DRY RUN: nothing above was written." && echo
 echo "Review the diff, then run the proof:"
-if [ -d "$WORLD_ROOT/.git" ]; then git -C "$WORLD_ROOT" diff --stat; else echo "  (not a git repository: review and commit by hand)"; fi
+if [ -e "$WORLD_ROOT/.git" ]; then git -C "$WORLD_ROOT" diff --stat; else echo "  (not a git repository: review and commit by hand)"; fi
 echo "  cd $WORLD_ROOT && python3 tools/lint.py && tools/verify-world.sh"
 # A world does not receive the kit's CHANGELOG: it is the kit's own record, and the payload leaves it
 # out on purpose. Pointing at it was pointing at a file the reader does not have; the release notes

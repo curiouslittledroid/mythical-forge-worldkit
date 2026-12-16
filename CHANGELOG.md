@@ -87,7 +87,9 @@ tool generates into `site/src/generated/`, saw those files read as **stale kit f
 for deletion, by a refusal whose advice was to pass `--force` and confirm it. Both are the world's.
 The theme sync now **updates the kit's pages and never deletes one**, so a page a world wrote and
 its `generated/` directory both survive; the dirty check that would have refused the run over them
-was narrowed to the same rule. A world's own prompt in `.pi/prompts/` was the identical defect,
+was narrowed to the same rule -- and the rail now runs for every world, not only one whose `.git`
+is a directory: a world kept as a worktree was silently skipping it (`-e`, not `-d`, the fix the
+drift check already carries). A world's own prompt in `.pi/prompts/` was the identical defect,
 fixed in the entry below (3.4.2), which is why the release that first carried this also carried the
 prompts-by-name copy.
 
