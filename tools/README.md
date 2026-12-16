@@ -110,22 +110,6 @@ be tagged with one failing, and a red run a world cannot fix is noise. They ship
 copied whole, and they are for diagnosing a **tool**: `python3 tools/test_lint.py`. A world's own
 proof is `tools/verify-world.sh`; its config's is `check_config.py`.
 
-## Atlas tools
-
-The mechanism, the data schema and the recipes are the kit's `worldkit-docs/atlas.md`; a world's own frame,
-sheets and drawing rules are that world's business. Short version:
-
-```
-python3 tools/atlas_yaml.py maps/atlas-features.yaml   # validate
-python3 tools/atlas_tables.py                          # maps/atlas-features.md
-python3 tools/make_atlas.py                            # maps/svg/*.svg
-python3 tools/atlas_diff.py                            # what changed
-tools/atlas_previews.sh                                # PNG previews
-```
-
-A world may wire those five commands into one prompt or script; the kit does not, because
-what to re-read and what to reconcile is the world's.
-
 ## Transformer and thread tools
 
 ```
