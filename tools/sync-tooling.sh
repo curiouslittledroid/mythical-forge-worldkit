@@ -318,9 +318,15 @@ cp "$0" "$TMP/running.sh"
 # them in the world, not in the kit, DELETES them on every run, and the next lines recreate them --
 # so the end state is always right and nobody notices, until a run stops in between (a refusal is a
 # stop) and leaves a world with no rules, or no licence. `docs/` cost the release before this one.
-$RS --exclude 'local/' --exclude 'docs/' \
+$RS --exclude 'local/' --exclude 'docs/' --exclude 'README.md' \
     --exclude 'LICENSE' --exclude 'LICENSE-CONTENT' \
     --exclude '__pycache__' "$TMP/kit/tools/" "$WORLD_ROOT/tools/"
+# `tools/README.md` was the tool reference before it became `worldkit-docs/tools.md`; a world's old
+# copy is stale and goes. (Excluded from the rsync above so the deletion preview does not read it as
+# a world's own file in a directory the kit owns, and removed here like the stale `meta/` documents.)
+if [ -f "$WORLD_ROOT/tools/README.md" ]; then
+  if [ "$DRY" = 1 ]; then echo "would remove $WORLD_ROOT/tools/README.md"; else rm -f "$WORLD_ROOT/tools/README.md"; fi
+fi
 # `local/` is the world's, so the exclusion above is right -- and one file in it is the kit's: the
 # README that tells an author what the folder is for. Placed by name, like the prompts, because
 # `--exclude local/` would otherwise keep it from ever arriving.
@@ -360,7 +366,7 @@ fi
 mkplace "$WORLD_ROOT/worldkit-docs"
 for doc in world-conventions-guide site-publishing tag-vocabulary-guide testimony-guide \
            thread-pattern campaign-authoring-guide atlas agent-protocol tooling licensing \
-           timeline plot-web campaign-workbench simulate-world; do
+           timeline plot-web campaign-workbench simulate-world tools; do
   [ -f "$TMP/kit/template/worldkit-docs/$doc.md" ] && \
     cpfile "$TMP/kit/template/worldkit-docs/$doc.md" "$WORLD_ROOT/worldkit-docs/$doc.md"
 done

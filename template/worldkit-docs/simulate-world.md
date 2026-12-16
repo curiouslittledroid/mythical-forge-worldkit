@@ -107,7 +107,7 @@ narration.
 ## Running it
 
 The schemas come from the engine's published package, or from a platform checkout while one is being
-developed — `tools/README.md`'s setup section is the authority on which. Then:
+developed — `worldkit-docs/tools.md`'s setup section is the authority on which. Then:
 
 ```bash
 node tools/transform.mjs                                  # build the Game Ready Repository first

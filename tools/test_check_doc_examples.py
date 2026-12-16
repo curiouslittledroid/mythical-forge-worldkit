@@ -35,7 +35,8 @@ class DocCase(unittest.TestCase):
             "---\nid: npc_tomas_reed\n---\n\n# Tomas\n\nA faction: faction_ferry_creditors.\n",
             encoding="utf-8")
         (self.root / "tools").mkdir()
-        self.doc = self.root / "tools" / "README.md"
+        (self.root / "worldkit-docs").mkdir()
+        self.doc = self.root / "worldkit-docs" / "tools.md"
 
     def tearDown(self):
         check_doc_examples.ROOT = self._root
@@ -58,7 +59,7 @@ class TestDocExamples(DocCase):
         code, out = self.run_check("An NPC, `npc_halvard_sorn`, which is another world's.\n")
         self.assertEqual(code, 1)
         self.assertIn("npc_halvard_sorn", out)
-        self.assertIn("README.md:1", out)
+        self.assertIn("tools.md:1", out)
 
     def test_one_bad_id_among_good_ones_still_fails(self):
         code, _ = self.run_check("`npc_tomas_reed` and `evt_lin_seized`.\n")

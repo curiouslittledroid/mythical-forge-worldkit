@@ -218,7 +218,8 @@ FLAT_DOCS = (("template/worldkit-docs/site-publishing.md", "worldkit-docs/site-p
              ("template/worldkit-docs/timeline.md", "worldkit-docs/timeline.md"),
              ("template/worldkit-docs/plot-web.md", "worldkit-docs/plot-web.md"),
              ("template/worldkit-docs/campaign-workbench.md", "worldkit-docs/campaign-workbench.md"),
-             ("template/worldkit-docs/simulate-world.md", "worldkit-docs/simulate-world.md"))
+             ("template/worldkit-docs/simulate-world.md", "worldkit-docs/simulate-world.md"),
+             ("template/worldkit-docs/tools.md", "worldkit-docs/tools.md"))
 # The same documents as a world holds them, for classifying a citation.
 FLAT_TOKENS = frozenset(world for _kit, world in FLAT_DOCS)
 

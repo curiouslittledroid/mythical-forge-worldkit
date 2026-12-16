@@ -50,6 +50,7 @@ class TransportCase(unittest.TestCase):
             "LICENSE": "MIT\n",
             "LICENSE-CONTENT": "CC BY 4.0\n",
             "template/worldkit-docs/world-conventions-guide.md": "# Conventions\n",
+            "template/worldkit-docs/tools.md": "# The tools\n",
             "template/worldkit-templates/npc.md": "# npc\n",
             "template/.pi/prompts/new-creature.md": "# kit prompt\n",
             "site/src/lib/site.ts": "// theme\n",
@@ -218,6 +219,18 @@ class TransportCase(unittest.TestCase):
                          (world_pages / "index.astro").read_text(encoding="utf-8"))
         self.assertEqual("fragment\n",
                          (self.world / "site/src/generated/fragment.html").read_text(encoding="utf-8"))
+
+    def test_the_old_tools_readme_is_retired_and_the_tools_document_arrives(self):
+        # `tools/README.md` was the script reference before it became `worldkit-docs/tools.md`. A
+        # world that took an older release holds the old copy: the sync removes it -- explicitly,
+        # not through the rsync's `--delete`, so the deletion preview cannot read it as a world's
+        # own file in a directory the kit owns -- and places the new document.
+        (self.world / "tools/README.md").write_text("# Codex tools\n", encoding="utf-8")
+        code, out = self.run_sync("v9.9.9", repo=str(self.kit))
+        self.assertEqual(0, code, out)
+        self.assertFalse((self.world / "tools/README.md").exists())
+        self.assertEqual("# The tools\n",
+                         (self.world / "worldkit-docs/tools.md").read_text(encoding="utf-8"))
 
     # --- the refusals -------------------------------------------------------------------------
 

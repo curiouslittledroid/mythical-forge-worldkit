@@ -14,7 +14,7 @@ one-off migration script, a check about this world's own facts, a playthrough ru
 | **The sync skips it.** `tools/sync-tooling.sh` replaces `tools/` on every update and excludes `local/`, so a script written here survives every release. It is the one part of `tools/` that is not the kit's. |
 | **It is committed, and it is meant to be read.** Unlike `build/`, nothing here is generated and nothing here is ignored. It goes in the repository, and the next author reads it. |
 | **It may assume *this* world.** A tool in `tools/` beside it runs against any codex. A script here may assume this one — its folder names, its config ids, its history, its places. That is the point of the folder. |
-| **It is not a second toolkit.** A tool that would help the *next* world belongs in `tools/`, where the kit carries it and documents it in `tools/README.md`. If you write one that generalises, say so — moving it into the kit is how the last three visualisation tools arrived. |
+| **It is not a second toolkit.** A tool that would help the *next* world belongs in `tools/`, where the kit carries it and documents it in `worldkit-docs/tools.md`. If you write one that generalises, say so — moving it into the kit is how the last three visualisation tools arrived. |
 | **Nothing reads it for you.** No kit document, prompt, check or lint reads this folder. Name your script in the world's own documentation — a line in `ROADMAP.md`, or the note it serves — or the next person will not know it exists. |
 
 ## Running one

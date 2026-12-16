@@ -4,7 +4,21 @@ A world pins the kit by copying its version into `TOOLING_VERSION` and updating 
 `tools/sync-tooling.sh`. **A change a world cannot absorb silently is a major bump and gets a
 migration note here.**
 
-## 4.0.3 — the atlas renderer comes home, `tools/local/` gets its README, and two places stop naming a world's files
+## 4.0.3 — the atlas renderer comes home, the tools reference moves to `worldkit-docs/`, and two places stop naming a world's files
+
+**The script reference is a kit document now.** `tools/README.md` was a README inside `tools/`,
+where the kit's documents do not live and a world's readers do not look. It is
+`worldkit-docs/tools.md`: one row per script — its purpose, its flags, and the document that
+explains it when it has one of its own (`atlas.md`, `timeline.md`, `plot-web.md`,
+`campaign-workbench.md`, `simulate-world.md`, `world-conventions-guide.md` ...). The test files are
+no longer listed.
+
+A world's old `tools/README.md` is retired on the next sync, the way the stale `meta/` documents
+were: excluded from the `tools/` rsync so the deletion preview cannot mistake it for a world's own
+file, then removed explicitly. `tooling-drift.yml` and the payload's document lists gained the new
+name — and the four documents the drift check had been missing since they were added.
+
+---
 
 **The atlas renderer is the kit's now.** `make_atlas.py` was the last of the tools a world kept in
 `tools/local/` — and the one whose freedom the kit had written down as a decision (D16: label

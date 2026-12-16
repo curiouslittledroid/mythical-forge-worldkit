@@ -198,5 +198,5 @@ A fork of the kit points the sync at itself with `WORLDKIT_REPO`, which wins ove
 | `worldkit-docs/campaign-workbench.md` | a campaign's dataset, its ladder, and every gap code |
 | `worldkit-docs/simulate-world.md` | the simulator: the loop, the assumptions, coverage, and its limits |
 | `worldkit-docs/testimony-guide.md` | voice sheets, and why an account goes stale |
-| `tools/README.md` | each script in detail: what it reads, what it writes, its flags |
+| `worldkit-docs/tools.md` | each script in detail: what it reads, what it writes, its flags |
 | `ROADMAP.md` | which step you are on, and its **Done when** — the step says which of these prove it |

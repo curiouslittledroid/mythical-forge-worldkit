@@ -17,7 +17,7 @@ no id check could see it.
     python3 tools/check_doc_examples.py --verbose        # say what was read
     python3 tools/check_doc_examples.py worldkit-docs/site-publishing.md
 
-Checked: the kit's documents in `worldkit-docs/`, `worldkit-templates/*.md`, `.pi/prompts/*.md` and `tools/README.md` — the documents a world
+Checked: the kit's documents in `worldkit-docs/`, `worldkit-templates/*.md` and `.pi/prompts/*.md` — the documents a world
 receives as the kit's rules and note shapes. In the kit those live under `template/`; in a world they
 are at the root. A world's own `README.md`, `AGENTS.md` and `ROADMAP.md` are the world's, so they are
 not checked: their ids are genuinely that world's.
@@ -56,7 +56,7 @@ DOC_DIRS = ("template/worldkit-templates", "worldkit-templates",
             "template/.pi/prompts", ".pi/prompts")
 # Single files, kit layout then world layout. The kit's documents live in `worldkit-docs/`, which
 # is a mix of prose and one index, so each is named here rather than taken from a dir.
-DOC_FILES = ("tools/README.md",
+DOC_FILES = ("template/worldkit-docs/tools.md", "worldkit-docs/tools.md",
              "template/worldkit-docs/site-publishing.md", "worldkit-docs/site-publishing.md",
              "template/worldkit-docs/tag-vocabulary-guide.md", "worldkit-docs/tag-vocabulary-guide.md",
              "template/worldkit-docs/testimony-guide.md", "worldkit-docs/testimony-guide.md",

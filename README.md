@@ -65,7 +65,8 @@ config's schema is `worldkit-docs/world-conventions-guide.md` §2; a worked exam
 **Which command to run, and when** is the runbook: `worldkit-docs/tooling.md` in a world, or
 `template/worldkit-docs/tooling.md` here. It maps what you just changed to the command that proves
 it — the everyday loop, the pre-commit gate, publishing, and what each tool writes.
-`tools/README.md` is the script-by-script reference beside it.
+`worldkit-docs/tools.md` (or `template/worldkit-docs/tools.md` here) is the script-by-script
+reference beside it.
 
 ## What a world must supply
 

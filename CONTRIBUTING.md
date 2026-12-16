@@ -27,7 +27,7 @@ assertion about the toolchain belongs in a suite.
    reader without the other is caught there. It is a *tool* rather than a test on purpose: the kit's
    demo world is 36 entities, and every world can prove the agreement about its own config, where
    the subset's corners actually appear. `test_check_config.py` covers the comparison itself.
-6. **Document it in `tools/README.md`** — one row in the table, in the order a reader would meet it.
+6. **Document it in `worldkit-docs/tools.md`** — one row in the table, in the order a reader would meet it.
 7. **Run the proof:** `./verify-kit.sh` (green — with the schemas installed, or `MYTHICAL_FORGE_ROOT` set). It builds the demo
    world in a throwaway directory and runs the whole pipeline on it.
 
