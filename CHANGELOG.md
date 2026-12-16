@@ -4,28 +4,61 @@ A world pins the kit by copying its version into `TOOLING_VERSION` and updating 
 `tools/sync-tooling.sh`. **A change a world cannot absorb silently is a major bump and gets a
 migration note here.**
 
-## 4.0.3 — the atlas renderer comes home, the tools reference moves to `worldkit-docs/`, the kit's tests stop shipping, and two places stop naming a world's files
+## 5.0.0 — the atlas renderer comes home, the script reference moves to `worldkit-docs/`, and the kit's tests stop travelling
 
-**The kit's test suites no longer ship to a world.** `tools/test_*.py` and `testkit.py` assert the
-kit's own code against fixture vaults — vaults a world does not have — and ran in the kit's CI,
-never in a world's. They are the kit developers' tools, and they stay in the kit.
+**This is the release that needs a migration note.** Three things a world may have come to rely on
+are moved or gone by the time the sync finishes: the atlas renderer it kept in `tools/local/` is the
+kit's now, and its presentation is a world file; `tools/README.md` is retired in favour of
+`worldkit-docs/tools.md`; and the kit's test suites no longer ship. The sync can remove the files; it
+cannot rewrite a citation, and it never touches `tools/local/`.
 
-- `build_payload.py` leaves them out of the payload (`TOOL_TEST_GLOBS`, and `FORBIDDEN` refuses them
-  in a `--check`); `sync-tooling.sh` excludes them from the `tools/` rsync and removes a world's old
-  copies on the next sync, the way the stale `meta/` documents went; `export-template.sh` leaves
-  them out of the template; `tooling-drift.yml` ignores them in the comparison.
-- the world-facing documents stop saying they ship: `worldkit-docs/tooling.md`,
-  `world-conventions-guide.md` §16 and §7.5, `site-publishing.md`, and the `checks.yml` comment.
-- a vendored test suite was never a world's proof anyway: that is `tools/verify-world.sh`.
+**What a world must do.**
+
+1. **Retire its own atlas renderer.** If the world keeps `tools/local/make_atlas.py`, delete it: the
+   kit's `tools/make_atlas.py` replaces it and is synced. Write the presentation it carried into
+   `author-docs/atlas-style.yaml` — the kit's skeleton is `template/author-docs/atlas-style.yaml` in
+   the kit's repository — and repoint the map documentation from the old path. Until the style file
+   is filled the sheets still draw, in default ink and unlabelled, and the tool warns about each
+   missing part.
+2. **Repoint citations of `tools/README.md`** to `worldkit-docs/tools.md`. The sync removes a
+   world's old copy.
+3. **Stop running or citing the kit's test suites.** The sync removes `tools/test_*.py` and
+   `testkit.py`; a world's proof is `tools/verify-world.sh`, and `checks.yml` never ran them.
+4. **If the world kept the simulator how-to as `tools/local/simulate-world.md`**, it is the kit's now
+   at `worldkit-docs/simulate-world.md`; the local copy can go.
+
+---
+
+**The atlas renderer is the kit's now.** `make_atlas.py` was the last of the tools a world kept in
+`tools/local/` — and the one whose freedom the kit had written down as a decision (D16: label
+placement and the map title were world choices, so the renderer lived outside the kit). It moves to
+`tools/make_atlas.py`, beside `atlas_yaml.py`, `atlas_tables.py`, `atlas_diff.py` and
+`atlas_previews.sh`, and is required by the payload.
+
+**Its world data moves out into `author-docs/atlas-style.yaml`** (the kit ships a skeleton): the
+palette, the label placement, which section and type draws as which style, the legend's words and a
+world's own decorations — the ridge ticks, the cliff ticks, the sea lane and the world plate's labels
+and notes. A missing or thin file is a **warning**, never a failure: the sheets still draw, in
+default ink and unlabelled. That is the same shape as `timeline-supplement.yaml` and
+`plotweb-clusters.yaml`.
+
+Two bugs went with the genericisation. `lines_from` drew every relief crest, old shore and leyline on
+the Heartland plates regardless of the entry's own `frame:` — so two leylines in other frames appeared
+on the wrong plate. Each line now draws on its entry's frame, like zones and points already did —
+which moved two leylines in Hollowfall's sheets. And a world without `maps/atlas-features.yaml` (the
+kit itself, or a world with no atlas) is told so in one line rather than a `FileNotFoundError`.
+
+`--check` validates and writes nothing, `--out DIR` writes elsewhere, and `tools/test_make_atlas.py`
+pins it: a tiny atlas renders, the style's labels and legend text are the ones that appear, and a
+missing or empty style file warns about every part instead of failing.
 
 ---
 
 **The script reference is a kit document now.** `tools/README.md` was a README inside `tools/`,
 where the kit's documents do not live and a world's readers do not look. It is
-`worldkit-docs/tools.md`: one row per script — its purpose, its flags, and the document that
-explains it when it has one of its own (`atlas.md`, `timeline.md`, `plot-web.md`,
-`campaign-workbench.md`, `simulate-world.md`, `world-conventions-guide.md` ...). The test files are
-no longer listed.
+`worldkit-docs/tools.md`: one row per script — its purpose, its flags, and the document that explains
+it when it has one of its own (`atlas.md`, `timeline.md`, `plot-web.md`, `campaign-workbench.md`,
+`simulate-world.md`, `world-conventions-guide.md` ...). The test files are no longer listed.
 
 A world's old `tools/README.md` is retired on the next sync, the way the stale `meta/` documents
 were: excluded from the `tools/` rsync so the deletion preview cannot mistake it for a world's own
@@ -34,43 +67,31 @@ name — and the four documents the drift check had been missing since they were
 
 ---
 
-**The atlas renderer is the kit's now.** `make_atlas.py` was the last of the tools a world kept in
-`tools/local/` — and the one whose freedom the kit had written down as a decision (D16: label
-placement and the map title were world choices, so the renderer lived outside the kit). It moves
-to `tools/make_atlas.py`, beside `atlas_yaml.py`, `atlas_tables.py`, `atlas_diff.py` and
-`atlas_previews.sh`, and is required by the payload.
+**The kit's test suites no longer ship to a world.** `tools/test_*.py` and `testkit.py` assert the
+kit's own code against fixture vaults — vaults a world does not have — and ran in the kit's CI, never
+in a world's. They are the kit developers' tools, and they stay in the kit.
 
-**Its world data moves out into `author-docs/atlas-style.yaml`** (the kit ships a skeleton): the
-palette, the label placement, which section and type draws as which style, the legend's words and
-a world's own decorations — the ridge ticks, the cliff ticks, the sea lane and the world plate's
-labels and notes. A missing or thin file is a **warning**, never a failure: the sheets still draw,
-in default ink and unlabelled. That is the same shape as `timeline-supplement.yaml` and
-`plotweb-clusters.yaml`.
+- `build_payload.py` leaves them out of the payload (`TOOL_TEST_GLOBS`, and `FORBIDDEN` refuses them
+  in a `--check`); `sync-tooling.sh` excludes them from the `tools/` rsync and removes a world's old
+  copies on the next sync, the way the stale `meta/` documents went; `export-template.sh` leaves them
+  out of the template; `tooling-drift.yml` ignores them in the comparison.
+- the world-facing documents stop saying they ship: `worldkit-docs/tooling.md`,
+  `world-conventions-guide.md` §16 and §7.5, `site-publishing.md`, and the `checks.yml` comment.
+- a vendored test suite was never a world's proof anyway: that is `tools/verify-world.sh`.
 
-Two bugs went with the genericisation. `lines_from` drew every relief crest, old shore and leyline
-on the Heartland plates regardless of the entry's own `frame:` — so two leylines in other frames
-appeared on the wrong plate. Each line now draws on its entry's frame, like zones and points
-already did — which moved two leylines in Hollowfall's sheets. And a world without
-`maps/atlas-features.yaml` (the kit itself, or a world with no atlas) is told so in one line
-rather than a `FileNotFoundError`.
+---
 
-`--check` validates and writes nothing, `--out DIR` writes elsewhere, and `tools/test_make_atlas.py`
-pins it: a tiny atlas renders, the style's labels and legend text are the ones that appear, and a
-missing or empty style file warns about every part instead of failing.
+**`tools/local/` is documented, and the document travels.** It is the one part of `tools/` a world
+owns -- where an author keeps a renderer for their own maps, a migration script, a check about their
+own facts -- and the sync has always skipped it. What was missing was any statement of that: a new
+world got no folder and no explanation, so the convention lived in the kit's own README where an
+author would never look for it.
 
-**The simulator is documented too.** `simulate-world.mjs` was the one shipped tool with no
-`worldkit-docs/` document — the how-to existed only inside a world, as `tools/local/simulate-world.md`,
-which is where the three visualisation tools started as well. It is the kit's now, at
-`worldkit-docs/simulate-world.md`, and genericised:
-
-- the default Game Ready Repository comes from `world.game_ready_repo`, not a hardcoded path beside
-  the checkout;
-- the running examples name a campaign as `campaigns/<id>/scenarios/<name>.yaml`, not one world's;
-- the cascade in the log is described — a fact revealed, an event fired, another thread's event in
-  answer — rather than quoted in three of that world's engine ids.
-
-It records what the simulator models, the **six assumptions** it makes where the engine's own
-specification is silent, what `--coverage` proves, and what it cannot prove at all.
+`tools/local/README.md` now says what the folder is for, what a script there may assume, and what it
+may not (it is not a second toolkit -- a tool that would help the *next* world belongs in `tools/`).
+It is placed on a sync like the prompts, and it is the **only** file the payload carries from that
+folder: `build_payload.py` refuses any other, so a world's own scripts still never travel. The
+template carries it too, so a fresh fork starts with the folder.
 
 **`author-docs/` says what was seeded, and what is the author's to write.** Every document in that
 folder is one the kit supplies so a new world does not start from a blank page, and the only
@@ -95,21 +116,24 @@ process document is never wikilinked, though: it is read, not referenced. `FN002
 where a link *is* ambiguous `LK004` reports it at the link, which is a check with a reader attached
 to it rather than a rule about a filename.
 
-**`tools/local/` is documented, and the document travels.** It is the one part of `tools/` a world
-owns -- where an author keeps a renderer for their own maps, a migration script, a check about their
-own facts -- and the sync has always skipped it. What was missing was any statement of that: a new
-world got no folder and no explanation, so the convention lived in the kit's own README where an
-author would never look for it.
+**The simulator is documented too.** `simulate-world.mjs` was the one shipped tool with no
+`worldkit-docs/` document — the how-to existed only inside a world, as `tools/local/simulate-world.md`,
+which is where the three visualisation tools started as well. It is the kit's now, at
+`worldkit-docs/simulate-world.md`, and genericised:
 
-`tools/local/README.md` now says what the folder is for, what a script there may assume, and what it
-may not (it is not a second toolkit -- a tool that would help the *next* world belongs in `tools/`).
-It is placed on a sync like the prompts, and it is the **only** file the payload carries from that
-folder: `build_payload.py` refuses any other, so a world's own scripts still never travel. The
-template carries it too, so a fresh fork starts with the folder.
+- the default Game Ready Repository comes from `world.game_ready_repo`, not a hardcoded path beside
+  the checkout;
+- the running examples name a campaign as `campaigns/<id>/scenarios/<name>.yaml`, not one world's;
+- the cascade in the log is described — a fact revealed, an event fired, another thread's event in
+  answer — rather than quoted in three of that world's engine ids.
+
+It records what the simulator models, the **six assumptions** it makes where the engine's own
+specification is silent, what `--coverage` proves, and what it cannot prove at all.
 
 ---
 
-The visualisation tools came home from a world, and two spots kept that world's layout.
+**Two places stopped naming a world's own files.** The visualisation tools came home from a world,
+and two spots kept that world's layout.
 
 - `tools/make_plotweb.py` wrote **`meta/plot-web-visualisation.md`** into the interaction grid it
   generates -- a path only the world it came from ever had, so every other world's grid carried a
