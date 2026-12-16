@@ -109,7 +109,7 @@ The session protocol is the same for every step; only the class of work changes.
 | 11 | The rest of the world | Mixed | Not started | the other continents or regions, map-ready | 0b, 4, 8 |
 | 12 | The plot web in motion | Creative | Not started | thread cards in `world/plot-web/` | 2, 3, 8, 12a |
 | 12a | Pilot the thread pattern on one thread | Mixed | Not started | one complete thread card, `campaigns/<id>/`, the simulator's scenarios | 2a, 2b |
-| 13 | Maps | Mixed | Not started | `maps/`, `tools/local/make_atlas.py` | 0b, 11 |
+| 13 | Maps | Mixed | Not started | `maps/`, `author-docs/atlas-style.yaml` | 0b, 11 |
 | 14 | The transformer pipeline | Coding | Not started (the kit's) | the Game Ready Repository, generated | 2a, 2b, 2d, 12a |
 | 14a | The lore and disclosure eval set | Mixed | Not started | `tools/evals/` | 2d, 14 |
 | 15 | Progressive engine conversion, per campaign | Mixed | Not started | `engine-ready` notes; the Game Ready Repository | 14 |
@@ -510,7 +510,7 @@ its scenarios, its engine blocks) and it passes the same checks yours will.
   coordinates mean), the plate ladder (world → region → site) and the finish (a generated skeleton the
   world's own script renders, hand-finished at the end).
 - **Tasks:** keep the feature register in authored YAML; render it with `tools/atlas_tables.py` and
-  `tools/local/make_atlas.py`; re-derive it from the notes with the `/atlas-refresh` prompt; diff it
+  `author-docs/atlas-style.yaml`; re-derive it from the notes with the `/atlas-refresh` prompt; diff it
   against HEAD with `tools/atlas_diff.py` before re-rendering, so a note edit that moves a city is
   visible.
 - **Produce:** the sheets in `maps/svg/`, the register note, and the world's own atlas script in

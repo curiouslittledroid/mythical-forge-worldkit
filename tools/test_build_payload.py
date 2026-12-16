@@ -34,6 +34,7 @@ def make_kit(root: Path, pin: str = "v9.9.9-test") -> Path:
         "tools/lint.py": "# the linter\n",
         "tools/sync-tooling.sh": "#!/bin/sh\necho sync\n",
         "tools/kit_config.py": "# a tool\n",
+        "tools/make_atlas.py": "# the atlas renderer\n",
         "tools/local/README.md": "# your own tools\n",
         "tools/docs/old.md": "# retired\n",
         "tools/__pycache__/x.pyc": "not text\n",

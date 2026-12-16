@@ -20,7 +20,8 @@ edited — is the kit's `worldkit-docs/atlas.md`; **this note is the world's dec
    (`frames:`), and every entry names the frame it belongs to. Decide the world frame and the local
    frames before drawing anything.
 2. **What sheets are there?** One row per plate: its title, paper, scale, grid step and file.
-   The sheets are rendered by `tools/local/make_atlas.py`, which is this world's to write.
+   The sheets are rendered by `tools/make_atlas.py`; their presentation is this world's
+   `author-docs/atlas-style.yaml`.
 3. **How is a feature drawn?** The icon, the line style, the label rule, and what a blank space
    means. These are the world's, not the kit's.
 4. **What has been corrected?** One numbered row per contradiction found and fixed, with what the

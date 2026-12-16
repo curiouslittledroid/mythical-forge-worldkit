@@ -94,7 +94,7 @@ section the world has not decided on; if a new kind of feature is needed, ask.
 ```bash
 python3 tools/atlas_yaml.py maps/atlas-features.yaml   # schema, ids, frames, geometry
 python3 tools/atlas_tables.py                          # maps/atlas-features.md
-python3 tools/local/make_atlas.py                      # the world's SVGs, if it has a renderer
+python3 tools/make_atlas.py                            # the world's SVGs, from the data and atlas-style.yaml
 python3 tools/lint.py                                  # vault lint: must be 0 errors
 ```
 
@@ -105,7 +105,7 @@ tools/atlas_previews.sh      # needs macOS + Google Chrome
 ```
 
 Check each preview before you finish: labels legible, nothing drawn outside the neatline, no
-feature missing that the diff added. Fix label placement in `tools/local/make_atlas.py`, never in
+feature missing that the diff added. Fix label placement in `author-docs/atlas-style.yaml`, never in
 the YAML.
 
 ## 4. Reconcile the register's prose
@@ -148,5 +148,5 @@ maps: refresh the atlas (<n> added, <m> moved, <k> retired)
 |---|---|
 | `tools/atlas_yaml.py` | reads and validates the YAML (stdlib only) |
 | `tools/atlas_tables.py` | writes `maps/atlas-features.md`; `--check` for CI |
-| `tools/local/make_atlas.py` | the world's own SVG renderer, if it has one |
+| `tools/make_atlas.py` | the SVG renderer; its presentation is `author-docs/atlas-style.yaml` |
 | `tools/atlas_diff.py` | compares the YAML with HEAD or a file; `--check`, `--section` |

@@ -37,6 +37,7 @@ tool can say exactly what it is missing.
 |---|---|---|
 | `timeline-supplement.yaml` | `tools/make_timeline.py` | the tool **warns** about every part you have not filled — the lanes, the era bands, the T0 offset. It never fails for it |
 | `plotweb-clusters.yaml` | `tools/make_plotweb.py` | the tool **warns** (`PW015` when it is empty, `PW008` per thread with no cluster) and paints every thread unclustered |
+| `atlas-style.yaml` | `tools/make_atlas.py` | the tool **warns** about every part you have not filled — the labels, the style maps, the legend — and draws the sheets in default ink, unlabelled |
 
 ## You write these as the world grows
 

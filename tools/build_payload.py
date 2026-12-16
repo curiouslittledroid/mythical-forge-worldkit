@@ -99,6 +99,7 @@ REQUIRED = (
     "ARCHIVE.md",
     "tools/sync-tooling.sh",
     "tools/lint.py",
+    "tools/make_atlas.py",
     "tools/LICENSE",
     "tools/LICENSE-CONTENT",
     "template/worldkit-docs/_index.md",

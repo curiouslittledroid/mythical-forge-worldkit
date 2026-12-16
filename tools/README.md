@@ -89,6 +89,8 @@ to run rather than guessing.
 | `atlas_tables.py` | Renders `maps/atlas-features.md` from the YAML; `--check` fails if it is stale. |
 | `atlas_diff.py` | Compares the YAML with `HEAD` or a file; reports added, removed, moved and changed features. |
 | `atlas_previews.sh` | Renders the PNG previews (macOS + Chrome). |
+| `test_make_atlas.py` | Its tests: a tiny atlas renders, the style's labels and legend reach the SVG, a missing or empty style file warns rather than fails. |
+| `make_atlas.py` | Renders the SVG sheets, one per plate, into `maps/svg/`, from `maps/atlas-features.yaml` and this world's presentation in `author-docs/atlas-style.yaml` (the kit ships a skeleton; the tool **warns** when it is missing or thin). `--check` validates only; `--out DIR` writes elsewhere. See the kit's `worldkit-docs/atlas.md`. |
 | `make_timeline.py` | The kit's `worldkit-docs/timeline.md`. Builds the timeline datasets from the eras note `world.config.yaml` names and `author-docs/timeline-supplement.yaml` (the kit ships a skeleton): `build/timeline/timeline-open.json` (player) and `timeline-full.json` (author), plus a self-contained HTML viewer per version. `--check` validates, `--list` prints the parsed events. The world supplies its lanes (an id, a label and a colour each), its author-only lanes and its T0 epoch offset in the supplement. |
 | `timeline_viewer.html` | The viewer template `make_timeline.py` embeds each dataset in. |
 | `test_make_timeline.py` | Its tests: the date grammar, the text helpers and the note parsers; in a world, one read-only pass against the vault. |
@@ -116,12 +118,12 @@ sheets and drawing rules are that world's business. Short version:
 ```
 python3 tools/atlas_yaml.py maps/atlas-features.yaml   # validate
 python3 tools/atlas_tables.py                          # maps/atlas-features.md
-python3 tools/local/make_atlas.py                      # maps/svg/*.svg (the world's renderer)
+python3 tools/make_atlas.py                            # maps/svg/*.svg
 python3 tools/atlas_diff.py                            # what changed
 tools/atlas_previews.sh                                # PNG previews
 ```
 
-A world may wire those four commands into one prompt or script; the kit does not, because
+A world may wire those five commands into one prompt or script; the kit does not, because
 what to re-read and what to reconcile is the world's.
 
 ## Transformer and thread tools

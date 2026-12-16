@@ -4,7 +4,31 @@ A world pins the kit by copying its version into `TOOLING_VERSION` and updating 
 `tools/sync-tooling.sh`. **A change a world cannot absorb silently is a major bump and gets a
 migration note here.**
 
-## 4.0.3 — `tools/local/` gets its README, and two places stop naming a world's files
+## 4.0.3 — the atlas renderer comes home, `tools/local/` gets its README, and two places stop naming a world's files
+
+**The atlas renderer is the kit's now.** `make_atlas.py` was the last of the tools a world kept in
+`tools/local/` — and the one whose freedom the kit had written down as a decision (D16: label
+placement and the map title were world choices, so the renderer lived outside the kit). It moves
+to `tools/make_atlas.py`, beside `atlas_yaml.py`, `atlas_tables.py`, `atlas_diff.py` and
+`atlas_previews.sh`, and is required by the payload.
+
+**Its world data moves out into `author-docs/atlas-style.yaml`** (the kit ships a skeleton): the
+palette, the label placement, which section and type draws as which style, the legend's words and
+a world's own decorations — the ridge ticks, the cliff ticks, the sea lane and the world plate's
+labels and notes. A missing or thin file is a **warning**, never a failure: the sheets still draw,
+in default ink and unlabelled. That is the same shape as `timeline-supplement.yaml` and
+`plotweb-clusters.yaml`.
+
+Two bugs went with the genericisation. `lines_from` drew every relief crest, old shore and leyline
+on the Heartland plates regardless of the entry's own `frame:` — so two leylines in other frames
+appeared on the wrong plate. Each line now draws on its entry's frame, like zones and points
+already did — which moved two leylines in Hollowfall's sheets. And a world without
+`maps/atlas-features.yaml` (the kit itself, or a world with no atlas) is told so in one line
+rather than a `FileNotFoundError`.
+
+`--check` validates and writes nothing, `--out DIR` writes elsewhere, and `tools/test_make_atlas.py`
+pins it: a tiny atlas renders, the style's labels and legend text are the ones that appear, and a
+missing or empty style file warns about every part instead of failing.
 
 **The simulator is documented too.** `simulate-world.mjs` was the one shipped tool with no
 `worldkit-docs/` document — the how-to existed only inside a world, as `tools/local/simulate-world.md`,

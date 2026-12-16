@@ -1,0 +1,89 @@
+# This world's atlas presentation — everything the SVG renderer cannot read from
+# `maps/atlas-features.yaml`: where a label sits, which section and type draws as
+# which style, the palette, the legend's words, and the decorations only this atlas
+# has. Read by `tools/make_atlas.py`; a missing or thin file is a WARNING (the
+# sheets still draw, in default ink and unlabelled), never a failure.
+#
+# Read by the kit's strict YAML reader (`tools/yaml_subset.py`): no flow mappings,
+# and any value containing ": " must be quoted.
+#
+# Fill each part in. The tool warns about every part you have not:
+#   * `master_plate:`   the plate that carries the lettered master grid (columns A..R)
+#   * `world_plate:`    the plate that shows the world: the landmass boxes, the equator,
+#                       the sea lane and its notes.
+#   * `palette:`        the ink and paper colours (any key omitted keeps the kit's default).
+#   * `zones:`          section -> type -> zone style, from the kit's ZONE_STYLE.
+#   * `lines:`          section -> type -> line style, from the kit's LINE_STYLE.
+#   * `routes:`         route type -> line style.
+#   * `symbols:`        section -> type -> glyph, from the kit's `symbol()`.
+#   * `origins:`        a ruin's `origin:` -> glyph (`_` is the fallback).
+#   * `gm:`             the GM overlay's section and its own glyphs by type.
+#   * `world_boxes:`    the section whose entries carry `global_x`/`global_y`.
+#   * `labels:`         id -> [dx_mm, dy_mm, anchor, rotation]; `null` = no label.
+#   * `zone_labels:`    id -> [x_km, y_km, rotation].
+#   * `line_labels:`    id -> [x_km, y_km, rotation].
+#   * `frame_notes:`    a frame -> the italic note at the foot of its plates.
+#   * `legend:` / `gm_legend:`   the key to the glyphs, as `glyph:` + `text:`.
+#   * `decorations:`    `ridge_ticks:` (tick marks along a crest) and `cliff_ticks:`
+#                       (a frame's west neatline hatching).
+#   * `sea_lane:` / `world_labels:` / `world_notes:`   the world plate's own marks.
+#
+# A `_` key in `zones`/`lines`/`symbols` is an entry with no `type:`.
+
+schema: 1
+
+master_plate: ""
+world_plate: ""
+
+# The ink and the paper; omit a key to keep the kit's default.
+palette:
+
+# Which section and type draws as what (`_` = an entry with no type).
+zones:
+
+# The lines: section -> type -> line style.
+lines:
+
+# Route type -> line style.
+routes:
+
+# The symbols: section -> type -> glyph (`by_origin` takes its glyph from `origins:`).
+symbols:
+
+# A ruin's `origin:` -> glyph; `_` is the fallback.
+origins:
+
+# The GM overlay: its section, and its own glyphs by type.
+gm:
+  section: ""
+  symbols:
+
+# The section whose entries carry `global_x`/`global_y` — the world plate's boxes.
+world_boxes: ""
+
+# Label placement, by feature id.
+labels:
+zone_labels:
+line_labels:
+
+# A frame's italic note, printed at the foot of its plates.
+frame_notes:
+
+# The key to the glyphs: `glyph:` + `text:` entries.
+legend: []
+gm_legend: []
+
+# This world's own marks, which the data does not describe.
+decorations:
+  # tick marks along a ridge line, on one frame's plates: `frame:` + `points:`
+  ridge_ticks:
+  # ticks down the west neatline of one frame's plates
+  cliff_ticks: ""
+
+# The world plate's own marks: a trade lane and its label, free text, the notes beneath.
+sea_lane:
+  points: ""
+  label: ""
+  label_at: [0, 0]
+world_labels: []
+world_notes: []
