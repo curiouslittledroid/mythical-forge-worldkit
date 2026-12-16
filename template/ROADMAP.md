@@ -37,7 +37,7 @@ kit's `meta/world-conventions-guide.md` §3); how `world/` is organised inside i
 | `maps/` | Coordinate data and the atlas. |
 | `site/` | The public, player-facing site, if the world publishes one. |
 | `tools/` | The worldkit's tools, vendored and pinned. **`tools/local/` is the world's own** and the sync never touches it. Which script to run, and when: the kit's `meta/tooling.md`; each script in detail: `tools/README.md`. |
-| `meta/templates/` | One template per note type, **mirrored from the kit**: never add a file here, it will be deleted. |
+| `worldkit-templates/` | One template per note type, **mirrored from the kit**: never add a file here, it will be deleted. |
 | `example-world/` | The demo world the kit ships, mirrored here so you have something to read. **Keep it**: it is the kit's worked example, and the tools skip it. `./init-world.sh --fetch-example` restores it if it was deleted. |
 
 ### 0.2 How to work
@@ -76,7 +76,7 @@ The session protocol is the same for every step; only the class of work changes.
 3. **Start at Step 0b.** Do not write lore before it: Step 0b is what makes the lore answerable.
 4. **Keep the tooling current:** `tools/sync-tooling.sh` (with no argument: the newest worldkit; name a
    tag to pin deliberately) fetches the kit's release payload, replaces `tools/`,
-   `meta/conventions/` and `meta/templates/`, rewrites `TOOLING_VERSION`, and re-syncs the `AGENTS.md`
+   `meta/conventions/` and `worldkit-templates/`, rewrites `TOOLING_VERSION`, and re-syncs the `AGENTS.md`
    protocol region. It never touches `tools/local/`, and it excludes the site pages the world owns.
    One command, one commit; the diff *is* the upgrade. Then run `tools/verify-world.sh`.
 
@@ -88,7 +88,7 @@ The session protocol is the same for every step; only the class of work changes.
 
 | # | Step | Model | Status | Produces | Depends on |
 |---|---|---|---|---|---|
-| 0a | Conventions and note templates | — | Done (the kit's) | the kit's `meta/world-conventions-guide.md`, `meta/templates/` | — |
+| 0a | Conventions and note templates | — | Done (the kit's) | the kit's `meta/world-conventions-guide.md`, `worldkit-templates/` | — |
 | 0b | Decide what this world is | Creative | Not started | `world.config.yaml`, `principles/pillars.md`, `principles/permanence-rules.md`, `principles/originality-guardrails.md`, `author-docs/canon-digest.md`, `author-docs/names.md` | — |
 | 0c | Tone | Creative | Not started | `principles/tone.md`, `principles/what-to-expect.md` | 0b |
 | 1 | The truth ledger and the history timeline | Creative | Not started | `world/history/`, `meta/timeline.md` | 0b, 0c |
@@ -133,10 +133,10 @@ its scenarios, its engine blocks) and it passes the same checks yours will.
 ### Step 0a: Conventions and note templates
 
 - **Goal:** none. The worldkit ships the rules and a template for every note type, and this vault
-  already has them (`meta/world-conventions-guide.md`, `meta/templates/`).
+  already has them (`meta/world-conventions-guide.md`, `worldkit-templates/`).
 - **Read first:** the kit's `meta/world-conventions-guide.md` — §3 (layout), §5 (ids and filenames), §6
   (frontmatter), §7 (disclosure), §9 (note bodies), §16 (the linter).
-- **Produce:** nothing. A world never edits `meta/templates/` (the sync deletes it) and never edits
+- **Produce:** nothing. A world never edits `worldkit-templates/` (the sync deletes it) and never edits
   the kit's rules: if a rule is wrong for your world, write your version in
   `meta/world-conventions.md`, and if the *engine* cannot express something, log it in Step 2b.
 - **Done when:** you can write a valid note of any kind by copying its template.

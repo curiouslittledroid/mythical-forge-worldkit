@@ -383,7 +383,7 @@ def as_world(root: Path) -> tuple[tempfile.TemporaryDirectory, Path]:
     tmp = _t.TemporaryDirectory()
     world = Path(tmp.name)
     for source, dest in ((root / "template/meta/conventions", world / "meta/conventions"),
-                         (root / "template/meta/templates", world / "meta/templates")):
+                         (root / "template/worldkit-templates", world / "worldkit-templates")):
         if source.is_dir():
             shutil.copytree(source, dest, dirs_exist_ok=True)
     for kit_rel, world_rel in FLAT_DOCS:

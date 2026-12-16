@@ -83,7 +83,7 @@ jobs:
             echo "|---|---|"
             echo "| \`tools/\` | \`tools/\` (never \`tools/local/\`) |"
             echo "| \`template/meta/conventions/\` | \`meta/conventions/\` |"
-            echo "| \`template/meta/templates/\` | \`meta/templates/\` |"
+            echo "| \`template/worldkit-templates/\` | \`worldkit-templates/\` |"
             echo "| \`template/.pi/prompts/\` | \`.pi/prompts/\` |"
             echo "| \`site-theme/\` | \`site/\` |"
             echo "| \`.github/workflows/{checks,site,tooling-drift}.yml\` | \`.github/workflows/\` |"

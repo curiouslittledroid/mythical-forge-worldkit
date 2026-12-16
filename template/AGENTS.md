@@ -24,7 +24,7 @@ the kit's `meta/agent-protocol.md`, never the copy. Everything above the marker 
 | `author-docs/mechanics-gap-register.md` | The gaps **this** world hits, and the workaround in use. A request log: what the engine supports is not ours to decide. |
 | the kit's `meta/site-publishing.md` + `author-docs/site.md` | How a site is generated (the kit's) and this world's pages, navigation and visual direction (ours). |
 | the kit's `meta/campaign-authoring-guide.md` | **How to author a thread, a Campaign, its Modules and Quests.** The how-to; the world's own design note is the why. |
-| `meta/templates/` | One template per note type, **vendored from the kit and mirrored by the sync**: never add a file here, it will be deleted. This world's own examples go elsewhere in `meta/`. |
+| `worldkit-templates/` | One template per note type, **vendored from the kit and mirrored by the sync**: never add a file here, it will be deleted. This world's own examples go elsewhere in `meta/`. |
 | `author-docs/canon-digest.md` | A one-to-two page summary of the canon. Read it before the detailed notes. |
 | `example-world/` | The demo world the kit ships: a small complete world, with engine blocks, a thread, a campaign and passing scenarios. **Read it, and keep it** — it is the kit's worked example, not this world's canon, and the tools skip it. If it is gone, `./init-world.sh --fetch-example` restores it. |
 | `world/`, `principles/`, `campaigns/`, `maps/` | The lore codex (an Obsidian-style vault; the vault root is the repo root). |
@@ -36,7 +36,7 @@ cannot reach across a repository boundary; a named pointer a reader can follow c
 
 **This repository holds lore and this world's decisions; the machinery lives in the worldkit.** The
 tools, the rules and the note templates are `mythical-forge-worldkit`'s, vendored into `tools/`,
-`meta/conventions/` and `meta/templates/` at the pinned tag. **A world is proved by running its own
+`meta/conventions/` and `worldkit-templates/` at the pinned tag. **A world is proved by running its own
 pipeline**: `tools/verify-world.sh` builds the vault into a throwaway Game Ready Repository and runs
 lint → disclosure → transform → validate → thread-check → voice → every scenario. The kit proves the
 toolchain separately, with its own `verify-kit.sh` against its demo world.

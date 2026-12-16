@@ -25,7 +25,7 @@ only serious mistake available in this repository.
 | ↑ `licensing.md` | Why MIT for the code and CC BY 4.0 for the prose, and **what a world may not relicence**. World-facing, because that is an author's obligation. |
 | `tools/` | The scripts, and the tests beside them. |
 | `site-theme/` | The Astro theme a world installs (vendored into a world as `site/`). |
-| `template/` | The generated world-template's source: the skeleton a new author forks, the world-facing documents (`template/meta/conventions/`), the note templates (`template/meta/templates/`), and the embedded `example-world/` demo. `export-template.sh` assembles the template repo from it. |
+| `template/` | The generated world-template's source: the skeleton a new author forks, the world-facing documents (`template/meta/conventions/`), the note templates (`template/worldkit-templates/`), and the embedded `example-world/` demo. `export-template.sh` assembles the template repo from it. |
 | `meta/platform-requests/` | Written **for the platform**, and the kit owner's: draft specs, ADRs, and `engine-capability-register.md` — what the engine can express, the platform requests, and the dispositions, which is **where a platform release lands**. Not the kit's own backlog, and not a world's: a world receives none of it, so it never gets a say in what the platform supports. |
 
 ## How to work here

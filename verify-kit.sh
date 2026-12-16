@@ -85,6 +85,7 @@ rsync -a --exclude .git --exclude node_modules --exclude __pycache__ \
 rsync -a --exclude .git --exclude node_modules --exclude __pycache__ \
       "$ROOT/tools/" "$TMP/world/tools/"
 # The kit's world-facing documents: all directly in meta/ now (`meta/conventions/` is retired).
+mkdir -p "$TMP/world/meta"
 [ -f "$ROOT/template/meta/world-conventions-guide.md" ] && \
   cp "$ROOT/template/meta/world-conventions-guide.md" "$TMP/world/meta/world-conventions-guide.md"
 [ -f "$ROOT/template/meta/site-publishing.md" ] && \
@@ -98,8 +99,8 @@ rsync -a --exclude .git --exclude node_modules --exclude __pycache__ \
 for f in atlas.md agent-protocol.md tooling.md thread-pattern.md campaign-authoring-guide.md; do
   [ -f "$ROOT/template/meta/$f" ] && cp "$ROOT/template/meta/$f" "$TMP/world/meta/$f"
 done
-mkdir -p "$TMP/world/meta/templates"
-rsync -a "$ROOT/template/meta/templates/" "$TMP/world/meta/templates/"
+mkdir -p "$TMP/world/worldkit-templates"
+rsync -a "$ROOT/template/worldkit-templates/" "$TMP/world/worldkit-templates/"
 mkdir -p "$TMP/gameready"
 # The copy excludes node_modules -- slow to copy, and not part of the vault -- so the real one is
 # linked back in: the tools need the engine's schemas, and in an installed deployment those are this

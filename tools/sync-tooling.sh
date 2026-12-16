@@ -43,7 +43,7 @@
 #                     They live IN the vault, so the rule a world follows is one file away: "the
 #                     kit's world-conventions-guide.md §7" is meta/world-conventions-guide.md.
 #                     Wholly the kit's, so a document deleted upstream goes away.
-#   meta/templates/   the canonical note templates (mirrored: this directory is wholly the kit's,
+#   worldkit-templates/   the canonical note templates (mirrored: this directory is wholly the kit's,
 #                     so a template deleted upstream goes away. A world's own examples live in its
 #                     own folder, never here.)
 #   site/             the theme: src/ (minus the generated pages and the world's own copy pages),
@@ -115,7 +115,7 @@ cpfile() {
 # own art are the world's, so a world is expected to have them dirty.
 if [ "$DRY" = 0 ] && [ "$FORCE" = 0 ] && [ -z "${SYNC_REEXEC:-}" ] && [ -d "$WORLD_ROOT/.git" ]; then
   dirty="$(git -C "$WORLD_ROOT" status --porcelain -- \
-             tools meta/templates meta/conventions \
+             tools worldkit-templates meta/conventions \
              meta/site-publishing.md meta/tag-vocabulary-guide.md meta/testimony-guide.md \
              meta/licensing.md meta/atlas.md meta/agent-protocol.md meta/tooling.md \
              meta/thread-pattern.md meta/campaign-authoring-guide.md \
@@ -371,8 +371,12 @@ mkplace "$WORLD_ROOT/meta"
   cpfile "$TMP/kit/template/meta/thread-pattern.md" "$WORLD_ROOT/meta/thread-pattern.md"
 [ -f "$TMP/kit/template/meta/campaign-authoring-guide.md" ] && \
   cpfile "$TMP/kit/template/meta/campaign-authoring-guide.md" "$WORLD_ROOT/meta/campaign-authoring-guide.md"
-mkplace "$WORLD_ROOT/meta/templates"
-[ -d "$TMP/kit/template/meta/templates" ] && $RS --delete "$TMP/kit/template/meta/templates/" "$WORLD_ROOT/meta/templates/"
+mkplace "$WORLD_ROOT/worldkit-templates"
+[ -d "$TMP/kit/template/worldkit-templates" ] && $RS --delete "$TMP/kit/template/worldkit-templates/" "$WORLD_ROOT/worldkit-templates/"
+# The templates were `meta/templates/` before `worldkit-templates/`: a world's old copy is stale.
+if [ -d "$WORLD_ROOT/meta/templates" ]; then
+  if [ "$DRY" = 1 ]; then echo "would remove $WORLD_ROOT/meta/templates/"; else rm -rf "$WORLD_ROOT/meta/templates"; fi
+fi
 
 # The theme. `--delete` everywhere the kit owns the file; the exclusions are what a world keeps:
 # the generated pages, its art, its own prompt notes, and its deploy state.

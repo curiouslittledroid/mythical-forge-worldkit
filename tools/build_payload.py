@@ -61,7 +61,7 @@ PLACEMENT = (
     ("template/meta/tooling.md", "meta/tooling.md", "sync"),
     ("template/meta/thread-pattern.md", "meta/thread-pattern.md", "sync"),
     ("template/meta/campaign-authoring-guide.md", "meta/campaign-authoring-guide.md", "sync"),
-    ("template/meta/templates/", "meta/templates/", "sync"),
+    ("template/worldkit-templates/", "worldkit-templates/", "sync"),
     ("template/.pi/prompts/", ".pi/prompts/", "sync"),
     ("site-theme/", "site/", "sync"),
     (".github/workflows/", ".github/workflows/", "sync"),
@@ -100,7 +100,7 @@ REQUIRED = (
     "template/meta/testimony-guide.md",
     "template/meta/licensing.md",
     "template/meta/agent-protocol.md",
-    "template/meta/templates/",
+    "template/worldkit-templates/",
     "template/.pi/prompts/",
     "template/example-world/world.config.yaml",
     "site-theme/package.json",
@@ -164,7 +164,7 @@ A world that has no `tools/` yet cannot run that, and it is the one case where c
 | `template/meta/tooling.md` | `meta/tooling.md` | every sync |
 | `template/meta/thread-pattern.md` | `meta/thread-pattern.md` | every sync |
 | `template/meta/campaign-authoring-guide.md` | `meta/campaign-authoring-guide.md` | every sync |
-| `template/meta/templates/` | `meta/templates/` | every sync |
+| `template/worldkit-templates/` | `worldkit-templates/` | every sync |
 | `template/.pi/prompts/` | `.pi/prompts/` | every sync |
 | `site-theme/` | `site/` (the theme; a world keeps its pages, art and public/) | every sync |
 | `.github/workflows/checks.yml`, `site.yml`, `tooling-drift.yml` | `.github/workflows/` | every sync |
@@ -224,7 +224,7 @@ def stage(root: Path, tag: str, dest: Path) -> None:
             raise PayloadError(f"{root} has no {licence}: a copy of the tools may not travel without it")
         shutil.copy2(root / licence, dest / "tools" / licence)
 
-    for rel in ("template/meta/templates",
+    for rel in ("template/worldkit-templates",
                 "template/.pi/prompts", "template/example-world"):
         _copy(root / rel, dest / rel, set())
     # The kit documents that have left `meta/conventions/` for `meta/`, copied by name.

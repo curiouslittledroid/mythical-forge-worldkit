@@ -17,7 +17,7 @@ no id check could see it.
     python3 tools/check_doc_examples.py --verbose        # say what was read
     python3 tools/check_doc_examples.py meta/site-publishing.md
 
-Checked: the kit's flat documents, `meta/templates/*.md`, `.pi/prompts/*.md` and `tools/README.md` — the documents a world
+Checked: the kit's flat documents, `worldkit-templates/*.md`, `.pi/prompts/*.md` and `tools/README.md` — the documents a world
 receives as the kit's rules and note shapes. In the kit those live under `template/`; in a world they
 are at the root. A world's own `README.md`, `AGENTS.md` and `ROADMAP.md` are the world's, so they are
 not checked: their ids are genuinely that world's.
@@ -52,7 +52,7 @@ ID_RE = re.compile(
 )
 
 # Where the documents live, in the kit first, then in a world.
-DOC_DIRS = ("template/meta/templates", "meta/templates",
+DOC_DIRS = ("template/worldkit-templates", "worldkit-templates",
             "template/.pi/prompts", ".pi/prompts")
 # Single files, kit layout then world layout. `site-publishing.md` has left `meta/conventions/`
 # for `meta/` (the folder is being flattened file by file), so it is named here rather than in a dir.

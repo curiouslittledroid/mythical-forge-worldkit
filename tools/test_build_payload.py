@@ -47,7 +47,7 @@ def make_kit(root: Path, pin: str = "v9.9.9-test") -> Path:
         "template/meta/tag-vocabulary-guide.md": "# tag-vocabulary-guide\n",
         "template/meta/testimony-guide.md": "# testimony-guide\n",
         "template/meta/licensing.md": "# licensing\n",
-        "template/meta/templates/topic.md": "# a template\n",
+        "template/worldkit-templates/topic.md": "# a template\n",
         "template/.pi/prompts/new-creature.md": "# a prompt\n",
         "template/example-world/world.config.yaml": "world:\n  id: world_fixture\n",
         "site-theme/package.json": "{}\n",
@@ -130,7 +130,7 @@ class WhatTravelsCase(unittest.TestCase):
                     "template/meta/licensing.md", "template/meta/atlas.md",
                     "template/meta/agent-protocol.md", "template/meta/tooling.md",
                     "template/meta/thread-pattern.md", "template/meta/campaign-authoring-guide.md",
-                    "template/meta/templates/topic.md",
+                    "template/worldkit-templates/topic.md",
                     "template/.pi/prompts/new-creature.md", "template/example-world/world.config.yaml",
                     "site-theme/package.json", "site-theme/src/pages/index.astro",
                     ".github/workflows/tooling-drift.yml", "TOOLING_VERSION", "ARCHIVE.md"):

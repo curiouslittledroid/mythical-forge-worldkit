@@ -98,7 +98,7 @@ template/meta/conventions/  EVERY WORLD-FACING DOCUMENT: world-conventions-guide
                        and may not relicence)
                        A world holds these at meta/conventions/ at the pinned tag. They are prose,
                        not notes: no frontmatter, no id, cited by name and section, never wikilinked
-template/meta/templates/    one template per note type, vendored into a world as meta/templates/
+template/worldkit-templates/    one template per note type, vendored into a world as worldkit-templates/
 template/.pi/prompts/  the agent prompts (atlas refresh, new creature, the image pipeline),
                        copied by name into a world's .pi/prompts/ (a world's own prompts there stay)
 example-world/         (inside template/) the DEMO WORLD: the smallest complete vault the tools

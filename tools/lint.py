@@ -83,7 +83,7 @@ ID_REF_RE = re.compile(
 FORBIDDEN_ENGINE_KEYS = {"hp", "ac", "bab", "cr", "author_id"}
 # Condition predicate names that look like ids (npc_, fact_, quest_ prefixes) but are not references.
 PREDICATE_NAMES = {"npc_alive", "fact_revealed", "quest_state"}
-EXCLUDE_DIRS = {".git", ".obsidian", "node_modules", ".trash", "tools", "meta/templates",
+EXCLUDE_DIRS = {".git", ".obsidian", "node_modules", ".trash", "tools", "worldkit-templates",
                 # The kit's world-facing documents. They are PROSE, not vault notes: no frontmatter,
                 # no id, and cited by name and section (never by wikilink -- the kit is not a
                 # vault). Excluded here so that a world holding them beside its own meta/ notes

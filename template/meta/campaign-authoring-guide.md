@@ -679,7 +679,7 @@ then:
 
 ## 4.10 The thread note
 
-The thread card is the **document that explains the graph**; the blocks are the engine's copy. Use the `thread` template (`meta/templates/thread.md`) and copy the demo world's note (`world/plot-web/the-ferrymans-debt.md`). Its frontmatter carries two codex-only fields:
+The thread card is the **document that explains the graph**; the blocks are the engine's copy. Use the `thread` template (`worldkit-templates/thread.md`) and copy the demo world's note (`world/plot-web/the-ferrymans-debt.md`). Its frontmatter carries two codex-only fields:
 
 ```yaml
 thread: ferry

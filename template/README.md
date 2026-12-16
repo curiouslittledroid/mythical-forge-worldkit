@@ -56,7 +56,7 @@ you accepting or changing them. See the protocol in `AGENTS.md`.
 `init-world.sh` wrote `LICENSE` as **all rights reserved**, which is the right default for a world
 bible: you can loosen a licence later, but not tighten one, because everything already published
 keeps the licence it had. The worldkit's own material you are carrying — `tools/`, `meta/conventions/`,
-`meta/templates/`, the site theme, the prompts — is MIT and CC BY 4.0 (`tools/LICENSE`,
+`worldkit-templates/`, the site theme, the prompts — is MIT and CC BY 4.0 (`tools/LICENSE`,
 `tools/LICENSE-CONTENT`) and is not yours to relicense. **Read
 `meta/licensing.md`** before you decide: it says what you inherit, what you decide, and
 what you may not touch.
@@ -72,7 +72,7 @@ The kit publishes a release per tag, and each carries the archive the sync downl
 [the releases](https://github.com/curiouslittledroid/mythical-forge-worldkit/releases), or
 `tools/sync-tooling.sh --dry-run` to see what the newest one would change before it changes it.
 
-The sync replaces `tools/`, `meta/conventions/` and `meta/templates/`, rewrites `TOOLING_VERSION`, and
+The sync replaces `tools/`, `meta/conventions/` and `worldkit-templates/`, rewrites `TOOLING_VERSION`, and
 re-syncs the protocol region of `AGENTS.md`. It never touches `tools/local/` (your own scripts) or the
 three site pages you own. One command, one commit, and the diff *is* the upgrade.
 
@@ -92,7 +92,7 @@ three site pages you own. One command, one commit, and the diff *is* the upgrade
 | `meta/` | This world's own decisions: the canon digest, the name list, open questions, the mechanics gaps, the site notes. |
 | `tools/` | The worldkit's tools, **vendored** and pinned. `tools/local/` is yours; the rest is not. |
 | `meta/conventions/` | The kit's world-facing documents, at the pinned version. The kit's, not yours. |
-| `meta/templates/` | One template per note type, mirrored from the kit. **Never add a file here.** |
+| `worldkit-templates/` | One template per note type, mirrored from the kit. **Never add a file here.** |
 | `site/` | The public, player-facing site, generated from `open` content only. |
 | `example-world/` | The demo world. Read it, and keep it: it is the worldkit's worked example, not this world's canon. `./init-world.sh --fetch-example` restores it if it was deleted. |
 
@@ -110,7 +110,7 @@ the world's decisions, and holds a **pinned copy** of the machinery:
 |---|---|---|
 | `tools/` (except `tools/local/`) | the kit's `tools/` | `tools/sync-tooling.sh <tag>` |
 | `meta/conventions/` | the kit's `template/meta/conventions/` | the same |
-| `meta/templates/` | the kit's `meta/templates/` (mirrored) | the same |
+| `worldkit-templates/` | the kit's `worldkit-templates/` (mirrored) | the same |
 | most of `site/` | the kit's `site/` (theme, infra, workflow) | the same |
 | `.pi/prompts/` | the kit's `template/.pi/prompts/`, copied by name (a world's own prompts there stay) | the same |
 | `TOOLING_VERSION` | the kit's tag | the same |

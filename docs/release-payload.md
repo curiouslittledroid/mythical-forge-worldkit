@@ -30,7 +30,7 @@ untouched, and the archive is interchangeable with a checkout by construction.
 |---|---|---|
 | `tools/` (minus `local/`, `docs/`) | `tools/` | every sync |
 | `template/meta/conventions/` | `meta/conventions/` | every sync |
-| `template/meta/templates/` | `meta/templates/` | every sync |
+| `template/worldkit-templates/` | `worldkit-templates/` | every sync |
 | `template/.pi/prompts/` | `.pi/prompts/` | every sync |
 | `site-theme/` (minus `public/`, generated output, deploy state) | `site/` | every sync |
 | `.github/workflows/{checks,site,tooling-drift}.yml` | `.github/workflows/` | every sync |

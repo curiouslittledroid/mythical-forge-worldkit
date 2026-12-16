@@ -49,7 +49,7 @@ class TransportCase(unittest.TestCase):
             "LICENSE": "MIT\n",
             "LICENSE-CONTENT": "CC BY 4.0\n",
             "template/meta/world-conventions-guide.md": "# Conventions\n",
-            "template/meta/templates/npc.md": "# npc\n",
+            "template/worldkit-templates/npc.md": "# npc\n",
             "template/.pi/prompts/new-creature.md": "# kit prompt\n",
             "site/src/lib/site.ts": "// theme\n",
         }.items():
