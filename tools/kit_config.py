@@ -20,7 +20,7 @@ Standard library only, so the linter and the exporters can import it without a d
     cfg.has("site")         cfg.require("testimony")
     cfg.path_of("flags")    cfg.block("eras")  cfg.block("chronology")
     cfg.site.sections       cfg.site.deferred_kinds
-    cfg.process_docs        cfg.note_ids      cfg.scenarios_dir
+    cfg.process_docs        cfg.note_ids      cfg.scenarios_dir   cfg.plot_web_dir
 
 Design rules this module exists to enforce:
 
@@ -59,7 +59,7 @@ BLOCK_INFO = {
 _TOP_KEYS = {"version", "world", "vault", "features", "site"}
 _WORLD_KEYS = {"id", "title", "slug", "tagline", "description", "author", "license", "overland",
                "game_ready_repo"}
-_VAULT_KEYS = {"notes", "process_docs", "scenarios", "spelling"}
+_VAULT_KEYS = {"notes", "process_docs", "scenarios", "plot_web", "spelling"}
 _SITE_KEYS = {"url", "buttondown_user", "hero_alt", "hero_credit", "deferred_kinds", "sections",
               # The theme reads these from `site.json`, so a world's look and copy never live in
               # the theme's source: navigation cards, the engine's content descriptors, and what
@@ -158,11 +158,14 @@ class Config:
         self._vault: dict = data.get("vault", {})
         self._note_ids: dict[str, str] = dict(self._vault.get("notes", {}))
         self.process_docs: frozenset[str] = frozenset(self._vault.get("process_docs", []))
-        # The one world-declared directory (T4): scenarios are world content, so unlike the vault
-        # layout they are named by the world. None when the world has none.
+        # The world-declared directories (T4): scenarios and the plot web are world content, so
+        # unlike the vault layout they are named by the world. None when the world has none.
         self.spelling: str = str(self._vault.get("spelling", "british")).lower()
         self.scenarios_dir: Path | None = (
             (self.root / self._vault["scenarios"]).resolve() if self._vault.get("scenarios") else None)
+        # The thread cards and the generated interaction grid. Defaults to `world/plot-web`.
+        self.plot_web_dir: Path | None = (
+            (self.root / self._vault["plot_web"]).resolve() if self._vault.get("plot_web") else None)
 
         site = data.get("site")
         self.site: Site | None = None

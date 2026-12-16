@@ -40,13 +40,16 @@ sys.path.insert(0, str(HERE))
 import lint          # noqa: E402
 import yaml_subset   # noqa: E402
 
-PLOT_WEB = ROOT / "world" / "plot-web"
+# The thread cards' folder is the world's: `vault.plot_web` in world.config.yaml, defaulting
+# to `world/plot-web`. The interaction grid is generated into the same folder.
+_cfg = lint.world_config()
+PLOT_WEB = (_cfg.plot_web_dir if _cfg and _cfg.plot_web_dir else ROOT / "world" / "plot-web")
 OUT_DIR = ROOT / "build" / "plotweb"
 INTERACTION_GRID = PLOT_WEB / "interaction-grid.md"
 VIEWER = HERE / "plotweb_viewer.html"
 
 # The generated note is read back by `lint.load_notes`; it must never be parsed as a thread card.
-GENERATED_NOTE = "world/plot-web/interaction-grid.md"
+GENERATED_NOTE = INTERACTION_GRID.relative_to(ROOT).as_posix()
 
 # --- The world's own choices --------------------------------------------------------------
 
@@ -620,7 +623,8 @@ def build(level: str = "all") -> Graph:
     notes = vault_notes()
     index = note_index(notes)
     cards = [n for n in notes
-             if lint.unquote(n.fm.get("kind", "")) == "THREAD" and n.rel.startswith("world/plot-web/")]
+             if lint.unquote(n.fm.get("kind", "")) == "THREAD"
+             and n.rel.startswith(PLOT_WEB.relative_to(ROOT).as_posix() + "/")]
     if not cards:
         graph.issue("ERROR", "PW000", "no THREAD notes found in world/plot-web/")
         return graph

@@ -302,14 +302,17 @@ export function loadConfig(path) {
   const spelling = String(vault.spelling ?? 'british').toLowerCase();
   if (!SPELLING.has(spelling)) bad(`vault.spelling must be one of ${[...SPELLING]}, found '${vault.spelling}'`);
   const scenariosDir = vault.scenarios ? resolve(root, vault.scenarios) : null;
+  const plotWebDir = vault.plot_web ? resolve(root, vault.plot_web) : null;
 
   return {
     ...data,
     path: file,
     root,
     gameReadyRepo,
-    /** The world's scenario directory, or null. The one world-declared directory (T4). */
+    /** The world's scenario directory, or null. A world-declared directory (T4). */
     scenariosDir,
+    /** The thread cards' directory, or null. A world-declared directory (T4). */
+    plotWebDir,
     spelling,
     /** `overland` defaults to overland_<id without its world_ prefix>. */
     overlandId: world.overland ?? `overland_${String(world.id).replace(/^world_/, '')}`,
@@ -382,6 +385,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     notes: cfg.vault.notes,
     process_docs: cfg.vault.process_docs ?? [],
     scenarios_dir: cfg.scenariosDir,
+    plot_web_dir: cfg.plotWebDir,
     spelling: cfg.spelling,
     site: cfg.site ?? null,
     // Every block, so `test_kit_config.py` can prove the two readers agree.
