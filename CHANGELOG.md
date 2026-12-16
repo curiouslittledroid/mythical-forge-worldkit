@@ -33,8 +33,12 @@ lint errors since the move: two dead wikilinks to `[[worldkit-docs/_index|World 
 `principles/_index.md` and `world/_index.md` (the kit's documents are not notes, so a wikilink to
 them is dead; the vault's contents are in `[[author-docs/_index]]`), a `[[pilot-findings]]` link in
 `author-docs/game-ready-pipeline.md` to a note only a world may keep, and a literal `§N` in
-`author-docs/testimony.md` that the linter reads as a stray separator. Both are fixed: a fresh fork
-lints with 0 errors, and Template fork reaches its assertions.
+`author-docs/testimony.md` that the linter reads as a stray separator. `check_citations.py` then
+found three more in `author-docs/world-conventions.md`: its pointer table named the kit's rules in
+one row only, and the `[[site]]` row in between made the following `§` numbers bind to
+`author-docs/site.md`. Each row now names `worldkit-docs/world-conventions-guide.md` again, and
+"§3 above" is prose. Both are fixed: a fresh fork lints with 0 errors and cites cleanly, and
+Template fork reaches its assertions.
 
 ## 5.0.0 — the atlas renderer comes home, the script reference moves to `worldkit-docs/`, and the kit's tests stop travelling
 

@@ -66,16 +66,16 @@ Run this each beat, and let it stay small — one scene, one decision, then the 
    it could talk to, kill, turn or expose. Include "do something else" as the last option — the
    player is not limited to your list, and the world's hard choices are between bad options, not
    menu items.
-3. **Record the choice.** Append it to a scratch scenario file (see §3). A Quest is an `action`; a
-   death is `kill`; a location is `player_at` or `moves`.
+3. **Record the choice.** Append it to a scratch scenario file (see **The simulator**, below).
+   A Quest is an `action`; a death is `kill`; a location is `player_at` or `moves`.
 4. **Ask the world.** Re-run the simulator on the scratch file. **Every line that is not the
    party's own action is the world acting on its own** — a Want deadline passing, a World Event
    firing, a Module unlocking. Do not narrate these from your own imagination; read them off the
    log.
 5. **Narrate the consequences.** Turn the log's `EVENT`/`DEADLINE` lines into fiction: what the
-   player sees and hears of it (subject to §1). A deadline the party ignored is a thing that
-   happened to people it knows, not a paragraph of explanation.
-6. **Update the state ledger** (§4), then return to step 1.
+   player sees and hears of it (subject to the disclosure rule above). A deadline the party ignored
+   is a thing that happened to people it knows, not a paragraph of explanation.
+6. **Update the state ledger** (below), then return to step 1.
 
 Do not narrate the whole act at once. Pause at every act boundary — the campaign's act-exit flag
 firing — to say what changed and what is now armed.

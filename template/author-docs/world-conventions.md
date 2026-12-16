@@ -84,10 +84,10 @@ The rules are the kit's; these are this world's decisions on top of them.
 
 | If you want | Read |
 |---|---|
-| Ids, filenames, frontmatter fields, the status flow | the kit's `world-conventions-guide.md` §5, §6 |
-| What may be published, and how a secret is marked | the kit's §7; [[site]] for this world's vocabulary |
-| Fenced blocks, engine blocks, block homes, group knowledge | the kit's §8, §9 |
-| The note body, and what counts as lore | the kit's §10; §3 above for this world's headings |
+| Ids, filenames, frontmatter fields, the status flow | the kit's `worldkit-docs/world-conventions-guide.md` §5, §6 |
+| What may be published, and how a secret is marked | the kit's `worldkit-docs/world-conventions-guide.md` §7; [[site]] for this world's vocabulary |
+| Fenced blocks, engine blocks, block homes, group knowledge | the kit's `worldkit-docs/world-conventions-guide.md` §8, §9 |
+| The note body, and what counts as lore | the kit's `worldkit-docs/world-conventions-guide.md` §10; this note's headings, above |
 | The thread pattern, guards and resolution classes | [[world-events-design]] |
 | Authoring a thread, a Campaign, its Modules and Quests | the kit's `worldkit-docs/campaign-authoring-guide.md` |
 | Writing a testimony | [[testimony]] |
