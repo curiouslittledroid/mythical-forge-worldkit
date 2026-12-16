@@ -92,6 +92,9 @@ to run rather than guessing.
 | `make_timeline.py` | Builds the timeline datasets from the eras note `world.config.yaml` names and `author-docs/timeline-supplement.yaml` (the kit ships a skeleton): `build/timeline/timeline-open.json` (player) and `timeline-full.json` (author), plus a self-contained HTML viewer per version. `--check` validates, `--list` prints the parsed events. The world supplies its lanes (an id, a label and a colour each), its author-only lanes and its T0 epoch offset in the supplement. |
 | `timeline_viewer.html` | The viewer template `make_timeline.py` embeds each dataset in. |
 | `test_make_timeline.py` | Its tests: the date grammar, the text helpers and the note parsers; in a world, one read-only pass against the vault. |
+| `make_plotweb.py` | Builds the plot-web dataset, the viewer, the Obsidian canvases and the interaction grid from the thread cards and the flag register. Reads this world's clusters from `author-docs/plotweb-clusters.yaml` (the kit ships a skeleton) and **warns** when a thread has none. `--check` validates, `--list` prints the threads and couplings. |
+| `plotweb_viewer.html` | The viewer template `make_plotweb.py` embeds the dataset in. |
+| `test_make_plotweb.py` | Its tests: the flow-mapping reader, the state-graph table and the coupling rules; in a world, one read-only pass. |
 | `local/make_atlas.py` | Renders the SVG sheets. **World-owned** (D16): label placement, the frame layout and the map title are world choices, so it lives in `tools/local/` and `sync-tooling.sh` never touches it. |
 
 The `test_*.py` suites are the **kit's**: fixtures asserting the kit's own code. The kit's `ci.yml`

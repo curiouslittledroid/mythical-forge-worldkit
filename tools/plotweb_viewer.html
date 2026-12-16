@@ -1,0 +1,964 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__WORLD__ — The Plot Web</title>
+<style>
+  /* Dust Road tokens (meta/site.md §5), the same palette as the timeline viewer. */
+  :root {
+    --bone: #f2e8d5; --parchment: #e8dabb; --sand: #d9c8a6; --dune: #a8926f;
+    --ash: #3a332c; --ink: #191512; --slate: #59617a; --indigo: #151b29;
+    --ember: #a8411f; --ember-bright: #c2502a; --salt: #f7f2e6;
+    --moss: #4e7a4a; --plum: #6b5a7a; --water: #3b5a68;
+    --rule: rgba(168,146,111,.45); --rule-soft: rgba(168,146,111,.25);
+    --font-body: 'IBM Plex Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-display: 'IBM Plex Sans Condensed', 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    background: var(--bone); color: var(--ink); font-family: var(--font-body);
+    display: flex; flex-direction: column; height: 100%;
+  }
+  header {
+    display: flex; flex-wrap: wrap; gap: .5rem .9rem; align-items: center;
+    padding: .55rem 1rem; border-bottom: 1px solid var(--rule); background: var(--parchment);
+  }
+  .wordmark { font-family: var(--font-display); font-weight: 700; letter-spacing: .14em; font-size: 1rem; }
+  .wordmark span { color: var(--ember); font-weight: 600; }
+  .stats { font-size: .7rem; color: var(--ash); opacity: .8; }
+  .controls { display: flex; flex-wrap: wrap; gap: .45rem; align-items: center; margin-left: auto; }
+  .group { display: flex; border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; }
+  .group button {
+    appearance: none; border: 0; background: var(--salt); color: var(--ash);
+    font: 600 .72rem/1 var(--font-body); letter-spacing: .04em;
+    padding: .42rem .6rem; cursor: pointer; border-right: 1px solid var(--rule-soft);
+  }
+  .group button:last-child { border-right: 0; }
+  .group button:hover { background: var(--sand); }
+  .group button[aria-pressed="true"] { background: var(--ash); color: var(--salt); }
+  select, input[type="search"] {
+    font: 500 .74rem/1 var(--font-body); color: var(--ink); background: var(--salt);
+    border: 1px solid var(--rule); border-radius: 4px; padding: .4rem .5rem;
+  }
+  input[type="search"] { width: 11rem; }
+  main { flex: 1; display: flex; min-height: 0; position: relative; }
+  #chartWrap { flex: 1; overflow: hidden; position: relative; cursor: grab; background: var(--bone); }
+  #chartWrap.dragging { cursor: grabbing; }
+  svg { display: block; width: 100%; height: 100%; }
+  svg text { font-family: var(--font-body); user-select: none; }
+
+  .n-thread { cursor: pointer; }
+  .n-thread circle.core { stroke: var(--salt); stroke-width: 2; }
+  .n-thread text { font: 600 10.5px/1 var(--font-body); fill: var(--ink); }
+  .n-thread:hover circle.core, .n-thread.sel circle.core { stroke: var(--ember-bright); stroke-width: 3; }
+  .n-actor { cursor: pointer; }
+  .n-actor circle { fill: var(--salt); stroke-width: 1.6; }
+  .n-actor text { font: 500 9.5px/1 var(--font-body); fill: var(--ash); }
+  .n-actor:hover circle, .n-actor.sel circle { stroke: var(--ember-bright); }
+  .n-state { cursor: pointer; }
+  .n-state rect { fill: var(--salt); stroke: var(--dune); stroke-width: 1.4; rx: 5; }
+  .n-state text { font: 600 10px/1 var(--font-body); fill: var(--ink); }
+  .n-state text.sub { font: 400 8.5px/1 var(--font-body); fill: var(--ash); }
+  .n-state.sel rect, .n-state:hover rect { stroke: var(--ember-bright); stroke-width: 2.2; }
+  .n-state.locked rect { stroke: var(--ember); stroke-dasharray: none; }
+  .n-state.terminal rect { stroke: var(--ink); stroke-width: 2.4; }
+  .n-external { opacity: .75; }
+  .n-external rect { fill: none; stroke: var(--dune); stroke-dasharray: 3 3; }
+  .n-external text { font: 400 8.5px/1 var(--font-body); fill: var(--ash); }
+
+  .e-declared { stroke: var(--water); stroke-width: 2; fill: none; }
+  .e-provisional { stroke: var(--ember); stroke-width: 1.4; stroke-dasharray: 6 5; fill: none; opacity: .8; }
+  .e-mention { stroke: var(--dune); stroke-width: 1; stroke-dasharray: 2 4; fill: none; opacity: .75; }
+  .e-state { stroke: var(--dune); stroke-width: 1.6; fill: none; marker-end: url(#arrow); }
+  .e-label { font: 400 8.5px/1 var(--font-body); fill: var(--ash); paint-order: stroke; stroke: var(--bone); stroke-width: 3; }
+  .dim { opacity: .12; }
+
+  #legend {
+    position: absolute; left: 10px; bottom: 10px; z-index: 4;
+    border: 1px solid var(--rule); border-radius: 5px; background: rgba(247,242,230,.94);
+    padding: .5rem .65rem; font-size: .68rem; line-height: 1.6; color: var(--ash); max-width: 18rem;
+  }
+  #legend b { color: var(--ink); font-weight: 600; }
+  #legend .sw { display: inline-block; width: .8rem; height: .8rem; border-radius: 50%; margin-right: .35rem;
+                vertical-align: -1px; border: 1px solid rgba(0,0,0,.15); }
+  #legend .ln { display: inline-block; width: 1.2rem; height: 0; margin-right: .35rem;
+                vertical-align: 3px; border-top: 2px solid var(--water); }
+  #legend .ln.prov { border-top: 2px dashed var(--ember); }
+  #legend .ln.ment { border-top: 1px dotted var(--dune); }
+  #hint { position: absolute; right: 12px; bottom: 10px; font-size: .66rem; color: var(--ash); opacity: .65; }
+
+  #panel {
+    width: 22rem; flex: 0 0 22rem; border-left: 1px solid var(--rule); background: var(--salt);
+    overflow-y: auto; padding: .9rem 1rem 2rem;
+  }
+  #panel[hidden] { display: none; }
+  #panel h2 { font-family: var(--font-display); font-size: 1rem; margin: .1rem 0 .35rem; letter-spacing: .02em; }
+  #panel h3 { font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: var(--ash);
+              margin: 1rem 0 .3rem; border-bottom: 1px solid var(--rule-soft); padding-bottom: .2rem; }
+  #panel p, #panel li { font-size: .76rem; line-height: 1.5; }
+  #panel .meta { font-size: .68rem; color: var(--ash); margin-bottom: .5rem; }
+  #panel code { font-size: .7rem; background: var(--parchment); padding: .05rem .25rem; border-radius: 3px; }
+  #panel .pill { display: inline-block; font: 600 .62rem/1 var(--font-body); letter-spacing: .05em;
+                 padding: .22rem .4rem; border-radius: 3px; background: var(--ash); color: var(--salt);
+                 margin-right: .3rem; text-transform: uppercase; }
+  #panel .pill.resolvable { background: var(--moss); }
+  #panel .pill.managed { background: var(--slate); }
+  #panel .pill.ratchet { background: var(--ember); }
+  #panel .pill.mixed { background: var(--plum); }
+  #panel .pill.none { background: var(--dune); }
+  #panel ul { padding-left: 1.1rem; margin: .2rem 0; }
+  #panel .issue { font-size: .7rem; margin: .15rem 0; }
+  #panel .issue.ERROR { color: var(--ember); font-weight: 600; }
+  #panel .issue.WARN { color: var(--ash); }
+  #panel .issue.INFO { color: var(--dune); }
+  #panel .open { appearance: none; margin-top: .6rem; width: 100%; cursor: pointer;
+                 border: 1px solid var(--rule); background: var(--parchment); color: var(--ink);
+                 font: 600 .72rem/1 var(--font-body); padding: .5rem; border-radius: 4px; }
+  #panel .open:hover { background: var(--sand); }
+  #panel table { width: 100%; border-collapse: collapse; font-size: .7rem; }
+  @media (max-width: 880px) {
+    #panel { position: absolute; left: 8px; right: 8px; bottom: 8px; top: auto; z-index: 6;
+             width: auto; flex: none; max-height: 48%; border: 1px solid var(--rule);
+             border-radius: 6px; box-shadow: 0 8px 28px rgba(25,21,18,.28); }
+    #legend { display: none; }
+    header { padding: .45rem .6rem; }
+    .stats { display: none; }
+  }
+  #panel td, #panel th { text-align: left; padding: .18rem .3rem; border-bottom: 1px solid var(--rule-soft);
+                         vertical-align: top; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wordmark">__WORLD__ <span>PLOT WEB</span></div>
+  <div class="stats" id="stats"></div>
+  <div class="controls">
+    <div class="group" id="levelGroup">
+      <button data-level="web" aria-pressed="true">The web</button>
+      <button data-level="thread" aria-pressed="false">A thread</button>
+      <button data-level="state" aria-pressed="false">State graph</button>
+    </div>
+    <select id="threadPick" title="Which thread the thread and state views show"></select>
+    <select id="clusterPick" title="Limit the web to one cluster"></select>
+    <input type="search" id="find" placeholder="find a thread or actor…" autocomplete="off">
+    <div class="group" id="classGroup">
+      <button data-class="provisional" aria-pressed="true" title="Dashed: shared actors, no flag crossing">Provisional</button>
+      <button data-class="mention" aria-pressed="false" title="One card links to another; not a coupling">Mentions</button>
+      <button data-class="actors" aria-pressed="false" title="Show the actors each card names">Actors</button>
+    </div>
+  </div>
+</header>
+<main>
+  <div id="chartWrap">
+    <svg id="chart"></svg>
+    <div id="legend"></div>
+    <div id="hint">scroll to zoom · drag to pan · click a node</div>
+  </div>
+  <aside id="panel"></aside>
+</main>
+
+<script id="data" type="application/json">__DATA_JSON__</script>
+<script>
+(function () {
+  "use strict";
+  const DATA = JSON.parse(document.getElementById("data").textContent);
+  const SVGNS = "http://www.w3.org/2000/svg";
+
+  const CLASS_COLOUR = { resolvable: "#4e7a4a", managed: "#59617a", ratchet: "#a8411f",
+                         mixed: "#6b5a7a" };
+  const ACTOR_COLOUR = { NPC: "#a8411f", FACTION: "#3b5a68", SETTLEMENT: "#4e7a4a",
+                         PLACE: "#4e7a4a", REGION: "#4e7a4a", GOD: "#6b5a7a", RACE: "#a8926f",
+                         CREATURE: "#59617a", ITEM: "#8a6a2f", HISTORY_EVENT: "#3a332c",
+                         FIGURE: "#3a332c", TOPIC: "#a8926f" };
+  const ACTOR_RING = ["NPC", "FACTION", "SETTLEMENT", "PLACE", "REGION", "GOD", "RACE",
+                      "CREATURE", "ITEM", "HISTORY_EVENT", "FIGURE", "TOPIC"];
+
+  const state = {
+    level: "web", thread: null, cluster: "", query: "",
+    provisional: true, mention: false, actors: false, selected: null
+  };
+
+  let lastGraph = { nodes: [], edges: [] };
+
+  const bySlug = {};
+  DATA.threads.forEach(t => { bySlug[t.slug] = t; });
+  const actorBySlug = {};
+  DATA.actors.forEach(a => { actorBySlug[a.slug] = a; });
+
+  // ---- geometry -------------------------------------------------------------
+  let W = 900, H = 600, tx = 0, ty = 0, scale = 1, gRoot = null, gEdges = null, gNodes = null;
+
+  function el(tag, attrs, parent) {
+    const e = document.createElementNS(SVGNS, tag);
+    if (attrs) for (const k in attrs) if (attrs[k] !== null && attrs[k] !== undefined)
+      e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function text(parent, x, y, str, cls, anchor) {
+    const t = el("text", { x: x, y: y, class: cls || null,
+                           "text-anchor": anchor || "middle" }, parent);
+    t.textContent = str;
+    return t;
+  }
+  function clip(s, n) { return s.length > n ? s.slice(0, n - 1) + "…" : s; }
+
+  // Two lines is all a node label gets: a full word, then the rest, then an ellipsis.
+  function wrap(s, max) {
+    if (s.length <= max) return [s];
+    const words = s.split(" ");
+    let line = "";
+    for (let i = 0; i < words.length; i++) {
+      const next = line ? line + " " + words[i] : words[i];
+      if (next.length > max && line) {
+        const rest = words.slice(i).join(" ");
+        return [line, clip(rest, max)];
+      }
+      line = next;
+    }
+    return [line];
+  }
+  function labelLines(parent, x, y, lines, cls) {
+    lines.forEach((ln, i) => {
+      const t = text(parent, x, y + i * 11, ln, cls);
+      t.setAttribute("stroke", "#f2e8d5");
+      t.setAttribute("stroke-width", "2.5");
+      t.setAttribute("paint-order", "stroke");
+    });
+  }
+
+  // Deterministic pseudo-random: the layout is a function of the data, so the same vault
+  // always draws the same picture (a canvas or a screenshot can be compared between runs).
+  function rng(seedStr) {
+    let h = 2166136261;
+    for (let i = 0; i < seedStr.length; i++) { h ^= seedStr.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return function () {
+      h += 0x6D2B79F5; let t = h;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function relax(nodes, edges, ideal) {
+    const n = nodes.length;
+    if (!n) return;
+    nodes.forEach(node => {
+      if (node.fixed) return;
+      const r = rng(node.id);
+      node.x = (r() - 0.5) * ideal * Math.sqrt(n) * 2;
+      node.y = (r() - 0.5) * ideal * Math.sqrt(n) * 2;
+    });
+    const k = ideal, iterations = 420;
+    for (let it = 0; it < iterations; it++) {
+      const cool = 1 - it / iterations;
+      for (let i = 0; i < n; i++) {
+        const a = nodes[i];
+        for (let j = i + 1; j < n; j++) {
+          const b = nodes[j];
+          let dx = a.x - b.x, dy = a.y - b.y;
+          let d2 = dx * dx + dy * dy;
+          if (d2 < 1) { d2 = 1; dx = (rng(a.id + b.id)() - 0.5); dy = (rng(b.id + a.id)() - 0.5); }
+          const d = Math.sqrt(d2);
+          const force = (k * k) / d;
+          const fx = (dx / d) * force, fy = (dy / d) * force;
+          if (!a.fixed) { a.x += fx * 0.02 * cool; a.y += fy * 0.02 * cool; }
+          if (!b.fixed) { b.x -= fx * 0.02 * cool; b.y -= fy * 0.02 * cool; }
+        }
+      }
+      edges.forEach(e => {
+        const a = nodes.find(x => x.id === e.a), b = nodes.find(x => x.id === e.b);
+        if (!a || !b) return;
+        const dx = b.x - a.x, dy = b.y - a.y, d = Math.max(1, Math.hypot(dx, dy));
+        const force = (d * d) / k;
+        const fx = (dx / d) * force * 0.02 * cool, fy = (dy / d) * force * 0.02 * cool;
+        if (!a.fixed) { a.x += fx; a.y += fy; }
+        if (!b.fixed) { b.x -= fx; b.y -= fy; }
+      });
+      nodes.forEach(node => { if (!node.fixed) { node.x *= 0.995; node.y *= 0.995; } });
+    }
+  }
+
+  // ---- what to draw ---------------------------------------------------------
+  function buildWeb() {
+    const nodes = [], edges = [], shown = {};
+    DATA.threads.forEach(t => {
+      if (state.cluster && t.cluster !== state.cluster) return;
+      shown[t.slug] = true;
+      nodes.push({ id: t.slug, kind: "thread", ref: t, label: t.title });
+    });
+    const degree = {};
+    DATA.edges.forEach(e => {
+      if (!shown[e.from] || !shown[e.to]) return;
+      if (e.kind === "provisional" && !state.provisional) return;
+      if (e.kind === "mention" && !state.mention) return;
+      edges.push(e);
+      degree[e.from] = (degree[e.from] || 0) + 1;
+      degree[e.to] = (degree[e.to] || 0) + 1;
+    });
+    nodes.forEach(n => { n.r = 16 + Math.min(18, (degree[n.id] || 0) * 2.6); });
+    if (state.actors) {
+      DATA.links.forEach(l => {
+        if (!shown[l.thread]) return;
+        const a = actorBySlug[l.actor];
+        if (!a) return;
+        const id = "actor:" + a.slug;
+        if (!nodes.find(x => x.id === id))
+          nodes.push({ id: id, kind: "actor", ref: a, label: clip(a.title, 22), r: 6,
+                       parent: l.thread });
+        edges.push({ from: l.thread, to: id, kind: "actor", flags: [] });
+      });
+    }
+    return { nodes, edges };
+  }
+
+  function buildThread() {
+    const t = bySlug[state.thread];
+    if (!t) return { nodes: [], edges: [] };
+    const nodes = [{ id: t.slug, kind: "thread", ref: t, label: t.title,
+                     r: 22, fixed: true, x: 0, y: 0 }];
+    const edges = [];
+    const links = DATA.links.filter(l => l.thread === t.slug);
+    links.forEach((l, i) => {
+      const a = actorBySlug[l.actor];
+      if (!a) return;
+      nodes.push({ id: "actor:" + a.slug, kind: "actor", ref: a, label: a.title,
+                   r: 8 + Math.min(6, l.sections.length) });
+      edges.push({ from: t.slug, to: "actor:" + a.slug, kind: "actor",
+                   label: l.sections.includes("Links") && l.sections.length === 1 ? "links" : "" });
+      void i;
+    });
+    DATA.edges.forEach(e => {
+      if (e.kind === "mention") return;
+      if (e.from !== t.slug && e.to !== t.slug) return;
+      const other = e.from === t.slug ? e.to : e.from;
+      if (!bySlug[other]) return;
+      if (!nodes.find(x => x.id === other))
+        nodes.push({ id: other, kind: "thread", ref: bySlug[other],
+                     label: bySlug[other].title, r: 14, other: true });
+      edges.push({ from: e.from, to: e.to, kind: e.kind, flags: e.flags, label: "" });
+    });
+    return { nodes, edges };
+  }
+
+  function buildState() {
+    const t = bySlug[state.thread];
+    if (!t || !t.states.length) return { nodes: [], edges: [] };
+    const nodes = t.states.map(s => ({
+      id: s.sid, kind: "state", ref: s, thread: t,
+      label: s.label, sub: s.entered ? clip(s.entered, 19) : "",
+      full: s.entered || "",
+      terminal: s.terminal, locked: s.flags.includes("locked"), r: 0
+    }));
+    const edges = [];
+    let externals = 0;
+    (t.state_edges || []).forEach(e => {
+      if (e.to) edges.push({ from: e.from, to: e.to, kind: "state", label: "" });
+      else {
+        const id = "ext:" + (externals++);
+        nodes.push({ id: id, kind: "external", ref: { label: e.external }, label: clip(e.external, 20),
+                     r: 0 });
+        edges.push({ from: e.from, to: id, kind: "external", label: "" });
+      }
+    });
+    return { nodes, edges };
+  }
+
+  function graph() {
+    if (state.level === "thread") return buildThread();
+    if (state.level === "state") return buildState();
+    return buildWeb();
+  }
+
+  // ---- layout ---------------------------------------------------------------
+  function layout(g) {
+    if (state.level === "web") {
+      relax(g.nodes, g.edges.filter(e => e.kind !== "actor"), 150);
+    } else if (state.level === "thread") {
+      // The thread at the centre, its actors on a ring, other threads on an outer ring.
+      const actors = g.nodes.filter(n => n.kind === "actor");
+      const otherThreads = g.nodes.filter(n => n.kind === "thread" && n.id !== state.thread);
+      const rIn = Math.max(150, actors.length * 22);
+      actors.forEach((n, i) => {
+        const a = (i / Math.max(1, actors.length)) * Math.PI * 2 - Math.PI / 2;
+        n.x = Math.cos(a) * rIn * 1.5; n.y = Math.sin(a) * rIn;
+        n.fixed = true;
+      });
+      otherThreads.forEach((n, i) => {
+        const a = (i / Math.max(1, otherThreads.length)) * Math.PI * 2 - Math.PI / 2 + 0.3;
+        n.x = Math.cos(a) * (rIn * 1.5 + 230); n.y = Math.sin(a) * (rIn + 200);
+        n.fixed = true;
+      });
+      const centre = g.nodes.find(n => n.kind === "thread" && n.id === state.thread);
+      if (centre) { centre.x = 0; centre.y = 0; centre.fixed = true; }
+    } else {
+      // A left-to-right flow: BFS depth from the roots, ordered within a layer by table order.
+      const order = {}, idx = {};
+      g.nodes.forEach((n, i) => { order[n.id] = i; });
+      // A prose exit hangs off its own state, so it is not a layer of its own.
+      const free = g.nodes.filter(n => n.kind !== "external");
+      const out = {}, into = {};
+      g.edges.forEach(e => {
+        (out[e.from] = out[e.from] || []).push(e.to);
+        if (e.kind !== "external") (into[e.to] = into[e.to] || []).push(e.from);
+      });
+      const roots = free.filter(n => !into[n.id]).map(n => n.id);
+      const depth = {};
+      let frontier = roots.length ? roots : [free[0].id];
+      frontier.forEach(id => { depth[id] = 0; });
+      for (let d = 0; d < 40 && frontier.length; d++) {
+        const next = [];
+        frontier.forEach(id => (out[id] || []).forEach(to => {
+          if (depth[to] === undefined) { depth[to] = d + 1; next.push(to); }
+        }));
+        frontier = next;
+      }
+      free.forEach(n => { if (depth[n.id] === undefined) depth[n.id] = 0; });
+      const layers = {};
+      free.forEach(n => (layers[depth[n.id]] = layers[depth[n.id]] || []).push(n));
+      Object.keys(layers).forEach(d => {
+        const list = layers[d].sort((a, b) => order[a.id] - order[b.id]);
+        list.forEach((n, i) => {
+          idx[n.id] = i;
+          n.x = Number(d) * 250;
+          n.y = (i - (list.length - 1) / 2) * 92;
+          n.fixed = true;
+        });
+      });
+      // Prose exits collect in one column past the last layer, ordered by where their state sits
+      // so the dashed curve back to it stays short.
+      const m = {};
+      g.nodes.forEach(n => { m[n.id] = n; });
+      const depths = Object.keys(layers).map(Number);
+      const lastX = (depths.length ? Math.max.apply(null, depths) : 0) * 250 + 250;
+      g.nodes.filter(n => n.kind === "external")
+        .sort((a, b) => ((m[a.parent] || {}).y || 0) - ((m[b.parent] || {}).y || 0))
+        .forEach((n, i, all) => {
+          n.x = lastX;
+          n.y = (i - (all.length - 1) / 2) * 62;
+          n.fixed = true;
+        });
+      g.layers = layers;
+    }
+  }
+
+  function bounds(g) {
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    g.nodes.forEach(n => {
+      const boxed = n.kind === "state" || n.kind === "external";
+      const w = boxed ? (n.kind === "state" ? 68 : Math.max(42, (n.label || "").length * 3.2))
+                      : (n.r || 10);
+      const h = boxed ? 24 : (n.r || 10) + 26;   // the label sits under an unboxed node
+      x0 = Math.min(x0, n.x - w); x1 = Math.max(x1, n.x + w);
+      y0 = Math.min(y0, n.y - h); y1 = Math.max(y1, n.y + h);
+    });
+    if (!isFinite(x0)) return { x: 0, y: 0, w: 100, h: 100 };
+    return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
+  }
+
+  function fit(g) {
+    const b = bounds(g);
+    const pad = 80;
+    scale = Math.min(W / (b.w + pad * 2), H / (b.h + pad * 2), 1.35);
+    if (!isFinite(scale) || scale <= 0) scale = 1;
+    tx = W / 2 - (b.x + b.w / 2) * scale;
+    ty = H / 2 - (b.y + b.h / 2) * scale;
+    applyTransform();
+  }
+  function applyTransform() {
+    if (gRoot) gRoot.setAttribute("transform",
+      "translate(" + tx + "," + ty + ") scale(" + scale + ")");
+  }
+
+  // ---- drawing --------------------------------------------------------------
+  function draw() {
+    const svg = document.getElementById("chart");
+    const wrap = document.getElementById("chartWrap");
+    W = wrap.clientWidth; H = wrap.clientHeight;
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    svg.textContent = "";
+    const defs = el("defs", null, svg);
+    const marker = el("marker", { id: "arrow", viewBox: "0 0 10 10", refX: 9, refY: 5,
+                                  markerWidth: 6, markerHeight: 6, orient: "auto-start-reverse" }, defs);
+    el("path", { d: "M 0 0 L 10 5 L 0 10 z", fill: "#a8926f" }, marker);
+
+    gRoot = el("g", null, svg);
+    gEdges = el("g", null, gRoot);
+    gNodes = el("g", null, gRoot);
+
+    const g = graph();
+    lastGraph = g;
+    layout(g);
+    drawEdges(g, gEdges);
+    drawNodes(g, gNodes);
+    applySearch();
+    fit(g);
+    drawLegend();
+    renderPanel();
+  }
+
+  function posMap(g) { const m = {}; g.nodes.forEach(n => { m[n.id] = n; }); return m; }
+
+  function drawEdges(g, parent) {
+    const m = posMap(g);
+    g.edges.forEach(e => {
+      const a = m[e.a || e.from], b = m[e.b || e.to];
+      if (!a || !b) return;
+      const cls = e.kind === "declared" ? "e-declared"
+        : e.kind === "provisional" ? "e-provisional"
+          : e.kind === "mention" ? "e-mention"
+            : e.kind === "external" ? "e-mention" : "e-state";
+      let path;
+      if (state.level === "state") {
+        const halfA = a.kind === "state" ? 68 : Math.max(40, (a.label || "").length * 3);
+        const halfB = b.kind === "external" ? Math.max(40, (b.label || "").length * 3) : 68;
+        const x1 = a.x + halfA, y1 = a.y, x2 = b.x - halfB, y2 = b.y;
+        const mx = (x1 + x2) / 2;
+        path = "M" + x1 + "," + y1 + " C" + mx + "," + y1 + " " + mx + "," + y2 + " " + x2 + "," + y2;
+      } else if (e.kind === "actor") {
+        path = "M" + a.x + "," + a.y + " L" + b.x + "," + b.y;
+      } else {
+        const mx = (a.x + b.x) / 2 + (b.y - a.y) * 0.06;
+        const my = (a.y + b.y) / 2 - (b.x - a.x) * 0.06;
+        path = "M" + a.x + "," + a.y + " Q" + mx + "," + my + " " + b.x + "," + b.y;
+      }
+      const p = el("path", { d: path, class: cls }, parent);
+      p.setAttribute("data-edge", (e.a || e.from) + "->" + (e.b || e.to));
+      const label = e.label !== undefined ? e.label
+        : e.kind === "provisional" ? (e.weight || 0) + " shared" : "";
+      if (label && state.level !== "thread") {
+        const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2 - 4;
+        text(parent, mx, my, clip(label, 34), "e-label");
+      }
+    });
+  }
+
+  function drawNodes(g, parent) {
+    g.nodes.forEach(n => {
+      let node;
+      if (n.kind === "state" || n.kind === "external") {
+        const w = n.kind === "state" ? 132 : Math.max(78, n.label.length * 5.6 + 18);
+        node = el("g", { class: "n-" + n.kind + (n.terminal ? " terminal" : "") +
+                              (n.locked ? " locked" : "") }, parent);
+        el("rect", { x: n.x - w / 2, y: n.y - 21, width: w, height: 42, rx: 5 }, node);
+        text(node, n.x, n.y - 6, clip(n.label, 24), null, "middle");
+        if (n.sub) text(node, n.x, n.y + 9, n.sub, "sub", "middle");
+        const t = el("title", null, node);
+        t.textContent = n.ref.label + (n.full ? " — " + n.full : "");
+      } else if (n.kind === "thread") {
+        node = el("g", { class: "n-thread" }, parent);
+        const colour = CLASS_COLOUR[n.ref.cls] || "#a8926f";
+        el("circle", { cx: n.x, cy: n.y, r: n.r, class: "core", fill: colour }, node);
+        if (!n.ref.has_interface)
+          el("circle", { cx: n.x, cy: n.y, r: n.r - 4, fill: "none",
+                         stroke: "#f7f2e6", "stroke-dasharray": "2 2", "stroke-width": 1 }, node);
+        labelLines(node, n.x, n.y + n.r + 13, wrap(n.label, 22), null);
+        const tip = el("title", null, node);
+        tip.textContent = n.ref.title + " — " + (n.ref.cls || "no interface");
+      } else {
+        node = el("g", { class: "n-actor" }, parent);
+        el("circle", { cx: n.x, cy: n.y, r: n.r, stroke: ACTOR_COLOUR[n.ref.kind] || "#a8926f" }, node);
+        el("circle", { cx: n.x, cy: n.y, r: Math.max(2, n.r - 3),
+                       fill: (ACTOR_COLOUR[n.ref.kind] || "#a8926f") + "33", stroke: "none" }, node);
+        labelLines(node, n.x, n.y + n.r + 11, wrap(n.label, 20), null);
+        const tip = el("title", null, node);
+        tip.textContent = n.ref.title + " (" + n.ref.kind + ")";
+      }
+      node.setAttribute("data-id", n.id);
+      node.setAttribute("data-label", (n.label || "").toLowerCase() + " " +
+                                     ((n.ref && n.ref.title) || "").toLowerCase());
+      if (state.selected === n.id) node.classList.add("sel");
+      node.addEventListener("click", ev => { ev.stopPropagation(); select(n); });
+    });
+  }
+
+  function drawLegend() {
+    const box = document.getElementById("legend");
+    box.style.pointerEvents = "none";
+    if (state.level === "state") {
+      box.innerHTML = "<b>State graph</b><br>" +
+        "<span class='ln'></span>a stage the thread can reach<br>" +
+        "thick border: terminal · ember border: LOCKED ratchet<br>" +
+        "dashed box: leaves this card (another thread’s stage, or prose)";
+      return;
+    }
+    if (state.level === "thread") {
+      box.innerHTML = "<b>One thread and its actors</b><br>" +
+        ACTOR_RING.map(k => "<span class='sw' style='background:" + ACTOR_COLOUR[k] +
+          "33;border-color:" + ACTOR_COLOUR[k] + "'></span>" + k.toLowerCase()).join(" · ") +
+        "<br><span class='ln'></span>coupling (a flag crosses)" +
+        "<br><span class='ln prov'></span>provisional (shared actors only)";
+      return;
+    }
+    box.innerHTML = "<b>The web</b><br>" +
+      "<span class='sw' style='background:#4e7a4a'></span>resolvable" +
+      "<span class='sw' style='background:#59617a'></span>managed" +
+      "<span class='sw' style='background:#a8411f'></span>ratchet" +
+      "<span class='sw' style='background:#6b5a7a'></span>mixed<br>" +
+      "dashed ring: no interface block yet<br>" +
+      "<span class='ln'></span>declared coupling · <span class='ln prov'></span>provisional · " +
+      "<span class='ln ment'></span>mention";
+  }
+
+  // ---- panel ----------------------------------------------------------------
+  function esc(s) {
+    return String(s === undefined || s === null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+  function flags(list, wrap) {
+    if (!list || !list.length) return "<em>none</em>";
+    return list.map(f => wrap ? "<code>" + esc(f) + "</code>" : esc(f)).join(" ");
+  }
+
+  function renderPanel() {
+    const panel = document.getElementById("panel");
+    // On a narrow screen the panel is a sheet over the chart: it earns its space only when a
+    // node is selected.
+    panel.hidden = window.innerWidth <= 880 && !state.selected;
+    const sel = state.selected;
+    if (sel) {
+      const node = currentNodes().find(n => n.id === sel);
+      if (node) return renderNodePanel(panel, node);
+    }
+    renderOverview(panel);
+  }
+
+  function currentNodes() { return lastGraph.nodes || []; }
+
+  const CODE_LABEL = {
+    PW001: "no interface block",
+    PW002: "interface class not in the vocabulary",
+    PW003: "outputs_to names no card",
+    PW004: "inputs_from names no card",
+    PW005: "declared coupling shares no flag",
+    PW006: "output nothing else reads",
+    PW007: "input nothing else writes",
+    PW008: "no cluster",
+    PW009: "no state graph yet",
+    PW010: "engine blocks but no state graph",
+    PW011: "state exit names no state",
+    PW012: "flag declared but unused",
+    PW013: "prose exits in the state graph"
+  };
+
+  function renderOverview(panel) {
+    const c = DATA.meta.counts;
+    const groups = {};
+    DATA.issues.forEach(i => {
+      (groups[i.code] = groups[i.code] || []).push(i);
+    });
+    const order = Object.keys(groups)
+      .sort((a, b) => rank(b) - rank(a) || a.localeCompare(b));
+    function rank(code) {
+      const i = groups[code][0];
+      return i.level === "ERROR" ? 3 : i.level === "WARN" ? 2 : 1;
+    }
+    const gaps = order.length
+      ? order.map(code => {
+          const list = groups[code];
+          const level = list[0].level;
+          const head = "<summary class='issue " + level + "'>" + esc(code) + " · " +
+            (CODE_LABEL[code] || "gap") + " — " + list.length + "</summary>";
+          return "<details>" + head + list.map(i => "<div class='issue " + level +
+            "'>" + esc(i.where || "—") + ": " + esc(i.message) + "</div>").join("") +
+            "</details>";
+        }).join("")
+      : "<div class='issue INFO'>Nothing to report: every card has an interface and a state " +
+        "graph, and every declared coupling shares a flag.</div>";
+    panel.innerHTML =
+      "<h2>The plot web</h2>" +
+      "<div class='meta'>" + c.threads + " threads · " + c.states + " states · " +
+      c.declared_couplings + " declared couplings · " + c.provisional_couplings +
+      " provisional · " + c.actor_links + " actor links</div>" +
+      "<p>Every node is a thread card in <code>world/plot-web/</code>. Every edge is read from " +
+      "a card: a <b>coupling</b> is a flag one thread writes that another reads; a " +
+      "<b>provisional</b> edge is two cards sharing actors and nothing else. Nothing here is " +
+      "authored in the graph — regenerate it with <code>make_plotweb.py</code>.</p>" +
+      "<h3>Gaps</h3>" + gaps;
+  }
+
+  function renderNodePanel(panel, node) {
+    if (node.kind === "thread") return threadPanel(panel, node.ref);
+    if (node.kind === "actor") return actorPanel(panel, node.ref);
+    if (node.kind === "state") return statePanel(panel, node.ref, node.thread);
+    if (node.kind === "external")
+      return void (panel.innerHTML = "<h2>" + esc(node.ref.label) + "</h2>" +
+        "<p>This exit leaves the card. It names something the state graph does not contain — " +
+        "another thread’s stage, or prose.</p>");
+  }
+
+  function threadPanel(panel, t) {
+    const cls = t.cls || "none";
+    const issues = DATA.issues.filter(i => i.where === t.slug);
+    const out = DATA.edges.filter(e => e.from === t.slug && e.kind !== "mention");
+    const into = DATA.edges.filter(e => e.to === t.slug && e.kind !== "mention");
+    const mentions = DATA.edges.filter(e => (e.from === t.slug || e.to === t.slug) &&
+                                             e.kind === "mention");
+    const actors = DATA.links.filter(l => l.thread === t.slug);
+    panel.innerHTML =
+      "<h2>" + esc(t.title) + "</h2>" +
+      "<div class='meta'><span class='pill " + cls + "'>" + cls + "</span>" +
+      esc(t.status) + " · " + esc(t.cluster || "unclustered") +
+      (t.engine ? " · engine blocks" : "") + "</div>" +
+      "<div class='meta'><code>" + esc(t.rel) + "</code></div>" +
+      "<h3>Interface</h3>" +
+      (t.has_interface ? "" : "<p class='issue WARN'>No <code>interface:</code> block, so this " +
+        "card's couplings cannot be read. Step 12 writes it.</p>") +
+      "<table>" +
+      "<tr><td>Armed by</td><td>" + flags(t.arms, true) + "</td></tr>" +
+      "<tr><td>Reads</td><td>" + flags(t.reads, true) + "</td></tr>" +
+      "<tr><td>Sets</td><td>" + flags(t.sets, true) + "</td></tr>" +
+      "<tr><td>Terminals</td><td>" + flags(t.terminals, true) + "</td></tr>" +
+      "</table>" +
+      "<h3>Couplings</h3>" +
+      (out.length || into.length ?
+        "<ul>" + out.map(e => "<li>→ <b>" + esc(bySlug[e.to] ? bySlug[e.to].title : e.to) +
+          "</b> — " + (e.kind === "declared" ? flags(e.flags, true) :
+          "provisional: " + esc((e.shared || []).join(", "))) + "</li>").join("") +
+        into.map(e => "<li>← <b>" + esc(bySlug[e.from] ? bySlug[e.from].title : e.from) +
+          "</b> — " + (e.kind === "declared" ? flags(e.flags, true) :
+          "provisional: " + esc((e.shared || []).join(", "))) + "</li>").join("") + "</ul>"
+        : "<p><em>No declared or provisional coupling.</em></p>") +
+      (mentions.length ? "<div class='meta'>Mentions: " +
+        mentions.map(e => esc(bySlug[e.from === t.slug ? e.to : e.from]
+          ? bySlug[e.from === t.slug ? e.to : e.from].title : "?")).join(", ") + "</div>" : "") +
+      "<h3>States (" + t.states.length + ")</h3>" +
+      (t.states.length ? "<ul>" + t.states.slice(0, 24).map(s =>
+        "<li><b>" + esc(s.label) + "</b>" + (s.entered ? " — " + esc(s.entered) : "") + "</li>")
+        .join("") + "</ul>" : "<p><em>No state graph table yet.</em></p>") +
+      "<h3>Actors (" + actors.length + ")</h3>" +
+      (actors.length ? "<ul>" + actors.slice(0, 20).map(l => {
+        const a = actorBySlug[l.actor];
+        return a ? "<li>" + esc(a.title) + " <span class='meta'>" + esc(a.kind.toLowerCase()) +
+          "</span></li>" : "";
+      }).join("") + "</ul>" : "<p><em>None named.</em></p>") +
+      (issues.length ? "<h3>Gaps</h3>" + issues.map(i =>
+        "<div class='issue " + i.level + "'>" + esc(i.code) + ": " + esc(i.message) +
+        "</div>").join("") : "") +
+      "<button class='open' data-open='" + esc(t.slug) + "'>Open this thread’s graph →</button>";
+    const btn = panel.querySelector("button.open");
+    if (btn) btn.addEventListener("click", () => {
+      state.thread = t.slug;
+      document.getElementById("threadPick").value = t.slug;
+      setLevel(t.states.length ? "state" : "thread");
+    });
+  }
+
+  function actorPanel(panel, a) {
+    const links = DATA.links.filter(l => l.actor === a.slug);
+    panel.innerHTML =
+      "<h2>" + esc(a.title) + "</h2>" +
+      "<div class='meta'>" + esc(a.kind.toLowerCase()) + " · <code>" + esc(a.rel) + "</code></div>" +
+      "<h3>Named by</h3>" +
+      (links.length ? "<ul>" + links.map(l => "<li><b>" +
+        esc(bySlug[l.thread] ? bySlug[l.thread].title : l.thread) + "</b> <span class='meta'>" +
+        esc(l.sections.join(", ")) + "</span></li>").join("") + "</ul>" : "<p><em>None.</em></p>");
+    const btn = document.createElement("button");
+    btn.className = "open"; btn.textContent = "Show that thread →";
+    if (links.length) {
+      btn.addEventListener("click", () => {
+        state.thread = links[0].thread;
+        document.getElementById("threadPick").value = links[0].thread;
+        setLevel("thread");
+      });
+      panel.appendChild(btn);
+    }
+  }
+
+  function statePanel(panel, s, t) {
+    const next = (t.state_edges || []).filter(e => e.from === s.sid);
+    const prev = (t.state_edges || []).filter(e => e.to === s.sid);
+    panel.innerHTML =
+      "<h2>" + esc(s.label) + "</h2>" +
+      "<div class='meta'>" + esc(t.title) + "</div>" +
+      (s.flags.length ? "<div class='meta'>" + s.flags.map(f =>
+        "<span class='pill " + (f === "locked" ? "ratchet" : f === "output" ? "managed" : "none") +
+        "'>" + esc(f) + "</span>").join("") + "</div>" : "") +
+      "<h3>Entered when</h3><p>" + (esc(s.entered) || "<em>—</em>") + "</p>" +
+      (s.changes ? "<h3>What changes</h3><p>" + esc(s.changes) + "</p>" : "") +
+      (s.sources.length ? "<h3>Sources</h3><p>" + s.sources.map(x => "<code>" + esc(x) +
+        "</code>").join(" ") + "</p>" : "") +
+      "<h3>Exits</h3>" +
+      (next.length ? "<ul>" + next.map(e => "<li>" + (e.to ?
+        esc((t.states.find(x => x.sid === e.to) || {}).label || e.to) : "→ " + esc(e.external)) +
+        "</li>").join("") + "</ul>" : "<p><em>" +
+        (s.terminal ? "Terminal: the thread stops here." : "No exit named.") + "</em></p>") +
+      (prev.length ? "<h3>Reached from</h3><ul>" + prev.map(e =>
+        "<li>" + esc((t.states.find(x => x.sid === e.from) || {}).label || e.from) +
+        "</li>").join("") + "</ul>" : "");
+  }
+
+  function select(node) {
+    state.selected = node.id;
+    document.querySelectorAll(".sel").forEach(e => e.classList.remove("sel"));
+    const found = document.querySelector('[data-id="' + node.id.replace(/"/g, '\\"') + '"]');
+    if (found) found.classList.add("sel");
+    renderPanel();
+  }
+
+  // ---- controls -------------------------------------------------------------
+  function applySearch() {
+    const q = state.query.trim().toLowerCase();
+    if (!gNodes) return;
+    Array.from(gNodes.children).forEach(child => {
+      const hay = child.getAttribute("data-label") || "";
+      child.classList.toggle("dim", !!q && hay.indexOf(q) === -1);
+    });
+    if (gEdges) Array.from(gEdges.children).forEach(child => {
+      child.classList.toggle("dim", !!q);
+    });
+  }
+
+  function setLevel(level) {
+    state.level = level;
+    if (level !== "web" && !state.thread) state.thread = DATA.threads[0].slug;
+    const hash = level === "web" ? "" : "#" + level + ":" + state.thread;
+    if (location.hash !== hash)
+      history.replaceState(null, "", location.pathname + location.search + hash);
+    document.querySelectorAll("#levelGroup button").forEach(b =>
+      b.setAttribute("aria-pressed", String(b.dataset.level === level)));
+    document.getElementById("classGroup").style.display = level === "web" ? "" : "none";
+    document.getElementById("clusterPick").style.display = level === "web" ? "" : "none";
+    document.getElementById("threadPick").style.display = level === "web" ? "none" : "";
+    state.selected = null;
+    draw();
+  }
+
+  function init() {
+    const pick = document.getElementById("threadPick");
+    DATA.threads.forEach(t => {
+      const o = document.createElement("option");
+      o.value = t.slug; o.textContent = t.title;
+      pick.appendChild(o);
+    });
+    pick.addEventListener("change", () => {
+      state.thread = pick.value; state.selected = null;
+      draw();
+    });
+
+    const cpick = document.getElementById("clusterPick");
+    const all = document.createElement("option");
+    all.value = ""; all.textContent = "All clusters";
+    cpick.appendChild(all);
+    DATA.clusters.forEach(c => {
+      if (!c.threads.length) return;
+      const o = document.createElement("option");
+      o.value = c.id; o.textContent = c.label + " (" + c.threads.length + ")";
+      cpick.appendChild(o);
+    });
+    cpick.addEventListener("change", () => { state.cluster = cpick.value; state.selected = null; draw(); });
+
+    document.querySelectorAll("#levelGroup button").forEach(b =>
+      b.addEventListener("click", () => setLevel(b.dataset.level)));
+
+    document.querySelectorAll("#classGroup button").forEach(b =>
+      b.addEventListener("click", () => {
+        const key = b.dataset.class;
+        state[key] = !state[key];
+        b.setAttribute("aria-pressed", String(state[key]));
+        draw();
+      }));
+
+    const find = document.getElementById("find");
+    find.addEventListener("input", () => { state.query = find.value; applySearch(); });
+
+    const c = DATA.meta.counts;
+    document.getElementById("stats").textContent =
+      c.threads + " threads · " + c.states + " states · " +
+      (c.declared_couplings + c.provisional_couplings) + " couplings · " +
+      (c.warnings + c.errors ? (c.warnings + c.errors) + " gap(s)" : "no gaps") +
+      " · built from " + DATA.meta.vault_hash;
+
+    // pan and zoom
+    const svg = document.getElementById("chart");
+    const wrap = document.getElementById("chartWrap");
+    let panning = false, dragNode = null, start = null;
+    wrap.addEventListener("mousedown", ev => {
+      const target = ev.target.closest("[data-id]");
+      if (target && ev.target.closest("g") && ev.detail === 1) {
+        const id = target.getAttribute("data-id");
+        const node = currentNodes().find(n => n.id === id);
+        if (node && (node.kind === "thread" || node.kind === "actor") && ev.shiftKey) {
+          dragNode = node; dragNode.fixed = true;
+          start = { mx: ev.clientX, my: ev.clientY, x: node.x, y: node.y };
+          return;
+        }
+      }
+      panning = true; wrap.classList.add("dragging");
+      start = { mx: ev.clientX, my: ev.clientY, tx: tx, ty: ty };
+    });
+    window.addEventListener("mousemove", ev => {
+      if (dragNode) {
+        dragNode.x = start.x + (ev.clientX - start.mx) / scale;
+        dragNode.y = start.y + (ev.clientY - start.my) / scale;
+        drawEdgesOnly();
+        return;
+      }
+      if (!panning) return;
+      tx = start.tx + (ev.clientX - start.mx);
+      ty = start.ty + (ev.clientY - start.my);
+      applyTransform();
+    });
+    window.addEventListener("mouseup", () => {
+      panning = false; dragNode = null; wrap.classList.remove("dragging");
+    });
+    wrap.addEventListener("wheel", ev => {
+      ev.preventDefault();
+      const rect = wrap.getBoundingClientRect();
+      const px = ev.clientX - rect.left, py = ev.clientY - rect.top;
+      const f = ev.deltaY < 0 ? 1.12 : 1 / 1.12;
+      const ns = Math.min(4, Math.max(0.15, scale * f));
+      tx = px - (px - tx) * (ns / scale);
+      ty = py - (py - ty) * (ns / scale);
+      scale = ns;
+      applyTransform();
+    }, { passive: false });
+    svg.addEventListener("click", () => { state.selected = null; renderPanel();
+      document.querySelectorAll(".sel").forEach(e => e.classList.remove("sel")); });
+
+    window.addEventListener("resize", () => { draw(); });
+
+    // A link can open a level directly: #state:the-lineage-and-the-gate-born
+    const h = location.hash.replace(/^#/, "");
+    if (h) {
+      const [lvl, slug] = h.split(":");
+      if (slug && bySlug[slug]) { state.thread = slug; pick.value = slug; }
+      if (lvl === "thread" || lvl === "state" || lvl === "web") return setLevel(lvl);
+    }
+    setLevel("web");
+  }
+
+  function drawEdgesOnly() {
+    if (!gEdges) return;
+    const g = lastGraph;
+    gEdges.textContent = "";
+    drawEdges(g, gEdges);
+    // re-place node groups
+    if (gNodes) Array.from(gNodes.children).forEach(child => {
+      const id = child.getAttribute("data-id");
+      const n = g.nodes.find(x => x.id === id);
+      if (!n) return;
+      const rect = child.querySelector("rect");
+      const circles = child.querySelectorAll("circle");
+      if (rect) {
+        const w = Number(rect.getAttribute("width"));
+        rect.setAttribute("x", n.x - w / 2); rect.setAttribute("y", n.y - 17);
+        const texts = child.querySelectorAll("text");
+        if (texts[0]) { texts[0].setAttribute("x", n.x); texts[0].setAttribute("y", n.y - 3); }
+        if (texts[1]) { texts[1].setAttribute("x", n.x); texts[1].setAttribute("y", n.y + 9); }
+      } else {
+        circles.forEach(c => { c.setAttribute("cx", n.x); c.setAttribute("cy", n.y); });
+        const texts = child.querySelectorAll("text");
+        const r = circles.length ? Number(circles[0].getAttribute("r")) : 10;
+        texts.forEach(t => { t.setAttribute("x", n.x); t.setAttribute("y", n.y + r + 11); });
+      }
+    });
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
