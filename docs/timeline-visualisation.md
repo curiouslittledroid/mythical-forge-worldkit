@@ -12,7 +12,7 @@ tags: []
 
 # Timeline Visualisation
 
-**Summary:** The design for an interactive HTML/JavaScript timeline of Hollowfall's history, in two versions (player and author), built from the codex by a script and refreshed like the atlas. Decisions from the design interview live here; the dated canon stays in [[timeline]] and the era notes. **How to build, view and feed it: [[timeline-howto]].**
+**Summary:** The design for an interactive HTML/JavaScript timeline of the first world's history, in two versions (player and author), built from the codex by a script and refreshed like the atlas. Decisions from the design interview live here; the dated canon stays in [[timeline]] and the era notes. **How to build, view and feed it: [[timeline-howto]].**
 
 ## Details
 

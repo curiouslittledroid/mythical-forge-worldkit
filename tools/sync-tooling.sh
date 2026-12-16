@@ -363,8 +363,8 @@ done
 # put them; those copies are stale and go. TWO things keep this from taking a world's own file.
 #
 # The list is HISTORICAL: only the documents that ever lived in `meta/`. A document the kit has
-# added since was never there, and a world's own NOTE may carry the same name -- Hollowfall's
-# `meta/campaign-workbench.md` is its own design record, not the kit's new document.
+# added since was never there, and a world's own NOTE may carry the same name: a world's design
+# record for a tool the kit has since documented is a note, and the kit's document is prose.
 #
 # And a file with frontmatter is a NOTE. The kit's documents are prose: no frontmatter, no id.
 # That is the test, and it is the one a reader can make by eye.

@@ -4,6 +4,20 @@ A world pins the kit by copying its version into `TOOLING_VERSION` and updating 
 `tools/sync-tooling.sh`. **A change a world cannot absorb silently is a major bump and gets a
 migration note here.**
 
+## 4.0.3 — two places the kit still named a world's own files
+
+The visualisation tools came home from a world, and two spots kept that world's layout.
+
+- `tools/make_plotweb.py` wrote **`meta/plot-web-visualisation.md`** into the interaction grid it
+  generates -- a path only the world it came from ever had, so every other world's grid carried a
+  pointer to a document that is not there. It names the kit's own `worldkit-docs/plot-web.md` now.
+- `tools/sync-tooling.sh`'s comment about the stale-`meta/` removal illustrated itself with that
+  world's `meta/campaign-workbench.md`. The kit's CI gate -- "No world identity in the machinery" --
+  exists to catch exactly that, and it was right. The comment is generic now.
+
+The gate also caught one phrase in `docs/timeline-visualisation.md`, the design record a world moved
+into the kit: it says "the first world's history" rather than naming it.
+
 ## 4.0.2 — the three new documents reach a world
 
 `tools/sync-tooling.sh` copies the kit's documents into `worldkit-docs/` **by name**, from a list in
