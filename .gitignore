@@ -16,3 +16,6 @@ site-theme/audit/
 site-theme/dist/
 site-theme/src/content/generated/
 site-theme/src/data/generated/
+
+# The release payload build_payload.py writes (verify-payload.sh reads it)
+dist/
