@@ -5,7 +5,7 @@ express — and the **single home for the platform requests**.
 
 **Whose document this is.** The kit owner's, who is also the platform owner: it is a statement about
 what the engine can do, and the platform is not a thing a world votes on. It therefore lives here,
-with the other material written *for the platform*, and **not** in `template/meta/conventions/`: no
+with the other material written *for the platform*, and **not** in `template/meta/`: no
 world receives it, and a world cannot be given a say in what the platform supports by being handed
 its open questions.
 
@@ -281,7 +281,7 @@ Audited after Step 2b: the standard body line for deferred engine fields is now 
 
 ## Links
 
-Every one of these is a kit document, which a world holds at `meta/conventions/`; the last two
+Every one of these is a kit document, which a world holds at `meta/`; the last two
 are the world's own. **This file is not published into worlds** — the paths below say where a
 world holds the document a name refers to, not where this file sits.
 

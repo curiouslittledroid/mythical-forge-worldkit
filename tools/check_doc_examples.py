@@ -54,7 +54,7 @@ ID_RE = re.compile(
 # Where the documents live, in the kit first, then in a world.
 DOC_DIRS = ("template/worldkit-templates", "worldkit-templates",
             "template/.pi/prompts", ".pi/prompts")
-# Single files, kit layout then world layout. `site-publishing.md` has left `meta/conventions/`
+# Single files, kit layout then world layout. `site-publishing.md` has left `meta/`
 # for `meta/` (the folder is being flattened file by file), so it is named here rather than in a dir.
 DOC_FILES = ("tools/README.md",
              "template/meta/site-publishing.md", "meta/site-publishing.md",

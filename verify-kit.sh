@@ -19,7 +19,7 @@ trap '[ "${1:-}" = "--keep" ] || rm -rf "$TMP"' EXIT
 echo "== docs"; python3 "$ROOT/tools/check_doc_examples.py" --all --verbose
 
 # ...and the same documents cited where a WORLD holds them. In the kit they sit at
-# `template/meta/conventions/`; a world holds them at `meta/conventions/`, with the demo world's
+# `template/meta/`; a world holds them at `meta/`, with the demo world's
 # `world/` beside them, and a section citation binds to the nearest document named before it -- so
 # the two layouts are NOT the same check. A guide sentence passed here and failed in every world
 # (its nearest prior document name resolved only once the demo world's notes were there), which is
@@ -77,14 +77,14 @@ else:
 EOF
 
 # Assemble the demo world the way a world holds it: the kit's example-world/, plus the vendored
-# tools/ and the kit's world-facing documents at meta/conventions/. The proof then runs exactly as
+# tools/ and the kit's world-facing documents at meta/. The proof then runs exactly as
 # an author's tools/verify-world.sh would, against a copy of the fixture rather than the kit root
 # (which is not a world).
 rsync -a --exclude .git --exclude node_modules --exclude __pycache__ \
       "$ROOT/template/example-world/" "$TMP/world/"
 rsync -a --exclude .git --exclude node_modules --exclude __pycache__ \
       "$ROOT/tools/" "$TMP/world/tools/"
-# The kit's world-facing documents: all directly in meta/ now (`meta/conventions/` is retired).
+# The kit's world-facing documents: all directly in meta/ now (`meta/` is retired).
 mkdir -p "$TMP/world/meta"
 [ -f "$ROOT/template/meta/world-conventions-guide.md" ] && \
   cp "$ROOT/template/meta/world-conventions-guide.md" "$TMP/world/meta/world-conventions-guide.md"

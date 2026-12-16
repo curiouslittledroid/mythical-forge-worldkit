@@ -27,11 +27,11 @@ how a stale citation in a template stayed invisible until a world ran the check.
 `citations: ignore` opts out — on a line, for an example of a bad citation in prose, or in the
 first five lines of a file, for a test whose fixtures cite documents that exist only inside it.
 
-**The kit's own check cannot see what a world checks.** This repository keeps its documents at
-`template/meta/conventions/` and its demo world under `template/example-world/`, and both are
+**The kit's own check cannot see what a world checks.** This repository keeps its documents
+directly in `template/meta/` and its demo world under `template/example-world/`, and both are
 skipped here -- a template's skeleton notes are another world's, and indexing them would let one
 world's note resolve a citation meant for the kit's. But a WORLD holds those same documents at
-`meta/conventions/` with the demo world's `world/` beside them, and the binding rules then have more
+`meta/` with the demo world's `world/` beside them, and the binding rules then have more
 documents to choose from. A guide sentence that read "`the-ferrymans-debt.md` is Resolvable, so
 section 8.2 sketches one" passed here (no such file) and failed in every world (a file with no
 numbered sections). `--as-world` checks the documents in the layout a world reads them in, which is
@@ -76,9 +76,9 @@ def skipped(rel: str) -> bool:
     return rel in SKIP_FILES or any(rel == d or rel.startswith(d + "/") for d in SKIP_PATHS)
 SCAN_SUFFIXES = {".md", ".py", ".sh", ".mjs", ".yaml", ".yml"}
 
-# The kit's world-facing documents, as prose names them. They live at `meta/conventions/` in a
-# world and at `template/meta/conventions/` in the kit, so the alias is written as the SUFFIX both
-# layouts share -- `candidate_docs` matches it against whatever the repository actually has.
+# The kit's world-facing documents, as prose names them. They live directly in `meta/`, in both a
+# world and the kit, so the alias is written as the SUFFIX both layouts share -- `candidate_docs`
+# matches it against whatever the repository actually has.
 ALIASES = {
     "conventions": "meta/world-conventions-guide.md",
     "world-conventions-guide": "meta/world-conventions-guide.md",
@@ -203,8 +203,8 @@ def context(text: str, pos: int) -> str:
 
 VAULT_DIRS = ("world/", "campaigns/", "principles/", "maps/", "meta/", "author-docs/")
 
-# The kit's world-facing documents that have moved OUT of `meta/conventions/` to `meta/` (the
-# folder is being flattened file by file). (kit path, world path).
+# The kit's world-facing documents, as (kit path, world path). They are all directly in `meta/`
+# now: `meta/conventions/` is retired.
 FLAT_DOCS = (("template/meta/site-publishing.md", "meta/site-publishing.md"),
              ("template/meta/tag-vocabulary-guide.md", "meta/tag-vocabulary-guide.md"),
              ("template/meta/testimony-guide.md", "meta/testimony-guide.md"),
@@ -220,17 +220,17 @@ FLAT_TOKENS = frozenset(world for _kit, world in FLAT_DOCS)
 
 
 def kit_doc(token: str) -> bool:
-    """A kit document: prose the kit owns, held in the vault but not a note. Under
-    `meta/conventions/`, or one that has moved out to `meta/` as the folder is flattened."""
-    return "/conventions/" in token or token in FLAT_TOKENS
+    """A kit document: prose the kit owns, held in the vault but not a note. All of them are
+    directly in `meta/` now."""
+    return token in FLAT_TOKENS
 
 
 def vaultish(token: str) -> bool:
     """A reference to something that looks like one of a world's own documents.
 
-    The kit's own documents live under `meta/conventions/`, which is inside `meta/` but is not a
-    note: it is prose the kit owns, held in the vault so a rule is one file away. Those are
-    documents, and a citation of one that does not resolve is an ERROR, not a note.
+    The kit's own documents live directly in `meta/`, which is inside the vault but is not a note:
+    it is prose the kit owns, held there so a rule is one file away. Those are documents, and a
+    citation of one that does not resolve is an ERROR, not a note.
     """
     if kit_doc(token):
         return False
@@ -375,15 +375,14 @@ def check_file(path: Path, rel: str, docs: dict[str, Doc]) -> list[tuple[int, st
 def as_world(root: Path) -> tuple[tempfile.TemporaryDirectory, Path]:
     """A throwaway copy of this kit's world-facing material, in the layout a WORLD holds it in.
 
-    `template/meta/conventions/` -> `meta/conventions/`, the note templates likewise, and the demo
+    The flat documents and `template/worldkit-templates/` -> `worldkit-templates/`, and the demo
     world's `world/`, `campaigns/` and `meta/` at the root -- so the documents are read with the same
     neighbours a world gives them. Returns the copy, and the directory to hand to the scanner.
     """
     import tempfile as _t
     tmp = _t.TemporaryDirectory()
     world = Path(tmp.name)
-    for source, dest in ((root / "template/meta/conventions", world / "meta/conventions"),
-                         (root / "template/worldkit-templates", world / "worldkit-templates")):
+    for source, dest in ((root / "template/worldkit-templates", world / "worldkit-templates"),):
         if source.is_dir():
             shutil.copytree(source, dest, dirs_exist_ok=True)
     for kit_rel, world_rel in FLAT_DOCS:

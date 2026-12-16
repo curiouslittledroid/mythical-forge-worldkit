@@ -143,7 +143,7 @@ Everything not listed as writing is read-only, and safe to run to look.
 | `site_export.py` | `site/src/content/generated/`, `site/src/data/generated/` (both git-ignored), and the committed `site/audit/latest.json` + `history.json` |
 | `atlas_tables.py` | `maps/atlas-features.md`. Commit it with the YAML it came from; `--check` writes nothing |
 | `atlas_previews.sh` | the PNG previews in `maps/svg/preview/` |
-| `sync-tooling.sh` | `tools/` (except `tools/local/`), `meta/conventions/`, `worldkit-templates/`, the kit's prompts in `.pi/prompts/` (copied by name; a world's own prompts there stay), the theme under `site/`, three workflows, and `TOOLING_VERSION`. `--dry-run` writes nothing. It fetches the kit's **release payload** — an archive, so no token and no repository access — and `--archive <file>` does it with no network at all |
+| `sync-tooling.sh` | `tools/` (except `tools/local/`), `meta/`, `worldkit-templates/`, the kit's prompts in `.pi/prompts/` (copied by name; a world's own prompts there stay), the theme under `site/`, three workflows, and `TOOLING_VERSION`. `--dry-run` writes nothing. It fetches the kit's **release payload** — an archive, so no token and no repository access — and `--archive <file>` does it with no network at all |
 | `sync-agent-protocol.py` | the marked protocol region of `AGENTS.md`. `--check` writes nothing and exits 1 on drift |
 | `lore_export.py` | nothing, unless `--json PATH` names a file |
 | `init-world.sh` | the identity values, the licence and (with `--init-git`) the history. Template only, once |

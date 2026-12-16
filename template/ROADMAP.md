@@ -28,10 +28,9 @@ kit's `meta/world-conventions-guide.md` §3); how `world/` is organised inside i
 | `world.config.yaml` | **The world's identity:** ids, title, slug, the notes the tools read, the feature switches, the site's navigation. |
 | `TOOLING_VERSION` | The pinned worldkit version. Moved by `tools/sync-tooling.sh`; never hand-edited. |
 | the kit's `meta/world-conventions-guide.md` | **The rules:** layout, ids, frontmatter, engine blocks, disclosure, status. |
-| `meta/conventions/` | Every world-facing kit document, at the pinned version. Written by the sync, never by hand. |
-| `meta/world-conventions.md` | **This world's choices** on top of those rules: its folder shape, the headings it adds, its vocabularies, its keystones. |
-| `meta/` | This world's decisions and the site notes. Never extracted by the transformer. |
-| `author-docs/` | Documents the worldkit supplies for the author to fill in: `author-docs/canon-digest.md`, `author-docs/open-questions.md`, `author-docs/mechanics-gap-register.md`, `author-docs/names.md`. Seeded when the world is created, **never overwritten by a sync**. Never extracted by the transformer. |
+| `meta/` | Every world-facing kit document, at the pinned version. Written by the sync, never by hand. |
+| `author-docs/world-conventions.md` | **This world's choices** on top of those rules: its folder shape, the headings it adds, its vocabularies, its keystones. |
+| `author-docs/` | Documents the worldkit supplies for the author to fill in: the canon digest, world conventions, open questions, the mechanics gap register, names, the site note, the tag vocabulary, testimony and world-events design. Seeded when the world is created, **never overwritten by a sync**. Never extracted by the transformer. |
 | `principles/` | The four notes that decide what the world is. **Nothing else can be written well until they are answered.** |
 | `world/`, `campaigns/` | The lore. **The transformer scans these two only.** |
 | `maps/` | Coordinate data and the atlas. |
@@ -76,7 +75,7 @@ The session protocol is the same for every step; only the class of work changes.
 3. **Start at Step 0b.** Do not write lore before it: Step 0b is what makes the lore answerable.
 4. **Keep the tooling current:** `tools/sync-tooling.sh` (with no argument: the newest worldkit; name a
    tag to pin deliberately) fetches the kit's release payload, replaces `tools/`,
-   `meta/conventions/` and `worldkit-templates/`, rewrites `TOOLING_VERSION`, and re-syncs the `AGENTS.md`
+   `meta/` and `worldkit-templates/`, rewrites `TOOLING_VERSION`, and re-syncs the `AGENTS.md`
    protocol region. It never touches `tools/local/`, and it excludes the site pages the world owns.
    One command, one commit; the diff *is* the upgrade. Then run `tools/verify-world.sh`.
 

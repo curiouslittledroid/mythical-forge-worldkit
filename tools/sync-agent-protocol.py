@@ -70,7 +70,7 @@ def main() -> int:
     # The kit owns the protocol, so there is nothing to sync into the KIT's own AGENTS.md: a
     # self-sync would copy a file onto itself and say nothing (D36). The test is the source's path
     # RELATIVE to the vault root, not the names of its parent directories: the kit's own template/
-    # holds a copy at exactly the world's path (`meta/conventions/`), and that copy must be synced.
+    # holds a copy at exactly the world's path (`meta/`), and that copy must be synced.
     rel = source.relative_to(root).as_posix()
     if rel == "template/meta/agent-protocol.md":
         print("sync-agent-protocol: this is the worldkit, which owns the protocol; nothing to sync")

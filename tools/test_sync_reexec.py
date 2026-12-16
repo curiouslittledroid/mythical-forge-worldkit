@@ -7,7 +7,7 @@ places INSIDE a world's `tools/` from a different place in the kit is found by t
 the world and not in the kit, so it is deleted and then recreated -- on every run. Every finished
 sync looked correct. A sync that stopped in between (a refusal, a Ctrl-C) left a world with the file
 missing. The kit's documents were that file once (`docs/` -> `tools/docs/`); today they live at
-`meta/conventions/`, outside `tools/`, and the two licences are what the sync places inside
+`meta/`, outside `tools/`, and the two licences are what the sync places inside
 `tools/` from the kit's root.
 
 An end-state assertion cannot see that, which is why this one uses a probe: a file inside `tools/`
@@ -49,7 +49,7 @@ class ReexecCase(unittest.TestCase):
     def _kit(self, marker: str) -> None:
         """A stand-in worldkit: a version, a tools/ sync script that prints a marker, one template."""
         (self.kit / "tools").mkdir(parents=True)
-        (self.kit / "template/meta/conventions").mkdir(parents=True)
+        (self.kit / "template/meta").mkdir(parents=True)
         (self.kit / "template/worldkit-templates").mkdir(parents=True)
         # A theme, or the site step does not run at all -- and then the test cannot see what the
         # site step does to a world's generated directories. (It could not: the first version of

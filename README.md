@@ -91,12 +91,12 @@ site-theme/            the Astro theme, vendored into a world as site/
 template/              the generated world-template's source: the skeleton a new author forks
                        (world.config.yaml, init-world.sh, the brief, the roadmap, principles/,
                        the empty vault) plus the embedded example-world/ demo
-template/meta/conventions/  EVERY WORLD-FACING DOCUMENT: world-conventions-guide.md (the rules),
+template/meta/  EVERY WORLD-FACING DOCUMENT: world-conventions-guide.md (the rules),
                        campaign-authoring-guide.md, thread-pattern.md, site.md, testimony.md,
                        tag-vocabulary-guide.md, atlas.md, agent-protocol.md,
                        tooling.md (which script to run, and when), licensing.md (what a world may
                        and may not relicence)
-                       A world holds these at meta/conventions/ at the pinned tag. They are prose,
+                       A world holds these at meta/ at the pinned tag. They are prose,
                        not notes: no frontmatter, no id, cited by name and section, never wikilinked
 template/worldkit-templates/    one template per note type, vendored into a world as worldkit-templates/
 template/.pi/prompts/  the agent prompts (atlas refresh, new creature, the image pipeline),

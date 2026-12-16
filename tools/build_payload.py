@@ -49,7 +49,7 @@ FIXED_MTIME = 315532800
 # staging below reads, so the two cannot drift apart.
 PLACEMENT = (
     ("tools/", "tools/", "sync"),
-    # The kit documents travel by name now: `meta/conventions/` is empty and retired, and the
+    # The kit documents travel by name now: `meta/` is empty and retired, and the
     # sync removes a world's stale copy of it. They travel like the prompts.
     ("template/meta/world-conventions-guide.md", "meta/world-conventions-guide.md", "sync"),
     ("template/meta/site-publishing.md", "meta/site-publishing.md", "sync"),
@@ -227,7 +227,7 @@ def stage(root: Path, tag: str, dest: Path) -> None:
     for rel in ("template/worldkit-templates",
                 "template/.pi/prompts", "template/example-world"):
         _copy(root / rel, dest / rel, set())
-    # The kit documents that have left `meta/conventions/` for `meta/`, copied by name.
+    # The kit documents that have left `meta/` for `meta/`, copied by name.
     for rel, _world_rel, _when in PLACEMENT:
         source = root / rel
         if source.is_file():

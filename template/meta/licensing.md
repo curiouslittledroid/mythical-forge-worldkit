@@ -123,7 +123,7 @@ grant anyone else anything at all; and whether to publish a fan policy alongside
 Loosening later is always possible; tightening is not.
 
 **The world may not relicence:** `tools/` (except `tools/local/`, which is its own),
-`meta/conventions/`, `worldkit-templates/`, the kit's prompts within `.pi/prompts/` (a world's own
+`meta/`, `worldkit-templates/`, the kit's prompts within `.pi/prompts/` (a world's own
 prompts there are the world's), or the theme under `site/`. Those are the
 kit's, and a world
 holding a copy of them does not hold the right to change their terms. A world that edits the licence

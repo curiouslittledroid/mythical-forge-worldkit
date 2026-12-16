@@ -119,9 +119,9 @@ jobs:
               echo "::error::the exported template is missing $rel"; missing=1
             fi
           done
-          # The retired path must NOT come back: the documents live at meta/conventions/ now.
+          # The retired path must NOT come back: the documents live at meta/ now.
           if [ -d /tmp/template/tools/docs ]; then
-            echo "::error::the export still carries tools/docs/ (retired: the kit's documents are meta/conventions/)"
+            echo "::error::the export still carries tools/docs/ (retired: the kit's documents are meta/)"
             missing=1
           fi
           [ "$missing" -eq 0 ] && echo "the export is complete, and carries nothing it should not"

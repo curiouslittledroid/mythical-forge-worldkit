@@ -154,7 +154,7 @@ class AsWorldCase(unittest.TestCase):
         # The kit's layout: the guide under template/, the demo world beside it, the thread note
         # numbering nothing (a plot-web note has prose, not sections).
         files = {
-            "template/meta/conventions/guide.md":
+            "template/meta/site-publishing.md":
                 "# Guide\n## 8.1 Writing the threads\n"
                 "`the-ferrymans-debt.md` is Resolvable. {citation} sketches a Managed one.\n"
                 "## 8.2 Bounded cycles\nA Managed thread, sketched.\n",
@@ -177,7 +177,7 @@ class AsWorldCase(unittest.TestCase):
             try:
                 check_citations.ROOT = world
                 docs = check_citations.scan_docs(world)
-                rel = "meta/conventions/guide.md"
+                rel = "meta/site-publishing.md"
                 return [f"{level}: {message}"
                         for _, level, message in check_citations.check_file(world / rel, rel, docs)]
             finally:
@@ -194,7 +194,7 @@ class AsWorldCase(unittest.TestCase):
 
     def test_naming_the_section_instead_is_clean(self):
         """How it was fixed: cite the section by name, which is what the error asks for."""
-        path = self.kit / "template/meta/conventions/guide.md"
+        path = self.kit / "template/meta/site-publishing.md"
         path.write_text(path.read_text().replace("section 8.2 sketches", "*Bounded cycles* sketches"),
                         encoding="utf-8")
         self.assertEqual([], self.run_mode())
@@ -202,7 +202,7 @@ class AsWorldCase(unittest.TestCase):
     def test_the_kit_layout_alone_cannot_see_it(self):
         """Why the mode exists: `example-world/` is skipped, so the same guide passes there."""
         docs = check_citations.scan_docs(self.kit)
-        rel = "template/meta/conventions/guide.md"
+        rel = "template/meta/site-publishing.md"
         self.assertEqual([], check_citations.check_file(self.kit / rel, rel, docs))
 
 

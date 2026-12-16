@@ -33,10 +33,10 @@ assertion about the toolchain belongs in a suite.
 
 ## Change a rule
 
-The documents in `template/meta/conventions/` are the kit's interface: a world reads them (at
-`meta/conventions/`), and its content is shaped by them. **`docs/` holds only what it takes to
+The documents in `template/meta/` are the kit's interface: a world reads them (at
+`meta/`), and its content is shaped by them. **`docs/` holds only what it takes to
 maintain the kit** — today just the extraction record. If a world author must read it, it belongs in
-`template/meta/conventions/`. The licensing reasoning is there, not here, because a world has to
+`template/meta/`. The licensing reasoning is there, not here, because a world has to
 know what it may not relicence.
 
 - **A rule change is a code change.** If you change what `tools/lint.py` accepts, change the

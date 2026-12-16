@@ -82,7 +82,7 @@ jobs:
             echo "| in the archive | a world holds it at |"
             echo "|---|---|"
             echo "| \`tools/\` | \`tools/\` (never \`tools/local/\`) |"
-            echo "| \`template/meta/conventions/\` | \`meta/conventions/\` |"
+            echo "| the kit's flat documents (\`template/meta/*.md\`) | \`meta/\` |"
             echo "| \`template/worldkit-templates/\` | \`worldkit-templates/\` |"
             echo "| \`template/.pi/prompts/\` | \`.pi/prompts/\` |"
             echo "| \`site-theme/\` | \`site/\` |"
