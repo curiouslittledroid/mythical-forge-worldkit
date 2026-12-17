@@ -190,7 +190,7 @@ A fork of the kit points the sync at itself with `WORLDKIT_REPO`, which wins ove
 | the kit's conventions §7 | disclosure classes, and how a section's class is decided |
 | the kit's conventions §16.1 | how to cite a document by section |
 | `worldkit-docs/site-publishing.md` | what may be published, redaction, and the audit |
-| `worldkit-docs/atlas.md` | the map pipeline's four commands and its data |
+| `worldkit-docs/atlas-guide.md` | the map pipeline's commands, its data and style schemas, and the recipes |
 | `worldkit-docs/campaign-authoring-guide.md` | how to author a thread, a Campaign, its Modules and Quests |
 | `worldkit-docs/timeline.md` | the timeline: the supplement, the parser, the two datasets, the viewer |
 | `worldkit-docs/plot-web.md` | the plot web: clusters, couplings, the canvases, the interaction grid |

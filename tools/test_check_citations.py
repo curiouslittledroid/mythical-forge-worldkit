@@ -78,8 +78,8 @@ class TestFails(VaultCase):
         self.assertIn("worldkit-docs/world-conventions-guide.md", message)
 
     def test_a_document_that_numbers_nothing(self):
-        self.write("worldkit-docs/atlas.md", "# Atlas\n## What it is\n")
-        self.write("note.md", "See `worldkit-docs/atlas.md` §4.\n")
+        self.write("worldkit-docs/atlas-guide.md", "# Atlas Guide\n## What it is\n")
+        self.write("note.md", "See `worldkit-docs/atlas-guide.md` §4.\n")
         (_, level, message), = self.issues()
         self.assertEqual("error", level)
         self.assertIn("numbers nothing", message)

@@ -505,7 +505,7 @@ its scenarios, its engine blocks) and it passes the same checks yours will.
 ### Step 13: Maps
 
 - **Goal:** drawable and shareable maps, for players and for the GM.
-- **Read first:** the kit's `worldkit-docs/atlas.md`; the world's coordinate data and `maps/`.
+- **Read first:** the kit's `worldkit-docs/atlas-guide.md`; the world's coordinate data and `maps/`.
 - **Context to carry:** keep a **GM version** and a **player version**. Decide the frame (what
   coordinates mean), the plate ladder (world → region → site) and the finish (a generated skeleton the
   world's own script renders, hand-finished at the end).
@@ -516,7 +516,7 @@ its scenarios, its engine blocks) and it passes the same checks yours will.
 - **Produce:** the sheets in `maps/svg/`, the register note, and the world's own atlas script in
   `tools/local/`.
 - **Done when:** the user confirms the map matches the geography, and the checks in the worldkit's
-  `worldkit-docs/atlas.md` pass before anything is hand-finished.
+  `worldkit-docs/atlas-guide.md` pass before anything is hand-finished.
 
 ---
 

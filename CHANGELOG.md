@@ -4,6 +4,22 @@ A world pins the kit by copying its version into `TOOLING_VERSION` and updating 
 `tools/sync-tooling.sh`. **A change a world cannot absorb silently is a major bump and gets a
 migration note here.**
 
+## 5.2.0 — one atlas guide, and the sync retires the old name
+
+**The two atlas documents become one.** `worldkit-docs/atlas.md` (the kit's map-pipeline reference)
+and each world's own `maps/atlas-howto.md` note were both guides to the same mechanism. They are now a
+single kit document, `worldkit-docs/atlas-guide.md`: the refresh prompt, the four commands, the data
+and style schemas (kept from the old `atlas.md`), the recipes, the house rules, the troubleshooting
+table and the CI checks (kept from the world's howto, de-branded). A world that kept its own
+`maps/atlas-howto.md` note should retire it — the kit document is the guide now.
+
+**The sync removes the old name.** `tools/sync-tooling.sh` names `atlas-guide` in its document list
+and removes a world's stale `worldkit-docs/atlas.md` on the way past, so the rename does not leave
+both documents behind. A world on 5.1.0 absorbs this silently: the sync adds `atlas-guide.md` and
+deletes `atlas.md`, and nothing else moves.
+
+---
+
 ## 5.1.0 — the narrated playthrough runner joins the kit's prompts
 
 **`.pi/prompts/narrate-playthrough.md` is a kit prompt now.** The GM prompt that turns the simulator

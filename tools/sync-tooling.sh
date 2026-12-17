@@ -375,11 +375,17 @@ fi
 # `meta/conventions/` (retired a release earlier) goes with them.
 mkplace "$WORLD_ROOT/worldkit-docs"
 for doc in world-conventions-guide site-publishing tag-vocabulary-guide testimony-guide \
-           thread-pattern campaign-authoring-guide atlas agent-protocol tooling licensing \
+           thread-pattern campaign-authoring-guide atlas-guide agent-protocol tooling licensing \
            timeline plot-web campaign-workbench simulate-world tools; do
   [ -f "$TMP/kit/template/worldkit-docs/$doc.md" ] && \
     cpfile "$TMP/kit/template/worldkit-docs/$doc.md" "$WORLD_ROOT/worldkit-docs/$doc.md"
 done
+# `atlas.md` was the atlas guide before it became `atlas-guide.md`; a world's old copy is stale and
+# goes, removed here like the stale `meta/` documents rather than through the rsync's `--delete`, so
+# the deletion preview cannot read it as a world's own file in a directory the kit owns.
+if [ -f "$WORLD_ROOT/worldkit-docs/atlas.md" ]; then
+  if [ "$DRY" = 1 ]; then echo "would remove $WORLD_ROOT/worldkit-docs/atlas.md"; else rm -f "$WORLD_ROOT/worldkit-docs/atlas.md"; fi
+fi
 # A world that took an older release holds the kit's documents in `meta/`, where the kit used to
 # put them; those copies are stale and go. TWO things keep this from taking a world's own file.
 #

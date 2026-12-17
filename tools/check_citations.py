@@ -15,7 +15,7 @@ What this checks:
    error even if §4 would have been plausible.
 3. **The number exists** as a heading, or as a numbered table row (`| 14.32 |`), or the cited
    number is a prefix of one (§9 is satisfied by §9.1).
-4. **The path exists.** `worldkit-docs/atlas.md` that no longer exists is an error, not a silent pass.
+4. **The path exists.** `worldkit-docs/atlas-guide.md` that no longer exists is an error, not a silent pass.
 
 Deliberately not checked: citations of the platform's specs (`Design 23 §1.1`), paths outside the
 repository, and **historical** citations — "formerly `worldkit-docs/site-publishing.md` §3.4" describes where something
@@ -209,7 +209,7 @@ FLAT_DOCS = (("template/worldkit-docs/site-publishing.md", "worldkit-docs/site-p
              ("template/worldkit-docs/tag-vocabulary-guide.md", "worldkit-docs/tag-vocabulary-guide.md"),
              ("template/worldkit-docs/testimony-guide.md", "worldkit-docs/testimony-guide.md"),
              ("template/worldkit-docs/licensing.md", "worldkit-docs/licensing.md"),
-             ("template/worldkit-docs/atlas.md", "worldkit-docs/atlas.md"),
+             ("template/worldkit-docs/atlas-guide.md", "worldkit-docs/atlas-guide.md"),
              ("template/worldkit-docs/agent-protocol.md", "worldkit-docs/agent-protocol.md"),
              ("template/worldkit-docs/tooling.md", "worldkit-docs/tooling.md"),
              ("template/worldkit-docs/thread-pattern.md", "worldkit-docs/thread-pattern.md"),

@@ -96,7 +96,7 @@ mkdir -p "$TMP/world/worldkit-docs"
   cp "$ROOT/template/worldkit-docs/testimony-guide.md" "$TMP/world/worldkit-docs/testimony-guide.md"
 [ -f "$ROOT/template/worldkit-docs/licensing.md" ] && \
   cp "$ROOT/template/worldkit-docs/licensing.md" "$TMP/world/worldkit-docs/licensing.md"
-for f in atlas.md agent-protocol.md tooling.md thread-pattern.md campaign-authoring-guide.md _index.md; do
+for f in atlas-guide.md agent-protocol.md tooling.md thread-pattern.md campaign-authoring-guide.md _index.md; do
   [ -f "$ROOT/template/worldkit-docs/$f" ] && cp "$ROOT/template/worldkit-docs/$f" "$TMP/world/worldkit-docs/$f"
 done
 mkdir -p "$TMP/world/worldkit-templates"

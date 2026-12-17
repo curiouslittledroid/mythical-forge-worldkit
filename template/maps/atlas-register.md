@@ -12,7 +12,7 @@ tags: []
 
 **Summary:** The world's map brief: the frames, the sheets, the drawing rules and the corrections
 history. The mechanism — the data schema, the commands, the rule that a rendered file is never
-edited — is the kit's `worldkit-docs/atlas.md`; **this note is the world's decisions.**
+edited — is the kit's `worldkit-docs/atlas-guide.md`; **this note is the world's decisions.**
 
 ## Questions this note answers
 
@@ -45,4 +45,4 @@ REPLACE — numbered rows: what was wrong, what the canon says now, and the date
 
 ## Links
 
-[[maps/_index|Maps]] · `maps/atlas-features.yaml` (the data) · the kit's `worldkit-docs/atlas.md`
+[[maps/_index|Maps]] · `maps/atlas-features.yaml` (the data) · the kit's `worldkit-docs/atlas-guide.md`

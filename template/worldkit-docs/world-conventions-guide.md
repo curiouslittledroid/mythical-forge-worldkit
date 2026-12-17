@@ -141,7 +141,7 @@ A **zone** is the engine's lazy-hydration unit (Design 04.1 §3) and an authored
 Rules:
 
 - **The region notes define the zones.** The atlas draws them; nothing else invents one.
-  `python3 tools/atlas_yaml.py maps/atlas-features.yaml` plus the atlas check (`worldkit-docs/atlas.md`)
+  `python3 tools/atlas_yaml.py maps/atlas-features.yaml` plus the atlas check (`worldkit-docs/atlas-guide.md`)
   keeps the two homes in step.
 - **Two scales, and a zone is never a site.** A continent is a zone, and each of its regions is too.
   A settlement, site or other place **is not a zone**: it carries `zone:` and its own `loc_` id. An

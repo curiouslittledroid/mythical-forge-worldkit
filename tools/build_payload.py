@@ -60,7 +60,7 @@ PLACEMENT = (
     ("template/worldkit-docs/tag-vocabulary-guide.md", "worldkit-docs/tag-vocabulary-guide.md", "sync"),
     ("template/worldkit-docs/testimony-guide.md", "worldkit-docs/testimony-guide.md", "sync"),
     ("template/worldkit-docs/licensing.md", "worldkit-docs/licensing.md", "sync"),
-    ("template/worldkit-docs/atlas.md", "worldkit-docs/atlas.md", "sync"),
+    ("template/worldkit-docs/atlas-guide.md", "worldkit-docs/atlas-guide.md", "sync"),
     ("template/worldkit-docs/agent-protocol.md", "worldkit-docs/agent-protocol.md", "sync"),
     ("template/worldkit-docs/tooling.md", "worldkit-docs/tooling.md", "sync"),
     ("template/worldkit-docs/thread-pattern.md", "worldkit-docs/thread-pattern.md", "sync"),

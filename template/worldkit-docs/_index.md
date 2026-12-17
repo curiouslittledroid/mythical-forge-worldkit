@@ -13,7 +13,7 @@ wikilink. A world's own decisions live in `author-docs/`.
 | `testimony-guide.md` | the site's first-person device: the rationale, the specification, the procedure |
 | `thread-pattern.md` | the plot pattern: layers, flags, guards, resolution classes, Quest contracts |
 | `campaign-authoring-guide.md` | building a thread, a Campaign, its Modules and Quests |
-| `atlas.md` | the map pipeline, its data schema and its four commands |
+| `atlas-guide.md` | the map pipeline: its commands, its data and style schemas, and the recipes |
 | `timeline.md` | the timeline: the supplement, the parser, the two datasets and the viewer |
 | `plot-web.md` | the plot web: clusters, couplings, the canvases and the interaction grid |
 | `campaign-workbench.md` | a campaign's dataset, its ladder, and every gap code with its action |

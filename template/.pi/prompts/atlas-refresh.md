@@ -18,7 +18,7 @@ maps/atlas-register.md       the brief you keep true by hand
 
 Never edit the rendered files by hand. If a number is wrong, fix the place note first
 (if the note is wrong) or the YAML (if only the map position is wrong), then re-render.
-The data schema and the commands are the kit's `worldkit-docs/atlas.md`; the frames,
+The data schema and the commands are the kit's `worldkit-docs/atlas-guide.md`; the frames,
 the sheets and the drawing rules are this world's, in the register.
 
 ## 0. Read first

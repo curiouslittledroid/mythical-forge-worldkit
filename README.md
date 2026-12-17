@@ -94,7 +94,7 @@ template/              the generated world-template's source: the skeleton a new
                        the empty vault) plus the embedded example-world/ demo
 template/worldkit-docs/  EVERY WORLD-FACING DOCUMENT: world-conventions-guide.md (the rules),
                        campaign-authoring-guide.md, thread-pattern.md, site.md, testimony.md,
-                       tag-vocabulary-guide.md, atlas.md, agent-protocol.md,
+                       tag-vocabulary-guide.md, atlas-guide.md, agent-protocol.md,
                        tooling.md (which script to run, and when), licensing.md (what a world may
                        and may not relicence)
                        A world holds these at worldkit-docs/ at the pinned tag. They are prose,

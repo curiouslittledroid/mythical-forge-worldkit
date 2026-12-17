@@ -69,7 +69,7 @@ echo "== the sync, from the payload alone"
   || { echo "verify-payload: the world pinned $(cat "$W/TOOLING_VERSION"), not $PIN" >&2; exit 1; }
 for placed in worldkit-docs/world-conventions-guide.md worldkit-docs/tooling.md \
               worldkit-docs/site-publishing.md worldkit-docs/tag-vocabulary-guide.md worldkit-docs/testimony-guide.md \
-              worldkit-docs/licensing.md worldkit-docs/atlas.md worldkit-docs/agent-protocol.md worldkit-docs/thread-pattern.md \
+              worldkit-docs/licensing.md worldkit-docs/atlas-guide.md worldkit-docs/agent-protocol.md worldkit-docs/thread-pattern.md \
               worldkit-docs/campaign-authoring-guide.md \
               worldkit-templates .pi/prompts .github/workflows/checks.yml \
               .github/workflows/site.yml .github/workflows/tooling-drift.yml; do

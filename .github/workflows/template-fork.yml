@@ -100,7 +100,7 @@ jobs:
               principles/_index.md world/_index.md maps/_index.md campaigns/_index.md \
               author-docs/_index.md worldkit-docs/_index.md worldkit-templates/npc.md \
               worldkit-docs/world-conventions-guide.md \
-              worldkit-docs/agent-protocol.md worldkit-docs/atlas.md worldkit-docs/thread-pattern.md \
+              worldkit-docs/agent-protocol.md worldkit-docs/atlas-guide.md worldkit-docs/thread-pattern.md \
               worldkit-docs/campaign-authoring-guide.md \
               worldkit-docs/tooling.md \
               worldkit-docs/site-publishing.md worldkit-docs/tag-vocabulary-guide.md worldkit-docs/testimony-guide.md \

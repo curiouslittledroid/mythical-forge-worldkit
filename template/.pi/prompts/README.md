@@ -18,7 +18,7 @@ kit's `worldkit-docs/world-conventions-guide.md` apply to every one of them.
 
 | Prompt | What it does | Arguments | The mechanism |
 |---|---|---|---|
-| `/atlas-refresh` | Rebuild the atlas from the codex: `maps/atlas-features.yaml`, the feature tables and the SVG skeletons. Never hand-edit a rendered file. | `[section or scope]` — default: everything | the kit's `worldkit-docs/atlas.md` |
+| `/atlas-refresh` | Rebuild the atlas from the codex: `maps/atlas-features.yaml`, the feature tables and the SVG skeletons. Never hand-edit a rendered file. | `[section or scope]` — default: everything | the kit's `worldkit-docs/atlas-guide.md` |
 | `/timeline-refresh` | Refresh the timeline datasets and viewer from the dated notes: `author-docs/timeline-supplement.yaml`, the JSON datasets, the site fragment. | `[scope]` — default: everything | the kit's `worldkit-docs/timeline.md` |
 | `/plotweb-refresh` | Rebuild the plot-web graph, the generated interaction grid and the Obsidian canvases from the thread cards. | `[scope]` — default: everything | the kit's `worldkit-docs/plot-web.md` |
 | `/campaign-refresh` | Rebuild a campaign's dataset and ladder, and read its gaps as a work queue. | `[campaign-slug]` — default: every campaign | the kit's `worldkit-docs/campaign-workbench.md` |

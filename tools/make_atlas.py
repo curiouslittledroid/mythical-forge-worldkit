@@ -81,7 +81,7 @@ SECRET = PALETTE["secret"]
 
 if not os.path.exists(DATA_PATH):
     sys.exit("make_atlas: no maps/atlas-features.yaml here: this is not a world with an atlas "
-             "(the schema and the commands are the kit's worldkit-docs/atlas.md)")
+             "(the schema and the commands are the kit's worldkit-docs/atlas-guide.md)")
 
 DATA = atlas_yaml.load(DATA_PATH)
 atlas_yaml.validate(DATA)
