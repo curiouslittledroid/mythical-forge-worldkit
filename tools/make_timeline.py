@@ -32,6 +32,7 @@ Date grammar (the forms timeline.md already uses):
 from __future__ import annotations
 
 import argparse
+import copy
 import json
 import re
 import sys
@@ -509,7 +510,9 @@ def build(problems: list, warnings: list | None = None):
             "present": {"t0": present_t0, "cy": present_cy},
             "eras": eras, "lanes": LANES, "lane_meta": LANE_META}
     # The author view marks the author-only lanes; the player dataset never names them.
-    full_meta = {k: (dict(v) if k == "lane_meta" else v) for k, v in meta.items()}
+    # A deep copy: `dict(v)` would share the lane_meta dicts, so the " (GM)" suffix
+    # appended below would leak into the player dataset's lane_meta.
+    full_meta = {k: (copy.deepcopy(v) if k == "lane_meta" else v) for k, v in meta.items()}
     for lid in AUTHOR_ONLY_LANES:
         if lid in full_meta["lane_meta"]:
             full_meta["lane_meta"][lid]["label"] += " (GM)"
@@ -518,7 +521,9 @@ def build(problems: list, warnings: list | None = None):
     # The player lane list carries only lanes with open events: no empty GM lane,
     # no hint of withheld material (decision 7).
     open_lanes = [l for l in LANES if any(e["lane"] == l for e in open_events)]
-    opened = dict(meta, lanes=open_lanes, events=open_events)
+    opened = dict(meta, lanes=open_lanes,
+                  lane_meta={lid: meta["lane_meta"][lid] for lid in open_lanes},
+                  events=open_events)
     return full, opened
 
 

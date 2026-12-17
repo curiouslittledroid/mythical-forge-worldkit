@@ -243,6 +243,14 @@ class VaultIntegration(unittest.TestCase):
     def test_lanes_closed(self):
         self.assertTrue(all(e["lane"] in mt.LANES for e in self.full["events"]))
 
+    def test_player_dataset_names_no_gm_lane(self):
+        # The author view marks the author-only lanes; the player dataset never names
+        # them (decision 7). A shallow copy would leak the " (GM)" suffix here.
+        labels = " ".join(l["label"] for l in self.open["lane_meta"].values())
+        self.assertNotIn("(GM)", labels)
+        for lid in self.open["lanes"]:
+            self.assertNotIn("(GM)", self.open["lane_meta"][lid]["label"])
+
     def test_deterministic(self):
         problems = []
         full2, open2 = mt.build(problems)
